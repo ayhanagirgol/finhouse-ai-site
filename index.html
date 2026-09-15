@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <script>(function(){try{var t=localStorage.getItem('fh-theme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <title>FinHouse.ai | Yapay Zekâ Uygulamaları Portalı</title>
-<meta name="description" content="FinHouse.ai; kurumlar için birden fazla yapay zeka uygulaması geliştiren AI portalı. FirmaAI kurumsal AI platformu, AIWATCH AI görünürlük platformu, FirmaCom şirket platformu ve yakında AIGüven (risk & uyum) + AIveri (AI veri altyapısı). KVKK uyumlu, yerel model.">
+<meta name="description" content="FinHouse.ai; kurumlar için birden fazla yapay zeka uygulaması geliştiren AI portalı. FirmaAI kurumsal AI platformu, AIWATCH AI görünürlük platformu; sigorta için KTT, Hasar Takip, Uyum Asistanı çözümleri; FirmaCom ve yakında AIGüven (risk & uyum) + AIveri (AI veri altyapısı). KVKK uyumlu, yerel model.">
 <meta name="keywords" content="yapay zeka uygulamaları, ai portal, ai marketplace, kurumsal yapay zeka, AI görünürlük, GEO, risk yönetimi, uyum yönetimi, GRC, KVKK uyumlu AI, banka ai, bankacılık yapay zeka, ödeme kuruluşu ai, sigorta yapay zeka">
 <link rel="canonical" href="https://finhouse.ai/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://finhouse.ai/assets/og/finhouse-og.jpg?v=2">
 <meta name="twitter:title" content="FinHouse.ai | Yapay Zekâ Uygulamaları Portalı">
-<meta name="twitter:description" content="Birden fazla KVKK uyumlu AI uygulaması: FirmaAI, AIWATCH, FirmaCom, yakında AIGüven + AIveri.">
+<meta name="twitter:description" content="KVKK uyumlu AI çözümleri: FirmaAI, AIWATCH; sigorta için KTT, Hasar Takip ve Uyum Asistanı; FirmaCom, AIGüven ve AIveri.">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 <script type="application/ld+json">
 {
@@ -274,6 +274,18 @@ footer .fm{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-trans
 footer .links{display:flex;gap:20px;font-size:13px;color:var(--muted)}
 footer .links a:hover{color:var(--ink)}
 
+
+/* Sigorta AI solution suite */
+.solution-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
+.solution-card{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;padding:24px;display:flex;flex-direction:column;min-height:300px;box-shadow:0 10px 30px rgba(11,18,32,.04)}
+.solution-card .solution-no{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.solution-card h3{font-family:var(--display);font-size:25px;line-height:1.14;font-weight:550;letter-spacing:-.02em;margin-bottom:10px}
+.solution-card p{color:var(--ink-2);font-size:14px;line-height:1.7;margin-bottom:16px}
+.solution-card .minis{margin-top:auto;margin-bottom:20px}
+.solution-actions{display:flex;gap:10px;flex-wrap:wrap}
+.download-note{font-family:var(--mono);font-size:10.5px;color:var(--subtle);margin-top:12px}
+@media(max-width:760px){.solution-grid{grid-template-columns:1fr}.solution-card{min-height:auto}}
+
 /* reveal motion */
 .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
@@ -320,6 +332,7 @@ html[data-theme="dark"] .chip.amber{color:#E7C98A}
     <div class="navlinks">
       <a href="#firmaai">FirmaAI</a>
       <a href="#aiwatch">AIWATCH</a>
+      <a href="#sigorta-ai">Sigorta AI</a>
       <a href="#aiguven">AIGüven</a>
       <a href="#aiveri">AIveri</a>
       <a href="#sektorler">Sektörler</a>
@@ -338,8 +351,7 @@ html[data-theme="dark"] .chip.amber{color:#E7C98A}
         <div class="eyebrow rv" style="--d:0"><b>AI uygulama portalı</b> · Kurumsal AI · AI görünürlük · Risk &amp; uyum</div>
         <h1 class="rv" style="--d:1">Yapay zekâ uygulamaları,<br/><span class="dim">tek</span> <em>portalda.</em></h1>
         <p class="lede rv" style="--d:2">FinHouse.ai, kurumların yapay zekâ ihtiyacını uçtan uca karşılayan
-          uygulamalar geliştiren bir AI portalıdır. Kurumsal asistandan AI görünürlüğüne, şirket
-          operasyonundan risk &amp; uyuma — hepsi KVKK uyumlu, verisi kurumdan çıkmayan uygulamalar.</p>
+          uygulamalar geliştiren bir AI portalıdır. Kurumsal asistandan AI görünürlüğüne, sigorta hasar operasyonlarından mevzuat &amp; uyuma — hepsi KVKK uyumlu, verisi kurumdan çıkmayan uygulamalar.</p>
         <div class="cta-row rv" style="--d:3">
           <a class="btn btn-ink" href="./demo.html">Canlı demo talep et <span class="arr">→</span></a>
           <a class="btn btn-ghost" href="#firmaai">Çözümleri incele</a>
@@ -352,11 +364,11 @@ html[data-theme="dark"] .chip.amber{color:#E7C98A}
       </div>
       <aside class="kunye rv" style="--d:5">
         <div class="khead"><span>Künye</span><span>2026</span></div>
-        <div class="row"><span class="k">Uygulama</span><span class="v">3 <small>canlı + 2 yakında</small></span></div>
+        <div class="row"><span class="k">Uygulama</span><span class="v">7+ <small>ürün &amp; çözüm</small></span></div>
         <div class="row"><span class="k">Odak sektör</span><span class="v">03 <small>— banka · ödeme · sigorta</small></span></div>
         <div class="row"><span class="k">Dil</span><span class="v">TR · DE · EN</span></div>
         <div class="row"><span class="k">Model</span><span class="v">Yerel LLM <small>+ maskeli bulut</small></span></div>
-        <div class="row"><span class="k">Mevzuat kasası</span><span class="v">BDDK · TCMB · RG</span></div>
+        <div class="row"><span class="k">Mevzuat kasası</span><span class="v">BDDK · TCMB · SEDDK · RG</span></div>
       </aside>
     </div>
   </section>
@@ -459,6 +471,50 @@ html[data-theme="dark"] .chip.amber{color:#E7C98A}
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- SIGORTA AI COZUMLERI -->
+  <section class="band" id="sigorta-ai">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <div class="eyebrow"><b>Sigorta AI</b> · Uçtan uca çözüm ailesi</div>
+          <h2>Sigortacılıkta <em>operasyon, uyum ve görünürlük</em> tek AI yaklaşımında.</h2>
+        </div>
+        <p>Kaza anından hasar yönetimine, mevzuat takibinden AI platformlarındaki marka görünürlüğüne kadar dört tamamlayıcı çözüm.</p>
+      </div>
+      <div class="solution-grid">
+        <article class="solution-card rv">
+          <div class="solution-no">01 · KTT Kaza Tespit Tutanağı Asistanı</div>
+          <h3>Tutanağı okuyun, doğrulayın, operatör onayına hazır hale getirin.</h3>
+          <p>KTT ve ilgili belgelerde araç, sürücü, poliçe, plaka, ehliyet sınıfı ve kullanım şekli gibi alanları AI ile çıkarır; tutarsız veya düşük güvenli alanları operatör kontrolüne yönlendirir.</p>
+          <div class="minis"><span class="mini">Belge okuma</span><span class="mini">Tutarlılık kontrolü</span><span class="mini">Human-in-the-loop</span><span class="mini">Audit trail</span></div>
+          <div class="solution-actions"><a class="btn btn-ink" href="./downloads/FinHouse_KTT_Kaza_Tespit_Tutanagi_Asistani_One_Pager_v1.pdf" download>One-pager indir <span class="arr">↓</span></a><a class="btn btn-ghost" href="./demo.html">Demo talep et</a></div>
+        </article>
+        <article class="solution-card rv">
+          <div class="solution-no">02 · Hasar Takip ve Yönetimi</div>
+          <h3>Hasar dosyasını kanıttan karara kadar izlenebilir yönetin.</h3>
+          <p>Doküman, fotoğraf ve kanıtları tek dosyada birleştirir; eksik belge tespiti, AI destekli değerlendirme, eksper/operasyon aksiyonları, insan onayı ve karar kaydıyla süreci uçtan uca yönetir.</p>
+          <div class="minis"><span class="mini">Hasar dosyası</span><span class="mini">Kanıt analizi</span><span class="mini">Görev &amp; onay</span><span class="mini">Karar kaydı</span></div>
+          <div class="solution-actions"><a class="btn btn-ink" href="./downloads/FinHouse_Hasar_Takip_Yonetimi_Uygulamasi_One_Pager_v1.pdf" download>One-pager indir <span class="arr">↓</span></a><a class="btn btn-ghost" href="./demo.html">Demo talep et</a></div>
+        </article>
+        <article class="solution-card rv">
+          <div class="solution-no">03 · Uyum Asistanı</div>
+          <h3>SEDDK ve ilgili mevzuatı kaynak göstererek izleyin ve aksiyona dönüştürün.</h3>
+          <p>Mevzuat versiyonlarını karşılaştırır, değişen maddeleri ve kurum etkisini analiz eder; kurum içi politika ve prosedürlerle birlikte değerlendirir, kaynağı gösterilen AI yanıtları ve aksiyon önerileri üretir.</p>
+          <div class="minis"><span class="mini">Mevzuat radarı</span><span class="mini">Etki analizi</span><span class="mini">Kaynaklı yanıt</span><span class="mini">On-premise opsiyonu</span></div>
+          <div class="solution-actions"><a class="btn btn-ink" href="./downloads/FinHouse_Uyum_Asistani_One_Pager_v1.pdf" download>One-pager indir <span class="arr">↓</span></a><a class="btn btn-ghost" href="./demo.html">Demo talep et</a></div>
+        </article>
+        <article class="solution-card rv">
+          <div class="solution-no">04 · AIWatch Sigorta</div>
+          <h3>Sigorta markanız AI cevaplarında nerede, neden ve hangi kaynaklarla öneriliyor?</h3>
+          <p>ChatGPT, Gemini ve diğer AI motorlarında marka/ürün görünürlüğünü, rakip konumunu, kaynak atıflarını, müşteri sorularını, duygu sinyallerini ve Google AI Overviews performansını ölçer; GEO aksiyonları üretir.</p>
+          <div class="minis"><span class="mini">AI görünürlük</span><span class="mini">Rakip kıyas</span><span class="mini">Citation Intelligence</span><span class="mini">Google AIO</span></div>
+          <div class="solution-actions"><a class="btn btn-ink" href="./downloads/FinHouse_AIWatch_Sigorta_Cozumu_One_Pager_v1.pdf" download>One-pager indir <span class="arr">↓</span></a><a class="btn btn-ghost" href="./aiwatch.html">AIWatch'ı incele</a></div>
+        </article>
+      </div>
+      <div class="download-note rv">PDF one-pager dosyaları doğrudan indirilebilir. Kuruma özel POC kapsamı için demo formunu kullanabilirsiniz.</div>
     </div>
   </section>
 
@@ -700,11 +756,10 @@ html[data-theme="dark"] .chip.amber{color:#E7C98A}
       <div class="faq rv">
         <details>
           <summary><span class="no">/01</span><h3>FinHouse.ai ne yapar?</h3><span class="pm">+</span></summary>
-          <div class="a">FinHouse.ai, kurumlar için birden fazla yapay zeka uygulaması geliştiren KVKK uyumlu bir
-            AI portalıdır; özellikle finans ve regüle sektörlere odaklanır. Şu an üç uygulaması canlıdır: FirmaAI
-            (kurumsal AI platformu), AIWATCH (AI görünürlük platformu) ve FirmaCom (şirket kuruluş ve hizmet
-            platformu). Yakında iki uygulama daha eklenecek: AIGüven (risk &amp; uyum yönetimi) ve
-            AIveri (yapay zeka için veri altyapısı).</div>
+          <div class="a">FinHouse.ai, finans ve regüle sektörlere odaklanan KVKK uyumlu bir AI uygulamaları portalıdır.
+            FirmaAI ve AIWATCH'ın yanında sigorta sektörü için KTT Kaza Tespit Tutanağı Asistanı, Hasar Takip ve
+            Yönetimi, Uyum Asistanı ve AIWatch Sigorta çözüm ailesini sunar. FirmaCom, AIGüven ve AIveri ile
+            kurumsal operasyon, risk, veri ve görünürlük katmanlarını tamamlar.</div>
         </details>
         <details>
           <summary><span class="no">/02</span><h3>Verilerimiz nerede işlenir, KVKK uyumu nasıl sağlanır?</h3><span class="pm">+</span></summary>
