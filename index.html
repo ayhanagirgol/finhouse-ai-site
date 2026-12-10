@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <script>(function(){try{var t=localStorage.getItem('fh-theme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <title>FinHouse.ai | FirmaAI ve Kurumsal Yapay Zekâ Çözümleri</title>
-<meta name="description" content="Veriniz şirketinizde kalsın. Türkiye’deki kurumlar için FirmaAI: kurum içi yapay zekâ, LDAP entegrasyonu, Türkçe belgeler ve mevzuat takibi. Şirketinize özel model eğitimi için FirmaiLLM pilot planını keşfedin.">
+<meta name="description" content="Veriniz şirketinizde kalsın. Kurum içi FirmaAI ve LDAP entegrasyonu. FirmaLLM Studio ile şirketinize özel model eğitimi pilotunu ve uygunluk anketini keşfedin.">
 <meta name="keywords" content="yapay zeka uygulamaları, ai portal, ai marketplace, kurumsal yapay zeka, AI görünürlük, GEO, risk yönetimi, uyum yönetimi, GRC, KVKK uyumlu AI, banka ai, bankacılık yapay zeka, ödeme kuruluşu ai, sigorta yapay zeka">
 <link rel="canonical" href="https://finhouse.ai/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -322,7 +322,13 @@ html[data-theme="dark"] .chip.amber{color:#E7C98A}
 .needs-entry{display:grid;grid-template-columns:1fr 1.25fr auto;gap:12px;align-items:end;margin-top:24px;padding:18px;border:1px solid var(--line-strong);border-radius:16px;background:#eef1ff;color:#1e3052}
 .needs-entry label{display:grid;gap:5px;font-size:13px;font-weight:600}
 .needs-entry select{min-width:0;width:100%;min-height:43px;padding:8px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
-#kurum-ici,#ajanlar,#firmaillm-egitim,#yol-haritasi{scroll-margin-top:85px}
+#kurum-ici,#ajanlar,#firmaillm-egitim,#yol-haritasi,#model-uygunluk{scroll-margin-top:85px}
+.fit-card{padding:clamp(20px,4vw,36px);border:1px solid var(--line-strong);border-radius:18px;background:color-mix(in srgb,var(--accent-tint) 60%,var(--paper))}
+.fit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.fit-grid label{display:grid;align-content:start;gap:5px;font-size:14px;font-weight:600}
+.fit-grid select{min-height:44px;width:100%;padding:8px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.fit-card [hidden]{display:none}
+.fit-result:not(:empty){padding:14px;margin-top:14px;border-radius:8px;background:var(--surface);color:var(--ink)}
 .agent-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
 .agent-step{padding:22px;border-radius:16px;background:#e8f3ee;color:#203d36}
 .agent-step:nth-child(3n+2){background:#eeecfa;color:#352e59}
@@ -336,7 +342,7 @@ html[data-theme="dark"] .agent-step{background:#1e3436;color:#e0f2ec}
 html[data-theme="dark"] .agent-step:nth-child(3n+2){background:#2b2945;color:#eeebff}
 html[data-theme="dark"] .agent-step:nth-child(3n){background:#3a2f28;color:#f9eadb}
 @media(min-width:961px) and (max-width:1130px){.navlinks{gap:12px}}
-@media(max-width:760px){.needs-entry,.agent-steps{grid-template-columns:1fr}.needs-entry .btn{width:100%}}
+@media(max-width:760px){.needs-entry,.agent-steps,.fit-grid{grid-template-columns:1fr}.needs-entry .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -353,6 +359,7 @@ html[data-theme="dark"] .agent-step:nth-child(3n){background:#3a2f28;color:#f9ea
     <a class="wordmark" href="./index.html">finhouse<i>.ai</i></a>
     <div class="navlinks">
       <a href="#firmaai">FirmaAI</a>
+      <a href="#firmaillm-egitim">FirmaLLM Studio</a>
       <a href="#ajanlar">Ajanlar</a>
       <a href="#yol-haritasi">Yol Haritası</a>
       <a href="#aiwatch">AIWATCH</a>
@@ -387,7 +394,7 @@ html[data-theme="dark"] .agent-step:nth-child(3n){background:#3a2f28;color:#f9ea
           </label>
           <label>Öncelikli ihtiyaç
             <select name="need">
-              <option value="">Seçiniz</option><option>Kurumsal sohbet ve şirket bilgisi</option><option>Mevzuat ve uyum</option><option>GİB yayın takibi</option><option>Resmî Gazete takibi</option><option>Dijital Vergi Dairesi takibi</option><option>Sigorta ve KTT</option><option>CFO ve finans</option><option>Kurum içi yapay zekâ</option><option>FirmaiLLM model eğitimi</option>
+              <option value="">Seçiniz</option><option>Kurumsal sohbet ve şirket bilgisi</option><option>Mevzuat ve uyum</option><option>GİB yayın takibi</option><option>Resmî Gazete takibi</option><option>Dijital Vergi Dairesi takibi</option><option>Sigorta ve KTT</option><option>CFO ve finans</option><option>Kurum içi yapay zekâ</option><option value="FirmaiLLM model eğitimi">FirmaLLM Studio · Model eğitimi</option>
             </select>
           </label>
           <button class="btn btn-ink" type="submit">Devam et <span class="arr">→</span></button>
@@ -396,7 +403,7 @@ html[data-theme="dark"] .agent-step:nth-child(3n){background:#3a2f28;color:#f9ea
           <span class="chip sage"><span class="pulse"></span>Veri ve model kurum içinde</span>
           <span class="chip">LDAP / Active Directory</span>
           <span class="chip">ISO/IEC 27001 sertifikasyon hazırlığı</span>
-          <a class="chip" href="#firmaillm-egitim">Şirketinize özel model eğitimi · Pilot planı</a>
+          <a class="chip" href="#model-uygunluk">FirmaLLM Studio · Model eğitimi uygunluk anketi</a>
         </div>
       </div>
       <aside class="kunye rv" style="--d:5">
@@ -407,6 +414,54 @@ html[data-theme="dark"] .agent-step:nth-child(3n){background:#3a2f28;color:#f9ea
         <div class="row"><span class="k">Kurulum</span><span class="v">Kendi sunucunuz <small>· yerel model</small></span></div>
         <div class="row"><span class="k">Mevzuat kasası</span><span class="v">BDDK · TCMB · SEDDK · RG</span></div>
       </aside>
+    </div>
+  </section>
+
+  <section class="band" id="model-uygunluk" aria-labelledby="fitTitle">
+    <div class="wrap">
+      <div class="fit-card">
+        <div class="eyebrow"><b>FirmaLLM Studio</b> · Kısa uygunluk anketi</div>
+        <h2 id="fitTitle">Model eğitimi kurumunuza <em>uygun mu?</em></h2>
+        <p>Dört soruyla ince ayar pilotunun mu, şirket belgelerinizde kaynaklı aramanın mı daha uygun olduğunu görün. Yanıtlar tarayıcınızda değerlendirilir.</p>
+        <form id="modelFitForm">
+          <div class="fit-grid">
+            <label for="fitGoal">En önemli ihtiyacınız
+              <select id="fitGoal" required>
+                <option value="">Seçiniz</option>
+                <option value="behavior">Modelin üslubunu, çıktı biçimini veya davranışını uyarlamak</option>
+                <option value="search">Güncel şirket belgelerine dayanarak yanıt almak</option>
+                <option value="explore">Henüz net değil</option>
+              </select>
+            </label>
+            <label for="fitExamples">Örnekleriniz hazır mı?
+              <select id="fitExamples" required>
+                <option value="">Seçiniz</option>
+                <option value="ready">Sentetik veya eğitim için izinli örneklerimiz var</option>
+                <option value="prepare">Örnekleri hazırlamamız gerekiyor</option>
+              </select>
+            </label>
+            <label for="fitMetric">Başarıyı nasıl ölçeceğinizi biliyor musunuz?
+              <select id="fitMetric" required>
+                <option value="">Seçiniz</option>
+                <option value="ready">Evet, örneğin doğru sınıflandırma oranıyla</option>
+                <option value="prepare">Hayır, birlikte belirleyelim</option>
+              </select>
+            </label>
+            <label for="fitLocal">Kurulum beklentiniz
+              <select id="fitLocal" required>
+                <option value="">Seçiniz</option>
+                <option value="local">Model ve veri şirketimizde kalmalı</option>
+                <option value="discuss">Seçenekleri birlikte değerlendirelim</option>
+              </select>
+            </label>
+          </div>
+          <div class="cta-row">
+            <button class="btn btn-ink" type="submit">Öneriyi gör <span class="arr">→</span></button>
+            <a class="btn btn-ghost" id="fitContinue" hidden>İhtiyaç analizine devam et</a>
+          </div>
+          <div id="fitResult" class="fit-result" role="status"></div>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -492,14 +547,14 @@ html[data-theme="dark"] .agent-step:nth-child(3n){background:#3a2f28;color:#f9ea
     <div class="wrap">
       <div class="spread">
         <div class="intro">
-          <div class="eyebrow"><b>FirmaiLLM</b> · Yol haritası</div>
-          <h2>Yapay zekâ modelinizi <em>birlikte oluşturalım ve eğitelim.</em></h2>
-          <p>FirmaiLLM ile temel modelleri kurumunuzun Türkçe iş diline, belge türlerine ve iş akışlarına uyarlamayı hedefliyoruz. Yalnızca sentetik veya eğitim için ayrıca izin verilmiş örnekler kullanılacak. Pilotun kurum içinde çalıştırılması ve sonucun temel modelle yan yana ölçülmesi planlanıyor.</p>
+          <div class="eyebrow"><b>FinHouse ürün seti</b> · Pilot planı</div>
+          <h2>FirmaLLM Studio · <em>Modelinizi birlikte eğitelim.</em></h2>
+          <p>FirmaLLM Studio ile temel modelleri kurumunuzun Türkçe iş diline, belge türlerine ve iş akışlarına uyarlamayı hedefliyoruz. Yalnızca sentetik veya eğitim için ayrıca izin verilmiş örnekler kullanılacak. Pilotun kurum içinde çalıştırılması ve sonucun temel modelle yan yana ölçülmesi planlanıyor.</p>
           <div class="chips"><span class="chip sage">Kurum üslubuyla taslak üretimi</span><span class="chip">Kuruma özel belge sınıflandırma</span><span class="chip">İş araçlarını doğru kullanma</span></div>
           <p><strong>Altyapınızı seçelim, birlikte kuralım.</strong> Mevcut GPU kapasitenizi, verinin nerede kalacağını ve erişim gereksinimlerinizi değerlendirip şirket sunucusu veya size ayrılmış altyapı için bir pilot planı çıkaralım.</p>
           <div class="cta-row">
             <a class="btn btn-ink" href="./firmaillm-simulasyon.html">Eğitim simülasyonunu dene <span class="arr">→</span></a>
-            <a class="btn btn-ghost" href="./demo.html#model-uygunluk">Model eğitimi bize uygun mu?</a>
+            <a class="btn btn-ghost" href="#model-uygunluk">Model eğitimi bize uygun mu?</a>
           </div>
         </div>
         <ol class="featlist training-flow" aria-label="Planlanan model eğitimi adımları">
@@ -536,7 +591,7 @@ html[data-theme="dark"] .agent-step:nth-child(3n){background:#3a2f28;color:#f9ea
           <div class="feat">
             <span class="no">/03</span>
             <div><h3>Yol haritası: KEP, teşvik ve entegrasyonlar</h3>
-              <p>KEP iletilerinden süre ve aksiyon takibi, KOSGEB ve teşvik süreçleri, muhasebe ve ERP bağlantıları geliştirme planında. <a href="#firmaillm-egitim">FirmaiLLM model eğitimi</a> için de kontrollü pilot hedefleniyor.</p></div>
+              <p>KEP iletilerinden süre ve aksiyon takibi, KOSGEB ve teşvik süreçleri, muhasebe ve ERP bağlantıları geliştirme planında. <a href="#firmaillm-egitim">FirmaLLM Studio</a> için de kontrollü model eğitimi pilotu hedefleniyor.</p></div>
           </div>
         </div>
       </div>
@@ -913,7 +968,7 @@ html[data-theme="dark"] .agent-step:nth-child(3n){background:#3a2f28;color:#f9ea
           <div class="a">AIGüven, kurumsal risk ve mevzuat uyumuna odaklanır. Erken erişim kapsamı için FinHouse ekibiyle görüşebilirsiniz.</div>
         </details>
       </div>
-      <div class="cta-row"><a class="btn btn-outline" href="./demo.html#model-uygunluk">Model eğitimi uygunluk anketi <span class="arr">→</span></a></div>
+      <div class="cta-row"><a class="btn btn-outline" href="#model-uygunluk">Model eğitimi uygunluk anketi <span class="arr">→</span></a></div>
     </div>
   </section>
 
@@ -952,6 +1007,7 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
 </script>
 <script>(function(){var b=document.getElementById('themeToggle');if(!b)return;b.addEventListener('click',function(){var d=document.documentElement.getAttribute('data-theme')==='dark';var n=d?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('fh-theme',n);}catch(e){}});})();</script>
+<script src="./model-uygunluk.js" defer></script>
 <script src="/fa.js" defer></script>
 </body>
 </html>

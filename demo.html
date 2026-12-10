@@ -75,12 +75,6 @@ h1 em{font-style:italic;font-weight:400;color:var(--accent)}
 .demo-hero{background:color-mix(in srgb,var(--accent-tint) 75%,var(--paper))}
 .analysis-fields{border:1px solid var(--line-strong);border-radius:12px;padding:16px;background:var(--accent-tint)}
 .analysis-fields legend{padding:0 6px;color:var(--ink);font-weight:600}
-.fit-section{margin-top:24px;scroll-margin-top:85px}
-.fit-section h2{margin:6px 0 10px;color:var(--ink);font-family:var(--display);font-size:clamp(26px,4vw,38px)}
-.fit-section p{margin-bottom:16px}
-.fit-section .actions{margin-top:16px;padding-top:16px;align-items:center}
-.fit-section .btn[hidden]{display:none}
-.fit-result:not(:empty){margin-top:16px;padding:14px;background:var(--accent-tint);border-radius:9px;color:var(--ink)}
 #demoForm{scroll-margin-top:85px}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .field{display:flex;flex-direction:column;gap:7px}
@@ -156,49 +150,6 @@ html[data-theme="dark"] .chip.amber{color:#E7C98A}
   </header>
 
   <div class="wrap">
-    <section class="formcard fit-section" id="model-uygunluk" aria-labelledby="fitTitle">
-      <div class="eyebrow"><b>FirmaiLLM</b> · Kısa uygunluk anketi</div>
-      <h2 id="fitTitle">Model eğitimi kurumunuza uygun mu?</h2>
-      <p>Kurum üslubuyla taslak hazırlayan, belgeleri sınıflandıran veya tekrarlanan iş akışlarında tutarlı sonuç veren bir model istiyorsanız bu anketle başlayın. Yanıtlar tarayıcınızda değerlendirilir.</p>
-      <form id="modelFitForm">
-        <div class="fgrid">
-          <label class="field" for="fitGoal">En önemli ihtiyacınız
-            <select id="fitGoal" required>
-              <option value="">Seçiniz</option>
-              <option value="behavior">Modelin üslubunu, çıktı biçimini veya davranışını uyarlamak</option>
-              <option value="search">Güncel şirket belgelerine dayanarak yanıt almak</option>
-              <option value="explore">Henüz net değil</option>
-            </select>
-          </label>
-          <label class="field" for="fitExamples">Örnekleriniz hazır mı?
-            <select id="fitExamples" required>
-              <option value="">Seçiniz</option>
-              <option value="ready">Sentetik veya eğitim için izinli örneklerimiz var</option>
-              <option value="prepare">Örnekleri hazırlamamız gerekiyor</option>
-            </select>
-          </label>
-          <label class="field" for="fitMetric">Başarıyı nasıl ölçeceğinizi biliyor musunuz?
-            <select id="fitMetric" required>
-              <option value="">Seçiniz</option>
-              <option value="ready">Evet, örneğin doğru sınıflandırma oranıyla</option>
-              <option value="prepare">Hayır, birlikte belirleyelim</option>
-            </select>
-          </label>
-          <label class="field" for="fitLocal">Kurulum beklentiniz
-            <select id="fitLocal" required>
-              <option value="">Seçiniz</option>
-              <option value="local">Model ve veri şirketimizde kalmalı</option>
-              <option value="discuss">Seçenekleri birlikte değerlendirelim</option>
-            </select>
-          </label>
-        </div>
-        <div class="actions">
-          <button class="btn btn-ink" type="submit">Öneriyi gör <span class="arr">→</span></button>
-          <a class="btn btn-outline" id="fitContinue" href="#demoForm" hidden>İhtiyaç analizine devam et</a>
-        </div>
-        <div id="fitResult" class="fit-result" role="status"></div>
-      </form>
-    </section>
     <div class="split">
       <!-- FORM -->
       <div class="formcard">
@@ -225,7 +176,7 @@ html[data-theme="dark"] .chip.amber{color:#E7C98A}
                   <select id="teamSize" name="teamSize"><option value="">Seçiniz</option><option>1–50</option><option>51–200</option><option>201–500</option><option>501+</option></select>
                 </label>
                 <label class="field" for="need">Öncelikli ihtiyaç
-                  <select id="need" name="need"><option value="">Seçiniz</option><option>Kurumsal sohbet ve şirket bilgisi</option><option>Mevzuat ve uyum</option><option>GİB yayın takibi</option><option>Resmî Gazete takibi</option><option>Dijital Vergi Dairesi takibi</option><option>Sigorta ve KTT</option><option>CFO ve finans</option><option>Kurum içi yapay zekâ</option><option>FirmaiLLM model eğitimi</option></select>
+                  <select id="need" name="need"><option value="">Seçiniz</option><option>Kurumsal sohbet ve şirket bilgisi</option><option>Mevzuat ve uyum</option><option>GİB yayın takibi</option><option>Resmî Gazete takibi</option><option>Dijital Vergi Dairesi takibi</option><option>Sigorta ve KTT</option><option>CFO ve finans</option><option>Kurum içi yapay zekâ</option><option value="FirmaiLLM model eğitimi">FirmaLLM Studio · Model eğitimi</option></select>
                 </label>
                 <label class="field" for="deployment">Kurulum tercihi
                   <select id="deployment" name="deployment"><option value="">Henüz belirlenmedi</option><option>Kurum içi</option><option>Özel bulut</option><option>Bulut</option></select>
@@ -291,33 +242,6 @@ html[data-theme="dark"] .chip.amber{color:#E7C98A}
 
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
-(function(){
-  const form = document.getElementById("modelFitForm");
-  const result = document.getElementById("fitResult");
-  const continueLink = document.getElementById("fitContinue");
-  form.addEventListener("submit", function(event){
-    event.preventDefault();
-    const goal = form.querySelector("#fitGoal").value;
-    const ready = form.querySelector("#fitExamples").value === "ready" && form.querySelector("#fitMetric").value === "ready";
-    const local = form.querySelector("#fitLocal").value === "local";
-    const recommendation = goal === "search"
-      ? "Önce şirket belgelerinizle kaynaklı aramayı deneyelim. İçerik sık değişiyorsa belgeler güncellenebilir; modeli yeniden eğitmek gerekmez."
-      : goal === "behavior" && ready
-        ? "İnce ayar pilotu uygun görünüyor. İzinli örneklerle başlayıp temel modelle aynı senaryolarda karşılaştıralım."
-        : "Önce keşif yapalım. İş akışınızı, eğitim için uygun örnekleri ve ölçülecek hedefi birlikte belirleyelim.";
-    result.textContent = recommendation + (local ? " Pilot için şirket içi altyapıyı esas alalım." : "");
-    continueLink.hidden = false;
-  });
-  form.addEventListener("change", function(){
-    result.textContent = "";
-    continueLink.hidden = true;
-  });
-  continueLink.addEventListener("click", function(){
-    const goal = form.querySelector("#fitGoal").value;
-    document.getElementById("need").value = goal === "search" ? "Kurumsal sohbet ve şirket bilgisi" : "FirmaiLLM model eğitimi";
-    if (form.querySelector("#fitLocal").value === "local") document.getElementById("deployment").value = "Kurum içi";
-  });
-})();
 (function(){
   const form = document.getElementById("demoForm");
   const statusEl = document.getElementById("demoStatus");
