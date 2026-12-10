@@ -92,12 +92,16 @@
     {
       "@type":"FAQPage",
       "mainEntity":[
-        {"@type":"Question","name":"FinHouse.ai ne yapar?","acceptedAnswer":{"@type":"Answer","text":"FinHouse.ai, kurumlar için birden fazla yapay zeka uygulaması geliştiren KVKK uyumlu bir AI portalıdır; özellikle finans ve regüle sektörlere odaklanır. Şu an üç uygulaması canlıdır: FirmaAI (kurumsal AI platformu), AIWATCH (AI görünürlük platformu) ve FirmaCom (şirket kuruluş ve hizmet platformu). Yakında iki uygulama daha eklenecek: AIGüven (risk & uyum yönetimi) ve AIveri (yapay zeka için veri altyapısı)."}},
-        {"@type":"Question","name":"Verilerimiz nerede işlenir, KVKK uyumu nasıl sağlanır?","acceptedAnswer":{"@type":"Answer","text":"Kişisel veri içeren sorgular kurumun kendi altyapısındaki yerel büyük dil modelinde işlenir; buluta gitmesi gereken içerik önce maskelenir. Sistem on-premise kurulabilir, ajan aksiyonları denetim izine yazılır ve kritik adımlar insan onayına düşer."}},
-        {"@type":"Question","name":"FirmaAI nedir?","acceptedAnswer":{"@type":"Answer","text":"FirmaAI, şirketin yapay zeka işletim sistemidir: C-level AI yönetim kurulu, chat-first kurumsal asistan, araç kullanan otonom ajanlar ve Stüdyo ile teklif, sözleşme, sunum ve rapor üretimi tek platformda toplanır. Türkçe, Almanca ve İngilizce çalışır."}},
-        {"@type":"Question","name":"GEO (Generative Engine Optimization) nedir, AIWATCH ne ölçer?","acceptedAnswer":{"@type":"Answer","text":"GEO, markanın yapay zeka motorlarının cevaplarındaki görünürlüğünü ölçme ve iyileştirme disiplinidir. AIWATCH; ChatGPT, Gemini, DeepSeek, Llama ve Qwen'de marka anlatımını, Google AI Overview'daki varlığı ve AI cevaplarının atıf kaynaklarını ölçer, halüsinasyonları tespit eder."}},
-        {"@type":"Question","name":"Pilot süreci nasıl işler?","acceptedAnswer":{"@type":"Answer","text":"Bir saatlik keşif görüşmesinde use case ve mevcut sistemler dinlenir; pilot kapsamı ve ölçüm KPI'ları birlikte tanımlanır. Pilot ölçülebilir sonuç ürettikten sonra yaygınlaştırma planlanır."}},
-        {"@type":"Question","name":"FirmaCom kimin için?","acceptedAnswer":{"@type":"Answer","text":"Yeni şirket kuranlar ve kurulu şirketler için: kuruluş belge setini üretir, yolculuğu adım adım takip eder; banka, POS, e-imza/KEP ve sigorta gibi hizmetlerde alternatif karşılaştırma ve başvuru takibi sunar. Müşteriye ücretsizdir."}}
+         {"@type":"Question","name":"FirmaAI nedir?","acceptedAnswer":{"@type":"Answer","text":"FirmaAI; şirket belgelerinde kaynaklı arama, kurumsal sohbet, belge üretimi ve mevzuat takibini bir araya getirir. Kullanılabilen modüller ve iş araçları kurumun kurulumuna ve erişim yetkilerine göre belirlenir."}},
+         {"@type":"Question","name":"Verimiz şirket dışına çıkar mı?","acceptedAnswer":{"@type":"Answer","text":"Yalnızca yerel kurulumda belgeler, sohbetler ve model işlemleri şirket altyapınızda kalır. Bulut modeli veya dış web erişimi kullanılacaksa bunlar kurumunuzun politikası ve izinleriyle ayrıca yapılandırılır."}},
+         {"@type":"Question","name":"LDAP veya Active Directory ile giriş yapılabilir mi?","acceptedAnswer":{"@type":"Answer","text":"Evet. Çalışanlar mevcut kurumsal hesaplarıyla giriş yapabilir. Grup eşlemesi ve FirmaAI rolleriyle erişim yönetilir; kurum politikasına göre çok faktörlü doğrulama uygulanabilir."}},
+         {"@type":"Question","name":"ISO/IEC 27001 sertifikası var mı?","acceptedAnswer":{"@type":"Answer","text":"Sertifikasyon hazırlığı kapsamında erişim, oturum, denetim kaydı ve bağımlılık güvenliği kontrolleri geliştiriliyor. Bu hazırlık bir sertifika beyanı değildir."}},
+         {"@type":"Question","name":"Türkiye’de hangi resmî kaynaklar takip ediliyor?","acceptedAnswer":{"@type":"Answer","text":"Resmî Gazete ve mevzuat takibi kurumun kaynak kapsamına göre yapılandırılır. GİB Yayın Takip Ajanı kamuya açık yayınlara odaklanır. Kuruma özel Dijital Vergi Dairesi takibi yol haritasındadır."}},
+         {"@type":"Question","name":"Şirketimize özel model eğitimi kimlere uygun?","acceptedAnswer":{"@type":"Answer","text":"Tekrarlanan bir iş akışı, eğitim için izinli veya sentetik örnekler ve ölçülebilir bir başarı hedefi olan ekipler için ince ayar pilotu değerlendirilebilir. Öncelik güncel şirket belgelerinden yanıt almaksa önce kaynaklı belge araması denenir."}},
+         {"@type":"Question","name":"Pilot süreci nasıl işler?","acceptedAnswer":{"@type":"Answer","text":"Önce iş akışını, veri sınırını ve başarı ölçütünü belirleriz. Uygun senaryoda pilotu dar kapsamda dener, ölçüm sonuçlarına göre yaygınlaştırmayı değerlendiririz."}},
+         {"@type":"Question","name":"GEO nedir, AIWATCH ne ölçer?","acceptedAnswer":{"@type":"Answer","text":"GEO, markanın yapay zekâ yanıtlarındaki görünürlüğünü ölçme ve iyileştirme yaklaşımıdır. AIWATCH marka anlatımını ve AI yanıtlarının başvurduğu kaynakları izler."}},
+         {"@type":"Question","name":"FirmaCom kimin için?","acceptedAnswer":{"@type":"Answer","text":"Yeni şirket kuran veya mevcut şirketi için kurumsal hizmet arayan ekipler içindir. Kuruluş adımları, belge hazırlığı ve hizmet başvurularının takibine odaklanır."}},
+         {"@type":"Question","name":"AIGüven hangi ihtiyaca odaklanır?","acceptedAnswer":{"@type":"Answer","text":"AIGüven, kurumsal risk ve mevzuat uyumuna odaklanır. Erken erişim kapsamı için FinHouse ekibiyle görüşebilirsiniz."}}
       ]
     }
   ]
@@ -489,10 +493,13 @@ html[data-theme="dark"] .agent-step:nth-child(3n){background:#3a2f28;color:#f9ea
       <div class="spread">
         <div class="intro">
           <div class="eyebrow"><b>FirmaiLLM</b> · Yol haritası</div>
-          <h2>Şirketinize özel <em>eğitilen yapay zekâ modelleri.</em></h2>
+          <h2>Yapay zekâ modelinizi <em>birlikte oluşturalım ve eğitelim.</em></h2>
           <p>FirmaiLLM ile temel modelleri kurumunuzun Türkçe iş diline, belge türlerine ve iş akışlarına uyarlamayı hedefliyoruz. Yalnızca sentetik veya eğitim için ayrıca izin verilmiş örnekler kullanılacak. Pilotun kurum içinde çalıştırılması ve sonucun temel modelle yan yana ölçülmesi planlanıyor.</p>
           <div class="chips"><span class="chip sage">Kurum üslubuyla taslak üretimi</span><span class="chip">Kuruma özel belge sınıflandırma</span><span class="chip">İş araçlarını doğru kullanma</span></div>
-          <div class="cta-row"><a class="btn btn-ink" href="./demo.html?need=FirmaiLLM+model+e%C4%9Fitimi">Eğitim pilotunu görüşelim <span class="arr">→</span></a></div>
+          <div class="cta-row">
+            <a class="btn btn-ink" href="./demo.html#model-uygunluk">Model eğitimi bize uygun mu? <span class="arr">→</span></a>
+            <a class="btn btn-ghost" href="./demo.html?need=FirmaiLLM+model+e%C4%9Fitimi">Eğitim pilotunu görüşelim</a>
+          </div>
         </div>
         <ol class="featlist training-flow" aria-label="Planlanan model eğitimi adımları">
           <li class="feat"><span class="no" aria-hidden="true">/01</span><div><h3>Amaç seç</h3><p>İş senaryosunu ve başarılı sayılacak sonucu belirle.</p></div></li>
@@ -859,55 +866,53 @@ html[data-theme="dark"] .agent-step:nth-child(3n){background:#3a2f28;color:#f9ea
       <div class="sec-head rv">
         <div>
           <div class="eyebrow"><b>08</b> · Sık sorulanlar</div>
-          <h2>Kısa cevaplar, <em>net</em> taahhütler.</h2>
+          <h2>Sıkça sorulan <em>sorular.</em></h2>
         </div>
         <p>Burada olmayan sorunuz için: info@finhouse.ai</p>
       </div>
       <div class="faq rv">
         <details>
-          <summary><span class="no">/01</span><h3>FinHouse.ai ne yapar?</h3><span class="pm">+</span></summary>
-          <div class="a">FinHouse.ai, finans ve regüle sektörlere odaklanan KVKK uyumlu bir AI uygulamaları portalıdır.
-            FirmaAI ve AIWATCH'ın yanında sigorta sektörü için KTT Kaza Tespit Tutanağı Asistanı, Hasar Takip ve
-            Yönetimi, Uyum Asistanı ve AIWatch Sigorta çözüm ailesini sunar. FirmaCom, AIGüven ve AIveri ile
-            kurumsal operasyon, risk, veri ve görünürlük katmanlarını tamamlar.</div>
+          <summary><span class="no">/01</span><h3>FirmaAI nedir?</h3><span class="pm">+</span></summary>
+          <div class="a">FirmaAI; şirket belgelerinde kaynaklı arama, kurumsal sohbet, belge üretimi ve mevzuat takibini bir araya getirir. Kullanılabilen modüller ve iş araçları kurumun kurulumuna ve erişim yetkilerine göre belirlenir.</div>
         </details>
         <details>
-          <summary><span class="no">/02</span><h3>Verilerimiz nerede işlenir, KVKK uyumu nasıl sağlanır?</h3><span class="pm">+</span></summary>
-          <div class="a">Kişisel veri içeren sorgular kurumun kendi altyapısındaki yerel büyük dil modelinde işlenir;
-            buluta gitmesi gereken içerik önce maskelenir. Sistem on-premise kurulabilir, ajan aksiyonları denetim
-            izine yazılır ve kritik adımlar insan onayına düşer.</div>
+          <summary><span class="no">/02</span><h3>Verimiz şirket dışına çıkar mı?</h3><span class="pm">+</span></summary>
+          <div class="a">Yalnızca yerel kurulumda belgeler, sohbetler ve model işlemleri şirket altyapınızda kalır. Bulut modeli veya dış web erişimi kullanılacaksa bunlar kurumunuzun politikası ve izinleriyle ayrıca yapılandırılır.</div>
         </details>
         <details>
-          <summary><span class="no">/03</span><h3>FirmaAI nedir?</h3><span class="pm">+</span></summary>
-          <div class="a">FirmaAI, şirketin yapay zeka işletim sistemidir: C-level AI yönetim kurulu, chat-first kurumsal
-            asistan, araç kullanan otonom ajanlar ve Stüdyo ile teklif, sözleşme, sunum ve rapor üretimi tek platformda
-            toplanır. Türkçe, Almanca ve İngilizce çalışır.</div>
+          <summary><span class="no">/03</span><h3>LDAP veya Active Directory ile giriş yapılabilir mi?</h3><span class="pm">+</span></summary>
+          <div class="a">Evet. Çalışanlar mevcut kurumsal hesaplarıyla giriş yapabilir. Grup eşlemesi ve FirmaAI rolleriyle erişim yönetilir; kurum politikasına göre çok faktörlü doğrulama uygulanabilir.</div>
         </details>
         <details>
-          <summary><span class="no">/04</span><h3>GEO nedir, AIWATCH ne ölçer?</h3><span class="pm">+</span></summary>
-          <div class="a">GEO (Generative Engine Optimization), markanın yapay zeka motorlarının cevaplarındaki
-            görünürlüğünü ölçme ve iyileştirme disiplinidir. AIWATCH; ChatGPT, Gemini, DeepSeek, Llama ve Qwen'de
-            marka anlatımını, Google AI Overview'daki varlığı ve AI cevaplarının atıf kaynaklarını ölçer,
-            halüsinasyonları tespit eder.</div>
+          <summary><span class="no">/04</span><h3>ISO/IEC 27001 sertifikası var mı?</h3><span class="pm">+</span></summary>
+          <div class="a">Sertifikasyon hazırlığı kapsamında erişim, oturum, denetim kaydı ve bağımlılık güvenliği kontrolleri geliştiriliyor. Bu hazırlık bir sertifika beyanı değildir.</div>
         </details>
         <details>
-          <summary><span class="no">/05</span><h3>Pilot süreci nasıl işler?</h3><span class="pm">+</span></summary>
-          <div class="a">Bir saatlik keşif görüşmesinde use case ve mevcut sistemler dinlenir; pilot kapsamı ve ölçüm
-            KPI'ları birlikte tanımlanır. Pilot ölçülebilir sonuç ürettikten sonra yaygınlaştırma planlanır.</div>
+          <summary><span class="no">/05</span><h3>Türkiye’de hangi resmî kaynaklar takip ediliyor?</h3><span class="pm">+</span></summary>
+          <div class="a">Resmî Gazete ve mevzuat takibi kurumun kaynak kapsamına göre yapılandırılır. GİB Yayın Takip Ajanı kamuya açık yayınlara odaklanır. Kuruma özel Dijital Vergi Dairesi takibi yol haritasındadır.</div>
         </details>
         <details>
-          <summary><span class="no">/06</span><h3>FirmaCom kimin için?</h3><span class="pm">+</span></summary>
-          <div class="a">Yeni şirket kuranlar ve kurulu şirketler için: kuruluş belge setini üretir, yolculuğu adım adım
-            takip eder; banka, POS, e-imza/KEP ve sigorta gibi hizmetlerde alternatif karşılaştırma ve başvuru takibi
-            sunar. Müşteriye ücretsizdir.</div>
+          <summary><span class="no">/06</span><h3>Şirketimize özel model eğitimi kimlere uygun?</h3><span class="pm">+</span></summary>
+          <div class="a">Tekrarlanan bir iş akışı, eğitim için izinli veya sentetik örnekler ve ölçülebilir bir başarı hedefi olan ekipler için ince ayar pilotu değerlendirilebilir. Öncelik güncel şirket belgelerinden yanıt almaksa önce kaynaklı belge araması denenir.</div>
         </details>
         <details>
-          <summary><span class="no">/07</span><h3>AIGüven ne zaman geliyor?</h3><span class="pm">+</span></summary>
-          <div class="a">AIGüven, kurumsal risk ve mevzuat uyumu yönetim uygulamamızdır; şu an geliştirme
-            aşamasında ve erken erişime hazırlanıyor. Mevzuat radarı (BDDK, KVKK, SPK, MASAK, Resmî Gazete),
-            uyum kontrol otomasyonu ve denetime hazır kanıt üretimi sunacak. Erken erişim için: info@finhouse.ai.</div>
+          <summary><span class="no">/07</span><h3>Pilot süreci nasıl işler?</h3><span class="pm">+</span></summary>
+          <div class="a">Önce iş akışını, veri sınırını ve başarı ölçütünü belirleriz. Uygun senaryoda pilotu dar kapsamda dener, ölçüm sonuçlarına göre yaygınlaştırmayı değerlendiririz.</div>
+        </details>
+        <details>
+          <summary><span class="no">/08</span><h3>GEO nedir, AIWATCH ne ölçer?</h3><span class="pm">+</span></summary>
+          <div class="a">GEO, markanın yapay zekâ yanıtlarındaki görünürlüğünü ölçme ve iyileştirme yaklaşımıdır. AIWATCH marka anlatımını ve AI yanıtlarının başvurduğu kaynakları izler.</div>
+        </details>
+        <details>
+          <summary><span class="no">/09</span><h3>FirmaCom kimin için?</h3><span class="pm">+</span></summary>
+          <div class="a">Yeni şirket kuran veya mevcut şirketi için kurumsal hizmet arayan ekipler içindir. Kuruluş adımları, belge hazırlığı ve hizmet başvurularının takibine odaklanır.</div>
+        </details>
+        <details>
+          <summary><span class="no">/10</span><h3>AIGüven hangi ihtiyaca odaklanır?</h3><span class="pm">+</span></summary>
+          <div class="a">AIGüven, kurumsal risk ve mevzuat uyumuna odaklanır. Erken erişim kapsamı için FinHouse ekibiyle görüşebilirsiniz.</div>
         </details>
       </div>
+      <div class="cta-row"><a class="btn btn-outline" href="./demo.html#model-uygunluk">Model eğitimi uygunluk anketi <span class="arr">→</span></a></div>
     </div>
   </section>
 
