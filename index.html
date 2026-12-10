@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <script>(function(){try{var t=localStorage.getItem('fh-theme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <title>FinHouse.ai | FirmaAI ve Kurumsal Yapay Zekâ Çözümleri</title>
-<meta name="description" content="FirmaAI ile kurumsal sohbet, şirket bilgisi, belge üretimi ve mevzuat takibi. Sigorta, risk ve uyum çözümlerini, kurum içi kurulum seçeneklerini ve ürün yol haritasını keşfedin.">
+<meta name="description" content="Türkiye’deki kurumlar için FirmaAI: Türkçe kurumsal sohbet, şirket bilgisi, belge üretimi ve Türkiye mevzuat takibi. Kurum içi kurulum seçeneklerini ve FirmaiLLM yol haritasını keşfedin.">
 <meta name="keywords" content="yapay zeka uygulamaları, ai portal, ai marketplace, kurumsal yapay zeka, AI görünürlük, GEO, risk yönetimi, uyum yönetimi, GRC, KVKK uyumlu AI, banka ai, bankacılık yapay zeka, ödeme kuruluşu ai, sigorta yapay zeka">
 <link rel="canonical" href="https://finhouse.ai/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -318,12 +318,15 @@ html[data-theme="dark"] .chip.amber{color:#E7C98A}
 .needs-entry{display:grid;grid-template-columns:1fr 1.25fr auto;gap:12px;align-items:end;margin-top:24px;padding:18px;border:1px solid var(--line-strong);border-radius:16px;background:#eef1ff;color:#1e3052}
 .needs-entry label{display:grid;gap:5px;font-size:13px;font-weight:600}
 .needs-entry select{min-width:0;width:100%;min-height:43px;padding:8px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
-#ajanlar,#yol-haritasi{scroll-margin-top:85px}
+#ajanlar,#firmaillm-egitim,#yol-haritasi{scroll-margin-top:85px}
 .agent-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
 .agent-step{padding:22px;border-radius:16px;background:#e8f3ee;color:#203d36}
 .agent-step:nth-child(3n+2){background:#eeecfa;color:#352e59}
 .agent-step:nth-child(3n){background:#faefdf;color:#533b25}
 .agent-step h3{margin:0 0 8px}
+.training-flow{list-style:none;margin:0}
+.training-flow .feat{align-items:start}
+.training-flow .no{color:var(--accent-ink)}
 html[data-theme="dark"] .needs-entry{background:#202b44;color:var(--ink)}
 html[data-theme="dark"] .agent-step{background:#1e3436;color:#e0f2ec}
 html[data-theme="dark"] .agent-step:nth-child(3n+2){background:#2b2945;color:#eeebff}
@@ -365,9 +368,9 @@ html[data-theme="dark"] .agent-step:nth-child(3n){background:#3a2f28;color:#f9ea
   <section class="hero">
     <div class="wrap">
       <div>
-        <div class="eyebrow rv" style="--d:0"><b>AI uygulama portalı</b> · Kurumsal AI · AI görünürlük · Risk &amp; uyum</div>
-        <h1 class="rv" style="--d:1">Kurumunuzun işi için <em>yapay zekâ.</em></h1>
-        <p class="lede rv" style="--d:2">FirmaAI ile şirket belgelerinizde arayın, mevzuat değişikliklerini takip edin ve günlük işleri sohbetten yürütün. FinHouse portföyü ayrıca sigorta operasyonları, risk ve uyum ile yapay zekâ görünürlüğüne odaklanan çözümler sunar.</p>
+        <div class="eyebrow rv" style="--d:0"><b>Türkiye odaklı</b> · Kurumsal yapay zekâ · Risk &amp; uyum</div>
+        <h1 class="rv" style="--d:1">Türkiye’deki kurumlar için <em>yapay zekâ.</em></h1>
+        <p class="lede rv" style="--d:2">FirmaAI ile Türkçe şirket belgelerinizde arayın, Resmî Gazete ve mevzuat değişikliklerini takip edin, günlük işleri sohbetten yürütün. FinHouse portföyü sigorta, finans, risk ve uyum süreçlerine de odaklanır.</p>
         <div class="cta-row rv" style="--d:3">
           <a class="btn btn-ink" href="./demo.html">İhtiyaç analizine başla <span class="arr">→</span></a>
           <a class="btn btn-ghost" href="#ajanlar">Ajanları keşfet</a>
@@ -380,7 +383,7 @@ html[data-theme="dark"] .agent-step:nth-child(3n){background:#3a2f28;color:#f9ea
           </label>
           <label>Öncelikli ihtiyaç
             <select name="need">
-              <option value="">Seçiniz</option><option>Kurumsal sohbet ve şirket bilgisi</option><option>Mevzuat ve uyum</option><option>GİB yayın takibi</option><option>Resmî Gazete takibi</option><option>Dijital Vergi Dairesi takibi</option><option>Sigorta ve KTT</option><option>CFO ve finans</option><option>Kurum içi yapay zekâ</option>
+              <option value="">Seçiniz</option><option>Kurumsal sohbet ve şirket bilgisi</option><option>Mevzuat ve uyum</option><option>GİB yayın takibi</option><option>Resmî Gazete takibi</option><option>Dijital Vergi Dairesi takibi</option><option>Sigorta ve KTT</option><option>CFO ve finans</option><option>Kurum içi yapay zekâ</option><option>FirmaiLLM model eğitimi</option>
             </select>
           </label>
           <button class="btn btn-ink" type="submit">Devam et <span class="arr">→</span></button>
@@ -465,6 +468,27 @@ html[data-theme="dark"] .agent-step:nth-child(3n){background:#3a2f28;color:#f9ea
     </div>
   </section>
 
+  <section class="band" id="firmaillm-egitim">
+    <div class="wrap">
+      <div class="spread">
+        <div class="intro">
+          <div class="eyebrow"><b>FirmaiLLM</b> · Yol haritası</div>
+          <h2>Model eğitimi, <em>sonucu görünür.</em></h2>
+          <p>Türkiye’deki kurumların Türkçe iş diline, belge türlerine ve çalışma biçimine uygun modeller geliştirmesi için görsel bir ince ayar alanı planlıyoruz. Eğitim süreci izlenebilecek, sonuçlar temel modelle karşılaştırılabilecek.</p>
+          <div class="chips"><span class="chip sage">Türkçe kurum dili</span><span class="chip">Türkiye’ye özgü belge akışları</span><span class="chip">Araç kullanımı</span></div>
+          <div class="cta-row"><a class="btn btn-ink" href="./demo.html?need=FirmaiLLM+model+e%C4%9Fitimi">Eğitim pilotunu görüşelim <span class="arr">→</span></a></div>
+        </div>
+        <ol class="featlist training-flow" aria-label="Planlanan model eğitimi adımları">
+          <li class="feat"><span class="no" aria-hidden="true">/01</span><div><h3>Amaç seç</h3><p>İş senaryosunu ve başarılı sayılacak sonucu belirle.</p></div></li>
+          <li class="feat"><span class="no" aria-hidden="true">/02</span><div><h3>Veri karnesini incele</h3><p>Sentetik veya eğitim için ayrıca izin verilmiş örneklerin sayısını, tekrarlarını ve kişisel veri bulgularını gör.</p></div></li>
+          <li class="feat"><span class="no" aria-hidden="true">/03</span><div><h3>Eğitimi izle</h3><p>Kuyruk durumunu, ilerlemeyi ve öğrenme eğrisini tek ekranda takip et.</p></div></li>
+          <li class="feat"><span class="no" aria-hidden="true">/04</span><div><h3>Önce ve sonrayı karşılaştır</h3><p>Temel model ile ince ayarlı modelin aynı sorulara verdiği yanıtları ve değerlendirme sonuçlarını yan yana gör.</p></div></li>
+          <li class="feat"><span class="no" aria-hidden="true">/05</span><div><h3>Onaya gönder</h3><p>Başarı ölçütlerini karşılayan modeli kontrollü kullanıma al; gerektiğinde önceki sürüme dön.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <section class="band" id="yol-haritasi">
     <div class="wrap">
       <div class="spread">
@@ -488,7 +512,7 @@ html[data-theme="dark"] .agent-step:nth-child(3n){background:#3a2f28;color:#f9ea
           <div class="feat">
             <span class="no">/03</span>
             <div><h3>Yol haritası: KEP, teşvik ve entegrasyonlar</h3>
-              <p>KEP iletilerinden süre ve aksiyon takibi, KOSGEB ve teşvik süreçleri, muhasebe ve ERP bağlantıları geliştirme planında.</p></div>
+              <p>KEP iletilerinden süre ve aksiyon takibi, KOSGEB ve teşvik süreçleri, muhasebe ve ERP bağlantıları geliştirme planında. <a href="#firmaillm-egitim">FirmaiLLM model eğitimi</a> için de kontrollü pilot hedefleniyor.</p></div>
           </div>
         </div>
       </div>
