@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <script>(function(){try{var t=localStorage.getItem('fh-theme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-<title>Demo Talebi | FinHouse.ai</title>
+<title>İhtiyaç Analizi ve Demo Talebi | FinHouse.ai</title>
 <meta name="description" content="FinHouse.ai çözümleri için demo talebi bırakın. Bankacılık, ödeme ve sigorta için KVKK uyumlu, ölçülebilir yapay zeka çözümleri.">
 <link rel="canonical" href="https://finhouse.ai/demo">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -72,6 +72,9 @@ h1 em{font-style:italic;font-weight:400;color:var(--accent)}
 .split{display:grid;grid-template-columns:7fr 5fr;gap:56px;padding:32px 0 64px;align-items:start}
 /* form */
 .formcard{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;padding:30px}
+.demo-hero{background:color-mix(in srgb,var(--accent-tint) 75%,var(--paper))}
+.analysis-fields{border:1px solid var(--line-strong);border-radius:12px;padding:16px;background:var(--accent-tint)}
+.analysis-fields legend{padding:0 6px;color:var(--ink);font-weight:600}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .field{display:flex;flex-direction:column;gap:7px}
 .field.span2{grid-column:1/-1}
@@ -139,10 +142,9 @@ html[data-theme="dark"] .chip.amber{color:#E7C98A}
 <main>
   <header class="demo-hero">
     <div class="wrap">
-      <div class="eyebrow"><b>Demo</b> · İletişim</div>
-      <h1>Bir saatlik keşifle <em>başlayalım.</em></h1>
-      <p>Formu doldurun; use case'inizi, mevcut sistemlerinizi ve KVKK gereksinimlerinizi dinleyip
-         pilot kapsamını ve ölçüm KPI'larını birlikte tanımlayalım.</p>
+      <div class="eyebrow"><b>İhtiyaç analizi</b> · Pilot ve demo</div>
+      <h1>Hangi işi <em>iyileştirelim?</em></h1>
+      <p>Ekibinizi ve öncelikli iş akışınızı anlatın. Keşif görüşmesinde veri kaynaklarını, kurulum seçeneğini ve pilotun başarı ölçütünü birlikte belirleyelim.</p>
     </div>
   </header>
 
@@ -157,14 +159,35 @@ html[data-theme="dark"] .chip.amber{color:#E7C98A}
             <div class="field"><label>E-posta</label><input required name="email" type="email" placeholder="ornek@firma.com"></div>
             <div class="field"><label>Şirket</label><input name="company" type="text" placeholder="Firma adı"></div>
             <div class="field"><label>Telefon</label><input name="phone" type="tel" placeholder="+90 ..."></div>
-            <div class="field span2"><label>Sektör</label>
-              <select name="sector">
+            <div class="field span2"><label for="sector">Sektör</label>
+              <select id="sector" name="sector">
+                <option value="">Seçiniz</option>
                 <option value="Bankacılık">Bankacılık</option>
                 <option value="Ödeme &amp; E-Para">Ödeme &amp; E-Para</option>
                 <option value="Sigorta">Sigorta</option>
                 <option value="Diğer">Diğer</option>
               </select>
             </div>
+            <fieldset class="field span2 analysis-fields">
+              <legend>İhtiyaç analizi</legend>
+              <div class="fgrid">
+                <label class="field" for="teamSize">Ekip büyüklüğü
+                  <select id="teamSize" name="teamSize"><option value="">Seçiniz</option><option>1–50</option><option>51–200</option><option>201–500</option><option>501+</option></select>
+                </label>
+                <label class="field" for="need">Öncelikli ihtiyaç
+                  <select id="need" name="need"><option value="">Seçiniz</option><option>Kurumsal sohbet ve şirket bilgisi</option><option>Mevzuat ve uyum</option><option>GİB yayın takibi</option><option>Resmî Gazete takibi</option><option>Dijital Vergi Dairesi takibi</option><option>Sigorta ve KTT</option><option>CFO ve finans</option><option>Kurum içi yapay zekâ</option></select>
+                </label>
+                <label class="field" for="deployment">Kurulum tercihi
+                  <select id="deployment" name="deployment"><option value="">Henüz belirlenmedi</option><option>Kurum içi</option><option>Özel bulut</option><option>Bulut</option></select>
+                </label>
+                <label class="field" for="systems">Mevcut sistemler
+                  <input id="systems" name="systems" maxlength="250" placeholder="Örn. ERP, belge yönetimi, KEP">
+                </label>
+                <label class="field span2" for="outcome">Pilot başarı ölçütü
+                  <input id="outcome" name="outcome" maxlength="250" placeholder="Örn. belge inceleme süresini kısaltmak">
+                </label>
+              </div>
+            </fieldset>
             <div class="field span2"><span class="lbl">İlgilendiğiniz çözümler</span>
               <div class="checks">
                 <label class="check"><input type="checkbox" name="solutions" value="IDP & Doküman Zekâsı"> IDP &amp; Doküman Zekâsı</label>
@@ -228,6 +251,13 @@ document.getElementById('y').textContent = new Date().getFullYear();
   const val = (n) => { const el = form.querySelector('[name="'+n+'"]'); return el ? (el.value||"").trim() : ""; };
   const checked = (n) => Array.from(form.querySelectorAll('input[name="'+n+'"]:checked')).map(i=>i.value);
 
+  const params = new URLSearchParams(window.location.search);
+  for (const name of ["teamSize", "need"]) {
+    const control = form.elements.namedItem(name);
+    const selected = params.get(name);
+    if (selected && Array.from(control.options).some(option => option.value === selected)) control.value = selected;
+  }
+
   function buildBody(){
     return [
       "Demo Talebi",
@@ -237,6 +267,11 @@ document.getElementById('y').textContent = new Date().getFullYear();
       "Şirket: " + (val("company") || "-"),
       "Telefon: " + (val("phone") || "-"),
       "Sektör: " + val("sector"),
+      "Ekip büyüklüğü: " + (val("teamSize") || "-"),
+      "Öncelikli ihtiyaç: " + (val("need") || "-"),
+      "Kurulum tercihi: " + (val("deployment") || "-"),
+      "Mevcut sistemler: " + (val("systems") || "-"),
+      "Pilot başarı ölçütü: " + (val("outcome") || "-"),
       "İlgilendiği Çözümler: " + (checked("solutions").length ? checked("solutions").join(", ") : "-"),
       "",
       "Açıklama:",
@@ -256,8 +291,8 @@ document.getElementById('y').textContent = new Date().getFullYear();
     e.preventDefault();
     if(statusEl) statusEl.textContent = "Gönderiliyor…";
     const fd = new FormData(form);
-    const payload = {};
-    for (const [k,v] of fd.entries()) payload[k] = v;
+    const payload = Object.fromEntries(fd);
+    payload.solutions = fd.getAll("solutions");
     const fallbackMail = () => {
       if(statusEl) statusEl.innerHTML = 'Web gönderimi yapılamadı. Lütfen <a href="mailto:info@finhouse.ai?subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(buildBody())+'">info@finhouse.ai</a> adresine iletin (ya da "E-posta ile gönder").';
     };
@@ -272,6 +307,6 @@ document.getElementById('y').textContent = new Date().getFullYear();
 })();
 </script>
 <script>(function(){var b=document.getElementById('themeToggle');if(!b)return;b.addEventListener('click',function(){var d=document.documentElement.getAttribute('data-theme')==='dark';var n=d?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('fh-theme',n);}catch(e){}});})();</script>
-</bo  <script src="/fa.js" defer></script>
-dy>
+<script src="/fa.js" defer></script>
+</body>
 </html>

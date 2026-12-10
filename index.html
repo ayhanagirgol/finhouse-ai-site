@@ -4,21 +4,21 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <script>(function(){try{var t=localStorage.getItem('fh-theme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-<title>FinHouse.ai | Yapay Zekâ Uygulamaları Portalı</title>
-<meta name="description" content="FinHouse.ai; kurumlar için birden fazla yapay zeka uygulaması geliştiren AI portalı. FirmaAI kurumsal AI platformu, AIWATCH AI görünürlük platformu; sigorta için KTT, Hasar Takip, Uyum Asistanı çözümleri; FirmaCom ve yakında AIGüven (risk & uyum) + AIveri (AI veri altyapısı). KVKK uyumlu, yerel model.">
+<title>FinHouse.ai | FirmaAI ve Kurumsal Yapay Zekâ Çözümleri</title>
+<meta name="description" content="FirmaAI ile kurumsal sohbet, şirket bilgisi, belge üretimi ve mevzuat takibi. Sigorta, risk ve uyum çözümlerini, kurum içi kurulum seçeneklerini ve ürün yol haritasını keşfedin.">
 <meta name="keywords" content="yapay zeka uygulamaları, ai portal, ai marketplace, kurumsal yapay zeka, AI görünürlük, GEO, risk yönetimi, uyum yönetimi, GRC, KVKK uyumlu AI, banka ai, bankacılık yapay zeka, ödeme kuruluşu ai, sigorta yapay zeka">
 <link rel="canonical" href="https://finhouse.ai/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FinHouse.ai">
-<meta property="og:title" content="FinHouse.ai | Yapay Zekâ Uygulamaları Portalı">
-<meta property="og:description" content="Kurumlar için birden fazla KVKK uyumlu yapay zeka uygulaması geliştiren AI portalı: FirmaAI, AIWATCH, FirmaCom ve yakında AIGüven (risk & uyum) + AIveri (AI veri altyapısı).">
+<meta property="og:title" content="FinHouse.ai | FirmaAI ve Kurumsal Yapay Zekâ Çözümleri">
+<meta property="og:description" content="Kurumsal sohbet, şirket bilgisi, belge üretimi ve mevzuat takibi. FinHouse çözümlerini ve ürün yol haritasını keşfedin.">
 <meta property="og:url" content="https://finhouse.ai/">
 <meta property="og:image" content="https://finhouse.ai/assets/og/finhouse-og.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://finhouse.ai/assets/og/finhouse-og.jpg?v=2">
-<meta name="twitter:title" content="FinHouse.ai | Yapay Zekâ Uygulamaları Portalı">
-<meta name="twitter:description" content="KVKK uyumlu AI çözümleri: FirmaAI, AIWATCH; sigorta için KTT, Hasar Takip ve Uyum Asistanı; FirmaCom, AIGüven ve AIveri.">
+<meta name="twitter:title" content="FinHouse.ai | FirmaAI ve Kurumsal Yapay Zekâ Çözümleri">
+<meta name="twitter:description" content="FirmaAI, kurum içi yapay zekâ seçenekleri ve FinHouse ürün yol haritası.">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 <script type="application/ld+json">
 {
@@ -315,6 +315,21 @@ html[data-theme="dark"] .cta-band h2{color:#EAF0FB}
 html[data-theme="dark"] .cta-band .btn-paper{background:#EAF0FB;color:#0B1220;border-color:#EAF0FB}
 html[data-theme="dark"] .cta-band .btn-outline-p{color:#EAF0FB;border-color:rgba(234,240,251,.3)}
 html[data-theme="dark"] .chip.amber{color:#E7C98A}
+.needs-entry{display:grid;grid-template-columns:1fr 1.25fr auto;gap:12px;align-items:end;margin-top:24px;padding:18px;border:1px solid var(--line-strong);border-radius:16px;background:#eef1ff;color:#1e3052}
+.needs-entry label{display:grid;gap:5px;font-size:13px;font-weight:600}
+.needs-entry select{min-width:0;width:100%;min-height:43px;padding:8px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+#ajanlar,#yol-haritasi{scroll-margin-top:85px}
+.agent-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.agent-step{padding:22px;border-radius:16px;background:#e8f3ee;color:#203d36}
+.agent-step:nth-child(3n+2){background:#eeecfa;color:#352e59}
+.agent-step:nth-child(3n){background:#faefdf;color:#533b25}
+.agent-step h3{margin:0 0 8px}
+html[data-theme="dark"] .needs-entry{background:#202b44;color:var(--ink)}
+html[data-theme="dark"] .agent-step{background:#1e3436;color:#e0f2ec}
+html[data-theme="dark"] .agent-step:nth-child(3n+2){background:#2b2945;color:#eeebff}
+html[data-theme="dark"] .agent-step:nth-child(3n){background:#3a2f28;color:#f9eadb}
+@media(min-width:961px) and (max-width:1130px){.navlinks{gap:12px}}
+@media(max-width:760px){.needs-entry,.agent-steps{grid-template-columns:1fr}.needs-entry .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -331,6 +346,8 @@ html[data-theme="dark"] .chip.amber{color:#E7C98A}
     <a class="wordmark" href="./index.html">finhouse<i>.ai</i></a>
     <div class="navlinks">
       <a href="#firmaai">FirmaAI</a>
+      <a href="#ajanlar">Ajanlar</a>
+      <a href="#yol-haritasi">Yol Haritası</a>
       <a href="#aiwatch">AIWATCH</a>
       <a href="#sigorta-ai">Sigorta AI</a>
       <a href="#aiguven">AIGüven</a>
@@ -349,16 +366,28 @@ html[data-theme="dark"] .chip.amber{color:#E7C98A}
     <div class="wrap">
       <div>
         <div class="eyebrow rv" style="--d:0"><b>AI uygulama portalı</b> · Kurumsal AI · AI görünürlük · Risk &amp; uyum</div>
-        <h1 class="rv" style="--d:1">Yapay zekâ uygulamaları,<br/><span class="dim">tek</span> <em>portalda.</em></h1>
-        <p class="lede rv" style="--d:2">FinHouse.ai, kurumların yapay zekâ ihtiyacını uçtan uca karşılayan
-          uygulamalar geliştiren bir AI portalıdır. Kurumsal asistandan AI görünürlüğüne, sigorta hasar operasyonlarından mevzuat &amp; uyuma — hepsi KVKK uyumlu, verisi kurumdan çıkmayan uygulamalar.</p>
+        <h1 class="rv" style="--d:1">Kurumunuzun işi için <em>yapay zekâ.</em></h1>
+        <p class="lede rv" style="--d:2">FirmaAI ile şirket belgelerinizde arayın, mevzuat değişikliklerini takip edin ve günlük işleri sohbetten yürütün. FinHouse portföyü ayrıca sigorta operasyonları, risk ve uyum ile yapay zekâ görünürlüğüne odaklanan çözümler sunar.</p>
         <div class="cta-row rv" style="--d:3">
-          <a class="btn btn-ink" href="./demo.html">Canlı demo talep et <span class="arr">→</span></a>
-          <a class="btn btn-ghost" href="#firmaai">Çözümleri incele</a>
+          <a class="btn btn-ink" href="./demo.html">İhtiyaç analizine başla <span class="arr">→</span></a>
+          <a class="btn btn-ghost" href="#ajanlar">Ajanları keşfet</a>
         </div>
+        <form class="needs-entry" action="./demo.html" method="get" aria-label="İhtiyaç analizi başlangıcı">
+          <label>Ekip büyüklüğü
+            <select name="teamSize">
+              <option value="">Seçiniz</option><option>1–50</option><option>51–200</option><option>201–500</option><option>501+</option>
+            </select>
+          </label>
+          <label>Öncelikli ihtiyaç
+            <select name="need">
+              <option value="">Seçiniz</option><option>Kurumsal sohbet ve şirket bilgisi</option><option>Mevzuat ve uyum</option><option>GİB yayın takibi</option><option>Resmî Gazete takibi</option><option>Dijital Vergi Dairesi takibi</option><option>Sigorta ve KTT</option><option>CFO ve finans</option><option>Kurum içi yapay zekâ</option>
+            </select>
+          </label>
+          <button class="btn btn-ink" type="submit">Devam et <span class="arr">→</span></button>
+        </form>
         <div class="chips rv" style="--d:4">
-          <span class="chip sage"><span class="pulse"></span>Yerel model — veri dışarı çıkmaz</span>
-          <span class="chip">Audit-ready izlenebilirlik</span>
+          <span class="chip sage"><span class="pulse"></span>Kurum içi kurulum seçeneği</span>
+          <span class="chip">Kurum ve rol bazlı erişim</span>
           <span class="chip">Pilot → Yaygınlaştırma</span>
         </div>
       </div>
@@ -380,45 +409,86 @@ html[data-theme="dark"] .chip.amber{color:#E7C98A}
         <div class="intro rv">
           <div class="eyebrow"><b>01</b> · Ürün</div>
           <h2>FirmaAI — şirketinizin <em>yapay zekâ</em> işletim sistemi.</h2>
-          <p>C-level AI yönetim kurulu, chat-first kurumsal asistan ve araç kullanan otonom ajanlar.
-             Türkçe, Almanca ve İngilizce. On-premise (kendi GPU sunucunuz) veya bulut.</p>
+          <p>Kurumsal sohbet, şirket bilgisi, belge üretimi ve iş araçları tek çalışma alanında.
+             Türkçe, Almanca ve İngilizce. Kurum içi veya bulut kurulum seçenekleri.</p>
           <a class="btn btn-ink" href="https://app.finhouse.ai" target="_blank" rel="noopener">FirmaAI'yı dene <span class="arr">→</span></a>
           <div class="stat-strip">
             <div class="stat"><div class="n">C-Level</div><div class="l">AI yönetim kurulu</div></div>
             <div class="stat"><div class="n">3<i> dil</i></div><div class="l">TR · DE · EN</div></div>
-            <div class="stat"><div class="n">%100<i> yerel</i></div><div class="l">PII işleme</div></div>
+            <div class="stat"><div class="n">Yerel<i> model</i></div><div class="l">Kurum içi seçenek</div></div>
           </div>
         </div>
         <div class="featlist rv">
           <div class="feat">
             <span class="no">/01</span>
             <div>
-              <h3>AI yönetim kurulu + otonom ajanlar</h3>
-              <p>C-level persona'lar stratejik soruları kendi uzmanlık alanından yanıtlar. Ajanlar mail, takvim,
-                 görev, CRM ve doküman araçlarını kullanır; kritik aksiyonlar insan onayına düşer.
-                 Ajan tanımları JSON ile içe aktarılır — kuruma özel ajan dakikalar içinde.</p>
-              <div class="minis"><span class="mini">C-Level Board</span><span class="mini">Araç kullanan ajanlar</span><span class="mini">İnsan onayı (HITL)</span><span class="mini">Ajan içe aktarma</span></div>
+              <h3>Kurumsal sohbet ve uzman asistanlar</h3>
+              <p>Şirket belgelerine ve bilgi tabanına erişin. Kurumunuzda etkinleştirilen araçlarla e-posta, takvim ve görev süreçlerini sohbetten yürütün; onay gerektiren işlemleri uygulamadan önce gözden geçirin.</p>
+              <div class="minis"><span class="mini">Şirket bilgisi</span><span class="mini">İş araçları</span><span class="mini">İnsan onayı</span></div>
             </div>
           </div>
           <div class="feat">
             <span class="no">/02</span>
             <div>
-              <h3>Stüdyo: doküman üretimi + mail AI</h3>
-              <p>Teklif, sözleşme, sunum ve rapor üretimi (Word/Excel/PDF/PowerPoint) — chat'ten stüdyoya tek akış.
-                 Mail triyajı ve yanıt taslağı, sabah brifingi, işe alım ajanıyla evrak denetimi,
-                 WhatsApp'tan görev, banka ekstresi analizi.</p>
-              <div class="minis"><span class="mini">Teklif &amp; sözleşme</span><span class="mini">Sunum &amp; rapor</span><span class="mini">Mail triyaj</span><span class="mini">Ekstre analizi</span></div>
+              <h3>Belge üretimi ve inceleme</h3>
+              <p>Sohbetten rapor, taslak ve tablo hazırlayın; Word, Excel ve PDF çıktılarıyla çalışın. Kurum belgeleri için erişim kapsamı, kullanıcının rolüne göre belirlenir.</p>
+              <div class="minis"><span class="mini">Word</span><span class="mini">Excel</span><span class="mini">PDF</span></div>
             </div>
           </div>
           <div class="feat">
             <span class="no">/03</span>
             <div>
-              <h3>KVKK &amp; veri egemenliği</h3>
-              <p>Kişisel veri içeren sorgular kurum içindeki yerel modelde işlenir; buluta giden içerik maskelenir.
-                 Sektörel mevzuat kasası (BDDK, TCMB, Resmî Gazete) cevapları madde atıflı verir.
-                 Denetim izi ve karar kayıtları standart.</p>
-              <div class="minis"><span class="mini">Yerel LLM</span><span class="mini">PII maskeleme</span><span class="mini">Mevzuat RAG</span><span class="mini">Audit trail</span></div>
+              <h3>Mevzuat takibi ve kurum içi çalışma</h3>
+              <p>Resmî kaynakları izleyin, değişen metinleri karşılaştırın ve uyum ekibinizin incelemesine taşıyın. Model ve veri erişimi, kurumunuz için belirlenen kurulum ve politikalara göre yapılandırılır.</p>
+              <div class="minis"><span class="mini">Mevzuat takibi</span><span class="mini">Sürüm karşılaştırma</span><span class="mini">Yerel model seçeneği</span></div>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="ajanlar">
+    <div class="wrap">
+      <div class="intro">
+        <div class="eyebrow"><b>FirmaAI</b> · Agentic iş akışları</div>
+        <h2>Her ajan, <em>belirli bir iş için.</em></h2>
+        <p>Ajanlar yetkili kaynaklardan bilgi toplar ve iş akışında bir sonraki adımı hazırlar. Sonuç ve gerekli onay, ekibinizin önünde kalır.</p>
+      </div>
+      <div class="agent-steps">
+        <article class="agent-step"><h3>Şirket bilgi asistanı</h3><p>İlgili şirket belgelerini bulur ve kaynaklarıyla bir yanıt hazırlar.</p></article>
+        <article class="agent-step"><h3>Resmî Gazete ve Mevzuat Ajanı</h3><p>Resmî Gazete yayınlarını ve mevzuat değişikliklerini takip eder. İlgili duyuruları kaynak bağlantılarıyla uyum ekibinin incelemesine sunar.</p></article>
+        <article class="agent-step"><h3>GİB Yayın Takip Ajanı</h3><p>Gelir İdaresi Başkanlığının kamuya açık duyuru ve yayınlarını takip etmeye, ilgili kayıtları ayırıp kaynaklarıyla incelemeye taşımaya odaklanır.</p></article>
+        <article class="agent-step"><h3>Dijital Vergi Dairesi Takip Ajanı · Yol haritası</h3><p>Kuruma özel bildirim ve işlem durumlarını yetkili erişimle takip etmek, hatırlatma ve insan onaylı görev akışları oluşturmak hedefleniyor.</p></article>
+        <article class="agent-step"><h3>KTT · Pilot odağı</h3><p>Tutanak alanlarını okur ve kontrol gerektiren noktaları eksperin incelemesine taşır.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="yol-haritasi">
+    <div class="wrap">
+      <div class="spread">
+        <div class="intro rv">
+          <div class="eyebrow"><b>FirmaAI</b> · Ürün yol haritası</div>
+          <h2>Kurum süreçlerine <em>adım adım.</em></h2>
+          <p>Önce ölçülebilir bir iş akışı seçiyoruz; kurumun veri kaynakları, erişim rolleri ve kabul ölçütleriyle pilot kapsamını belirliyoruz.</p>
+          <a class="btn btn-ink" href="./demo.html">Pilot kapsamını görüşelim <span class="arr">→</span></a>
+        </div>
+        <div class="featlist rv">
+          <div class="feat">
+            <span class="no">/01</span>
+            <div><h3>Bugün: kurumsal asistan ve mevzuat</h3>
+              <p>Şirket bilgisine dayalı sohbet, belge üretimi ve mevzuat takibi. Kurulum ve modüller kurumun ihtiyaçlarına göre seçilir.</p></div>
+          </div>
+          <div class="feat">
+            <span class="no">/02</span>
+            <div><h3>Pilot odağı: hukuk, finans ve sigorta</h3>
+              <p>Hukukta emsal ve talep akışları, CFO’da kuruma özel finans görünümü, sigortada kaza tutanağı okuma ve eksper incelemesi.</p></div>
+          </div>
+          <div class="feat">
+            <span class="no">/03</span>
+            <div><h3>Yol haritası: KEP, teşvik ve entegrasyonlar</h3>
+              <p>KEP iletilerinden süre ve aksiyon takibi, KOSGEB ve teşvik süreçleri, muhasebe ve ERP bağlantıları geliştirme planında.</p></div>
           </div>
         </div>
       </div>
@@ -836,6 +906,6 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
 </script>
 <script>(function(){var b=document.getElementById('themeToggle');if(!b)return;b.addEventListener('click',function(){var d=document.documentElement.getAttribute('data-theme')==='dark';var n=d?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('fh-theme',n);}catch(e){}});})();</script>
+<script src="/fa.js" defer></script>
 </body>
-</htm  <script src="/fa.js" defer></script>
-l>
+</html>

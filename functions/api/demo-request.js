@@ -15,7 +15,15 @@ export async function onRequestPost(context) {
     } else { try { data = JSON.parse(await request.text()); } catch { data = {}; } }
 
     const name = s(data.name), email = s(data.email), company = s(data.company),
-      phone = s(data.phone), sector = s(data.sector), message = s(data.message);
+      phone = s(data.phone), sector = s(data.sector);
+    const needs = [
+      ["Ekip büyüklüğü", data.teamSize], ["Öncelikli ihtiyaç", data.need],
+      ["Kurulum tercihi", data.deployment], ["Mevcut sistemler", data.systems],
+      ["Pilot başarı ölçütü", data.outcome],
+    ].map(([label, value]) => [label, s(value).slice(0, 250)])
+      .filter(([, value]) => value)
+      .map(([label, value]) => `${label}: ${value}`);
+    const message = [...needs, s(data.message)].filter(Boolean).join("\n");
     let solutions = Array.isArray(data.solutions) ? data.solutions.join(", ") : s(data.solutions);
     if (!name || !email) return json({ ok: false, error: "name and email are required" }, 400);
 
