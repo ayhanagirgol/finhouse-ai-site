@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FirmaLLM Studio eğitim simülasyonu: model seçin, örnek dosyalar ekleyin ve eğitim izleme ekranını deneyin.">
+  <title>FirmaLLM Studio · Eğitim Simülasyonu | FinHouse.ai</title>
+  <link rel="icon" href="./favicon.ico">
+  <style>
+    :root{color-scheme:light dark;--bg:#f5f6fc;--paper:#fff;--ink:#1d2740;--muted:#505d76;--line:#cdd4e3;--violet:#eae7fa;--mint:#e1f2eb;--accent:#43338c;--button-text:#fff}
+    @media(prefers-color-scheme:dark){:root{--bg:#14192a;--paper:#20283e;--ink:#f0f3fb;--muted:#c0c9dc;--line:#56627d;--violet:#302949;--mint:#233c39;--accent:#d3c9ff;--button-text:#17112d}}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+    main,nav{max-width:1080px;margin:auto;padding:0 20px}
+    nav{display:flex;justify-content:space-between;gap:14px;padding-block:16px}
+    a{color:var(--accent)}
+    h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:12px 0}
+    h2{font-size:1.25rem;margin:0 0 12px}
+    p{margin:8px 0 14px}
+    .intro,.card{border:1px solid var(--line);border-radius:18px;padding:clamp(16px,4vw,28px)}
+    .intro{background:var(--violet);margin:18px 0}
+    .card{background:var(--paper);min-width:0}
+    .badge{display:inline-block;border-radius:999px;padding:4px 10px;background:var(--mint);font-weight:700;font-size:.85rem}
+    .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-bottom:26px}
+    @media(max-width:720px){.grid{grid-template-columns:1fr}}
+    label{display:block;font-weight:650;margin:14px 0 5px}
+    select,input{width:100%;max-width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+    .muted{color:var(--muted);font-size:.9rem}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+    button{font:inherit;font-weight:650;padding:8px 12px;border-radius:8px;border:1px solid var(--accent);background:var(--paper);color:var(--accent);cursor:pointer}
+    button[type=submit]{background:var(--accent);color:var(--button-text)}
+    button:disabled{opacity:.55;cursor:default}
+    ul,ol{padding-left:22px}
+    #dataList{overflow-wrap:anywhere}
+    .trace li{padding:4px 0}.trace li[data-state=active]{font-weight:700;color:var(--accent)}.trace li[data-state=done]{font-weight:650}
+    progress{width:100%;height:18px;accent-color:var(--accent)}
+    table{width:100%;border-collapse:collapse;font-size:.9rem}
+    caption{text-align:left;font-weight:700;margin-bottom:6px}
+    th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+    .comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+    .comparison section{padding:12px;border-radius:10px;background:var(--violet)}
+    .comparison section+section{background:var(--mint)}
+    .comparison h3{font-size:1rem;margin:0}
+    .comparison p{margin:6px 0 0}
+    @media(max-width:440px){.comparison{grid-template-columns:1fr}}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  </style>
+  <script src="./firmaillm-simulasyon.js" defer></script>
+</head>
+<body>
+  <nav aria-label="Üst menü">
+    <a href="./index.html#firmaillm-egitim">← FirmaLLM Studio</a>
+    <a href="./index.html#model-uygunluk">Uygunluk anketi</a>
+  </nav>
+  <main>
+    <header class="intro">
+      <span class="badge">Etkileşimli simülasyon</span>
+      <h1>Yapay zekâ modelinizi eğitmeyi deneyin.</h1>
+      <p>Modeli seçin, örnek veri ekleyin ve eğitim izleme ekranını görün.</p>
+      <p><strong>Bu bir demo:</strong> gerçek eğitim başlatılmaz. Dosyalar yüklenmez; yalnız seçtiğiniz dosyaların adı ve boyutu bu sayfada gösterilir. Gerçek pilotun şirket altyapınızda çalışması hedefleniyor.</p>
+    </header>
+    <div class="grid">
+      <section class="card" aria-labelledby="setupHeading">
+        <h2 id="setupHeading">1 · Eğitim ayarları</h2>
+        <form id="trainingForm">
+          <label for="baseModel">Temel model</label>
+          <select id="baseModel">
+            <option value="Qwen3 8B">Qwen3 8B · genel metin ve belge</option>
+            <option value="Llama 3.1 8B">Llama 3.1 8B · genel metin</option>
+            <option value="Mistral 7B">Mistral 7B · kompakt metin modeli</option>
+          </select>
+          <label for="trainingGoal">Eğitim amacı</label>
+          <select id="trainingGoal">
+            <option>Kurum üslubuyla taslak hazırlama</option>
+            <option>Belge sınıflandırma</option>
+            <option>İş araçlarını doğru kullanma</option>
+          </select>
+          <label for="trainingInfrastructure">Birlikte kuralım · altyapı tercihi</label>
+          <select id="trainingInfrastructure" aria-describedby="infrastructureHint">
+            <option value="">Kapasiteyi birlikte belirleyelim</option>
+            <option value="Kurum içi">Şirketinizin sunucusu · kurum içi</option>
+            <option value="Özel bulut">Kurumunuza ayrılmış özel bulut</option>
+            <option value="Bulut">Bulut seçeneğini değerlendirelim</option>
+          </select>
+          <p class="muted" id="infrastructureHint">Mevcut GPU, veri konumu ve erişim politikanızı birlikte değerlendirelim.</p>
+          <label for="trainingData">Örnek belgeler ve veri dosyaları</label>
+          <input id="trainingData" type="file" multiple accept=".pdf,.txt,.csv,.json,.jsonl,.docx" aria-describedby="dataHint">
+          <p class="muted" id="dataHint">PDF, TXT, CSV, JSON, JSONL veya DOCX seçin. Dosya seçmeden de sentetik örneklerle ilerleyebilirsiniz.</p>
+          <button type="button" id="sampleData">Sentetik örnekleri kullan</button>
+          <ul id="dataList" hidden></ul>
+          <p id="dataStatus" class="muted" role="status"></p>
+          <div class="actions">
+            <button type="submit" id="startTraining" disabled>Simülasyonu başlat</button>
+            <button type="button" id="stopTraining" disabled>Durdur</button>
+          </div>
+        </form>
+      </section>
+      <section class="card" aria-labelledby="monitorHeading">
+        <h2 id="monitorHeading">2 · Eğitim izleme</h2>
+        <p id="runSummary" class="muted">Modeli ve veriyi seçtikten sonra simülasyonu başlatın.</p>
+        <label for="trainingProgress">Simülasyon ilerlemesi</label>
+        <progress id="trainingProgress" max="100" value="0">0%</progress>
+        <output id="progressText" for="trainingProgress">0%</output>
+        <p id="trainingStatus" role="status">Henüz başlamadı.</p>
+        <ol class="trace" id="trainingTrace">
+          <li>Veri karnesi hazırlanıyor</li>
+          <li>Temel model ve ince ayar ayarları hazırlanıyor</li>
+          <li>Eğitim ve ara ölçüm yapılıyor</li>
+          <li>Temel modelle karşılaştırma hazırlanıyor</li>
+        </ol>
+        <table id="trainingMetrics" hidden>
+          <caption>Örnek metrikler · simülasyon</caption>
+          <thead><tr><th scope="col">Aşama</th><th scope="col">Eğitim kaybı (örnek)</th></tr></thead>
+          <tbody id="trainingMetricRows"></tbody>
+        </table>
+        <section id="trainingComplete" hidden aria-labelledby="resultHeading">
+          <h2 id="resultHeading">3 · Model ne öğrendi, ekibinize ne sunar?</h2>
+          <p class="muted">Aşağıdaki yanıtlar örnek senaryodur. Herhangi bir model eğitilmedi veya ölçülmedi.</p>
+          <p><strong>Öğrenmesi hedeflenen:</strong> <span id="learnedSkill"></span></p>
+          <p><strong>Örnek istek:</strong> <span id="exampleRequest"></span></p>
+          <div class="comparison">
+            <section><h3>Temel model · örnek</h3><p id="beforeAnswer"></p></section>
+            <section><h3>Kuruma uyarlanmış model · hedef örnek</h3><p id="afterAnswer"></p></section>
+          </div>
+          <p><strong>Ekibinize katkısı:</strong> <span id="teamBenefit"></span></p>
+          <p><strong>Pilotta nasıl ölçeceğiz?</strong> <span id="evaluationMetric"></span></p>
+          <p id="infrastructureNext"></p>
+          <a id="trainingContact" href="./demo.html?need=FirmaiLLM+model+e%C4%9Fitimi#demoForm">Altyapıyı seçelim, birlikte kuralım →</a>
+        </section>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
