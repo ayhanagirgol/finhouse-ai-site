@@ -329,7 +329,7 @@ document.getElementById('y').textContent = new Date().getFullYear();
   const checked = (n) => Array.from(form.querySelectorAll('input[name="'+n+'"]:checked')).map(i=>i.value);
 
   const params = new URLSearchParams(window.location.search);
-  for (const name of ["teamSize", "need"]) {
+  for (const name of ["teamSize", "need", "deployment"]) {
     const control = form.elements.namedItem(name);
     const selected = params.get(name);
     if (selected && Array.from(control.options).some(option => option.value === selected)) control.value = selected;

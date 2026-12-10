@@ -37,6 +37,12 @@
     table{width:100%;border-collapse:collapse;font-size:.9rem}
     caption{text-align:left;font-weight:700;margin-bottom:6px}
     th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+    .comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+    .comparison section{padding:12px;border-radius:10px;background:var(--violet)}
+    .comparison section+section{background:var(--mint)}
+    .comparison h3{font-size:1rem;margin:0}
+    .comparison p{margin:6px 0 0}
+    @media(max-width:440px){.comparison{grid-template-columns:1fr}}
     :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   </style>
   <script src="./firmaillm-simulasyon.js" defer></script>
@@ -69,6 +75,14 @@
             <option>Belge sınıflandırma</option>
             <option>İş araçlarını doğru kullanma</option>
           </select>
+          <label for="trainingInfrastructure">Birlikte kuralım · altyapı tercihi</label>
+          <select id="trainingInfrastructure" aria-describedby="infrastructureHint">
+            <option value="">Kapasiteyi birlikte belirleyelim</option>
+            <option value="Kurum içi">Şirketinizin sunucusu · kurum içi</option>
+            <option value="Özel bulut">Kurumunuza ayrılmış özel bulut</option>
+            <option value="Bulut">Bulut seçeneğini değerlendirelim</option>
+          </select>
+          <p class="muted" id="infrastructureHint">Mevcut GPU, veri konumu ve erişim politikanızı birlikte değerlendirelim.</p>
           <label for="trainingData">Örnek belgeler ve veri dosyaları</label>
           <input id="trainingData" type="file" multiple accept=".pdf,.txt,.csv,.json,.jsonl,.docx" aria-describedby="dataHint">
           <p class="muted" id="dataHint">PDF, TXT, CSV, JSON, JSONL veya DOCX seçin. Dosya seçmeden de sentetik örneklerle ilerleyebilirsiniz.</p>
@@ -99,7 +113,20 @@
           <thead><tr><th scope="col">Aşama</th><th scope="col">Eğitim kaybı (örnek)</th></tr></thead>
           <tbody id="trainingMetricRows"></tbody>
         </table>
-        <p id="trainingComplete" hidden>Planlanan gerçek pilotta değerlendirme, kurumun seçtiği test senaryolarıyla yapılır. <a href="./demo.html?need=FirmaiLLM+model+e%C4%9Fitimi">Eğitim pilotunu görüşelim</a>.</p>
+        <section id="trainingComplete" hidden aria-labelledby="resultHeading">
+          <h2 id="resultHeading">3 · Model ne öğrendi, ekibinize ne sunar?</h2>
+          <p class="muted">Aşağıdaki yanıtlar örnek senaryodur. Herhangi bir model eğitilmedi veya ölçülmedi.</p>
+          <p><strong>Öğrenmesi hedeflenen:</strong> <span id="learnedSkill"></span></p>
+          <p><strong>Örnek istek:</strong> <span id="exampleRequest"></span></p>
+          <div class="comparison">
+            <section><h3>Temel model · örnek</h3><p id="beforeAnswer"></p></section>
+            <section><h3>Kuruma uyarlanmış model · hedef örnek</h3><p id="afterAnswer"></p></section>
+          </div>
+          <p><strong>Ekibinize katkısı:</strong> <span id="teamBenefit"></span></p>
+          <p><strong>Pilotta nasıl ölçeceğiz?</strong> <span id="evaluationMetric"></span></p>
+          <p id="infrastructureNext"></p>
+          <a id="trainingContact" href="./demo.html?need=FirmaiLLM+model+e%C4%9Fitimi#demoForm">Altyapıyı seçelim, birlikte kuralım →</a>
+        </section>
       </section>
     </div>
   </main>
