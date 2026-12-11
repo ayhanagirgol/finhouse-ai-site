@@ -28,7 +28,7 @@ export async function onRequestPost(context) {
     if (!name || !email) return json({ ok: false, error: "name and email are required" }, 400);
     // E-posta Reply-To başlığına girer: satır sonu ya da açılı ayraç taşıyan değer başlık/SMTP komutu enjekte edebilir.
     if (email.length > 254 || !EMAIL_RE.test(email)) return json({ ok: false, error: "invalid email" }, 400);
-    if ([name, company, phone, sector].some((v) => v.length > 200 || /[\r\n]/.test(v))) return json({ ok: false, error: "invalid input" }, 400);
+    if ([name, company, phone, sector].some((v) => v.length > 200 || /[\u0000-\u001f\u007f\u0085\u2028\u2029]/.test(v))) return json({ ok: false, error: "invalid input" }, 400);
     if (message.length > 4000 || solutions.length > 1000) return json({ ok: false, error: "input too long" }, 400);
 
     const to = env.DEMO_TO || "info@finhouse.ai";

@@ -15,3 +15,5 @@ NETLIFY-FORMS-SETUP.txt
 REDIRECTS-NOTE.txt
 docs
 .gitattributes
+.env*
+.dev.vars*
