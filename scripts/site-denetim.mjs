@@ -268,9 +268,34 @@ n = isaret();
   const kalan = metinDosyalari.filter((d) => /app\.finhouse\.ai/.test(oku(d)));
   yaz(kalan.length === 0, `app.finhouse.ai ${kalan.length ? 'şu dosyalarda kaldı: ' + kalan.join(', ') : 'hiçbir dosyada kalmadı'} (${metinDosyalari.length} dosya)`);
 }
-for (const ad of ['index.html', 'demo.html', 'llms.txt']) {
-  yaz(!/KVKK[ -]uyumlu/i.test(icerik[ad] ?? oku(ad)), `${ad}: “KVKK uyumlu” iddiası yok`);
+// Uyum iddiası: yayınlanan bütün sayfalar ve llms.txt. “KVKK uyumu” gibi yazımlar da sayılır.
+{
+  const iddia = /KVKK[’' -]*(?:y[ae]\s+)?(?:tam\s+)?uyum(?:lu|u|luluk)?(?![a-zçğıöşü])|tam uyumlu|tam uygunluk|otomatik anonimleştirme|uçtan uca şifreleme/gi;
+  const kapsam = [...sayfalar, 'llms.txt'];
+  const nerede = [];
+  for (const ad of kapsam) {
+    const m = icerik[ad] ?? oku(ad);
+    for (const es of m.matchAll(iddia)) {
+      // blog-axp-agent-experience.html “KVKK uyumu”nu ürün iddiası olarak değil, yazının konusu olarak anar.
+      if (ad === 'blog-axp-agent-experience.html' && /^KVKK uyumu$/.test(es[0])) continue;
+      nerede.push(`${ad}:${satirNo(m, es.index)} “${es[0]}”`);
+    }
+  }
+  yaz(nerede.length === 0, `uyum iddiası (“KVKK uyumlu / uyumu”, “tam uyumlu”, “tam uygunluk”, “otomatik anonimleştirme”, “uçtan uca şifreleme”) ${nerede.length ? 'VAR: ' + nerede.join('; ') : `yok (${kapsam.length} dosya)`}`);
 }
+// Ürün durumu: iki sitede aynı değer. FirmaLLM Studio ve AI Stüdyo, karar gelene kadar “Planlanan”.
+{
+  const anaSayfa = icerik['index.html'];
+  const satir = (ad) => (anaSayfa.match(new RegExp(`<tr><td>(?:<a [^>]*>)?(?:<span lang="en">)?${ad}[\\s\\S]*?</tr>`)) || [''])[0];
+  for (const ad of ['FirmaLLM Studio', 'AI Stüdyo']) yaz(/cip-plan">Planlanan</.test(satir(ad)), `index.html: ${ad} durum tablosunda “Planlanan”`);
+  yaz(/cip-gelis">Geliştiriliyor</.test(satir('Belge üretimi')) && /<h3>Belge üretimi ve inceleme <span class="cip cip-gelis">Geliştiriliyor<\/span><\/h3>/.test(anaSayfa), 'index.html: belge üretimi tabloda ve 04 · FirmaAI kartında aynı durumda (“Geliştiriliyor”)');
+  const llms = oku('llms.txt');
+  const plan = (llms.match(/- Planlanan:[\s\S]*?\n\n/) || [''])[0];
+  yaz(/FirmaLLM Studio/.test(plan) && /AI Stüdyo/.test(plan), 'llms.txt: FirmaLLM Studio ve AI Stüdyo “Planlanan” satırında');
+  yaz(!/dört ürün/i.test(llms), 'llms.txt: “dört ürün” sayımı yok');
+}
+// Sahne metni firmai.com.tr’deki ortak sahneyle aynı (ürünün kendi cümlesi).
+yaz(icerik[sahneDosya].includes('Dosyanız saklanmaz; 60 dakika sonra silinir.') && icerik[sahneDosya].includes('Veri Analizi · örnek satış dosyası'), 'fh-sahne.js: Veri Analizi sahnesi ürün cümlesiyle (“60 dakika sonra silinir”)');
 const ana = icerik['index.html'];
 for (const [desen, ad] of [
   [/Gerçek çalışmadan/, '“Gerçek çalışmadan” ifadesi (çalışma kaydı yok)'],
@@ -311,6 +336,25 @@ for (const ad of ['index.html', '404.html', sahneDosya, 'llms.txt']) {
   const m = icerik[ad] ?? oku(ad);
   const es = m.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b|localhost|:\d{4}\b|tail[0-9a-f]+\.ts\.net|gx10/i);
   yaz(!es, `${ad}: iç adres, port ya da sunucu adı ${es ? 'VAR: ' + es[0] : 'yok'}`);
+}
+// Sunucu adı hiçbir dosyada (yayınlanmayan functions/ ve docs/ dahil) yazmaz.
+{
+  const taranan = hepsi.filter((d) => /\.(html|xml|js|mjs|css|json|jsonc|txt|md)$/.test(d) || ['_headers', '_redirects'].includes(d)).filter((d) => d !== 'scripts/site-denetim.mjs');
+  const kalan = taranan.filter((d) => /\.ts\.net|\bgx10\b|tail[0-9a-f]{4,}/i.test(oku(d)));
+  yaz(kalan.length === 0, `sunucu adı (ts.net) ${kalan.length ? 'şu dosyalarda VAR: ' + kalan.join(', ') : `hiçbir dosyada yok (${taranan.length} dosya)`}`);
+  yaz(/var COLLECT = "\/api\/hit";/.test(oku('fa.js')) && var_('functions/api/hit.js'), 'fa.js: ziyaret kaydı aynı alan adındaki /api/hit yoluna gider');
+  yaz(/connect-src 'self';/.test(oku('_headers')), "_headers: connect-src 'self'");
+}
+// Önbellek: bir yıllık kural yalnız görsel ve woff2; css/js tek kurala girer ve ?v= taşır.
+{
+  const basliklar = oku('_headers');
+  yaz(!/^\/assets\/\*\s*$/m.test(basliklar), '_headers: /assets/* genel kuralı yok (css/js iki kurala birden girmez)');
+  const surumsuz = [];
+  for (const ad of [...sayfalar, 'styles.css']) {
+    const m = icerik[ad];
+    for (const es of m.matchAll(/assets\/(?:fonts\/fonts\.css|js\/fh-sahne\.js)(?!\?v=)/g)) surumsuz.push(`${ad}:${satirNo(m, es.index)}`);
+  }
+  yaz(surumsuz.length === 0, `fonts.css ve fh-sahne.js çağrıları ?v= ile ${surumsuz.length ? 'DEĞİL: ' + surumsuz.join(', ') : ''}`);
 }
 // Yerleşim kilitleri (statik)
 {

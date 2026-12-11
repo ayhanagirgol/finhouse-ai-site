@@ -1,11 +1,12 @@
 /* finhouse.ai — çerezsiz, gizlilik-öncelikli ziyaret beacon'ı.
-   Veri üçüncü tarafa gitmez; kendi altyapımızda (FirmaAI/DGX) toplanır.
+   Veri üçüncü tarafa gitmez; kendi altyapımızda toplanır. Kayıt aynı alan adındaki /api/hit
+   yoluna gider (functions/api/hit.js); toplayıcının adresi bu dosyada yazmaz.
    Çerez YOK · kalıcı kimlik YOK (sekme-ömrü session) · ham IP saklanmaz · DNT'ye saygı. */
 (function () {
   try {
     var dnt = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
     if (dnt === "1" || dnt === "yes") return;
-    var COLLECT = "https://gx10-70db.tail9fb942.ts.net/api/site-analytics/hit";
+    var COLLECT = "/api/hit";
     var sid = "";
     try {
       sid = sessionStorage.getItem("_fa_s");

@@ -113,23 +113,23 @@
   function sahneVeri() {
     return '' +
       '<div class="ana">' +
-        '<p class="kayit">Veri Analizi · örnek dosya: şube satış tablosu (CSV) · örnek akış</p>' +
-        '<p class="dosya r" data-t="0">Dosya okundu · satırlar, sütunlar ve boş hücreler program tarafından sayıldı</p>' +
+        '<p class="kayit">Veri Analizi · örnek satış dosyası</p>' +
+        '<p class="dosya r" data-t="0">Eksik, tekrarlı ve okunamayan kayıtları gösterir · Türkçe sayı ve tarih biçimlerini tanır</p>' +
         '<div class="soru r" data-t="800"><span class="e">Soru</span><p>Şubelere göre toplam satış nedir?</p></div>' +
         '<p class="e alt-bas r" data-t="1500">Nasıl hesaplandı</p>' +
         '<ol class="adimlar">' +
           adim(1600, '01', 'Soru anlaşıldı', 'model · grupla: Şube · topla: Satış') +
           adim(2300, '02', 'Sütunlar bulundu', 'program · “Şube”, “Satış”') +
-          adim(3000, '03', 'Gruplandı ve toplandı', 'program · şubeye göre') +
-          adim(3700, '04', 'Sonuç tablosu', 'program · şube başına toplam') +
+          adim(3000, '03', 'Gruplandı ve toplandı', 'program · şubelere göre') +
+          adim(3700, '04', 'Sonuç tablosu', 'program') +
         '</ol>' +
         '<div class="sonuc r" data-t="4400">' +
           '<span class="e">Sonuç</span>' +
-          '<p class="sonuc-satir">Şube başına toplam satış tablosu · sayılar dosyadan hesaplanır</p>' +
+          '<p class="sonuc-satir">Şube başına toplam satış · tablo olarak</p>' +
         '</div>' +
         '<ul class="notlar r" data-t="5200">' +
           '<li>Sayıyı program hesaplar; model yalnız soruyu anlar.</li>' +
-          '<li>Dosyanız saklanmaz; süre dolunca bellekten silinir.</li>' +
+          '<li>Dosyanız saklanmaz; 60 dakika sonra silinir.</li>' +
         '</ul>' +
       '</div>';
   }
