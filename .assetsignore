@@ -13,3 +13,7 @@ DEMO-EMAIL-FUNCTION-SETUP.txt
 DEMO-MAIL-SETUP.txt
 NETLIFY-FORMS-SETUP.txt
 REDIRECTS-NOTE.txt
+docs
+.gitattributes
+.env*
+.dev.vars*

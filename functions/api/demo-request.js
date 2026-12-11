@@ -26,6 +26,10 @@ export async function onRequestPost(context) {
     const message = [...needs, s(data.message)].filter(Boolean).join("\n");
     let solutions = Array.isArray(data.solutions) ? data.solutions.join(", ") : s(data.solutions);
     if (!name || !email) return json({ ok: false, error: "name and email are required" }, 400);
+    // E-posta Reply-To başlığına girer: satır sonu ya da açılı ayraç taşıyan değer başlık/SMTP komutu enjekte edebilir.
+    if (email.length > 254 || !EMAIL_RE.test(email)) return json({ ok: false, error: "invalid email" }, 400);
+    if ([name, company, phone, sector].some((v) => v.length > 200 || /[\u0000-\u001f\u007f\u0085\u2028\u2029]/.test(v))) return json({ ok: false, error: "invalid input" }, 400);
+    if (message.length > 4000 || solutions.length > 1000) return json({ ok: false, error: "input too long" }, 400);
 
     const to = env.DEMO_TO || "info@finhouse.ai";
     const subject = `[FinHouse.ai] Demo Talebi — ${company || name}`;
@@ -49,7 +53,7 @@ export async function onRequestPost(context) {
         method: "POST", headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
         body: JSON.stringify({ from: `FinHouse.ai Demo <${env.MAIL_FROM || "no-reply@finhouse.ai"}>`, to, subject, html, text, reply_to: email }),
       });
-      if (!r.ok) return json({ ok: false, error: "Resend error", detail: (await r.text()).slice(0, 300) }, 502);
+      if (!r.ok) { console.error("demo-request resend", r.status); return json({ ok: false, error: "send failed" }, 502); }
       return json({ ok: true, via: "resend" }, 200);
     }
     // ── 3) Brevo ──
@@ -58,17 +62,19 @@ export async function onRequestPost(context) {
         method: "POST", headers: { "api-key": env.BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
         body: JSON.stringify({ sender: { name: "FinHouse.ai Demo", email: env.MAIL_FROM || "info@aiwatch.com.tr" }, to: [{ email: to }], replyTo: { email }, subject, htmlContent: html, textContent: text }),
       });
-      if (!r.ok) return json({ ok: false, error: "Brevo error", detail: (await r.text()).slice(0, 300) }, 502);
+      if (!r.ok) { console.error("demo-request brevo", r.status); return json({ ok: false, error: "send failed" }, 502); }
       return json({ ok: true, via: "brevo" }, 200);
     }
     return json({ ok: false, error: "No mail provider configured" }, 500);
   } catch (e) {
-    return json({ ok: false, error: (e && e.message) || "unknown error" }, 500);
+    console.error("demo-request", (e && e.message) || e);
+    return json({ ok: false, error: "send failed" }, 500);
   }
 }
 
 // ── SMTP over TLS (implicit, 465) ──
 async function sendSmtp({ host, port, user, pass, from, to, replyTo, subject, html }) {
+  for (const v of [from, to, replyTo]) if (/[\r\n<>]/.test(v || "")) throw new Error("invalid mail header value");
   const socket = connect({ hostname: host, port }, { secureTransport: "on", allowHalfOpen: false });
   const writer = socket.writable.getWriter();
   const reader = socket.readable.getReader();
@@ -113,6 +119,7 @@ async function sendSmtp({ host, port, user, pass, from, to, replyTo, subject, ht
   }
 }
 
+const EMAIL_RE = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
 function s(v) { return (v == null ? "" : v).toString().trim(); }
 function b64(str) { let bin = ""; for (const b of new TextEncoder().encode(str)) bin += String.fromCharCode(b); return btoa(bin); }
 function b64utf8(str) { return b64(str); }
