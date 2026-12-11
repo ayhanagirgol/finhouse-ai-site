@@ -1,3 +1,9 @@
 .DS_Store
 *.zip
 node_modules/
+
+# Yerel araç durumu ve gizli değerler (depoya girmez)
+.wrangler/
+.env*
+.dev.vars*
+node_modules/
