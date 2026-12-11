@@ -47,45 +47,41 @@
 </script>
 <link rel="alternate" hreflang="tr" href="https://finhouse.ai/aiguven.html">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="https://finhouse.ai/sitemap.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,550;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/fonts/fonts.css">
 <style>
 :root{
-  --paper:#F4F6FA; --paper-2:#EAEEF5; --surface:#FFFFFF;
-  --ink:#0B1220; --ink-2:#243049; --muted:#5A6478; --subtle:#93A0B5;
-  --line:rgba(11,18,32,.08); --line-strong:rgba(11,18,32,.15);
-  --accent:#2563EB; --accent-ink:#1D4ED8; --accent-tint:#E4ECFE;
-  --amber:#C99840; --amber-tint:#F6ECD8;
+  --paper:#F5F7FA; --paper-2:#EFF2F6; --surface:#FFFFFF;
+  --ink:#0F1B2E; --ink-2:#2A3448; --muted:#5A6478; --subtle:#5A6478;
+  --line:rgba(15,27,46,.08); --line-strong:rgba(15,27,46,.15);
+  --accent:#123A6B; --accent-ink:#123A6B; --accent-tint:#EFF2F6; --signal:#1F7A4D;
+  --amber:#7A5A1A; --amber-tint:#F6ECD8;
   --warm:#C2754F;  --warm-tint:#F4E6DC;
-  --display:'Fraunces',Georgia,serif;
+  --display:'Inter Tight','Inter',system-ui,sans-serif;
   --body:'Inter',system-ui,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,monospace;
 }
-html[data-theme="dark"]{--paper:#0B1220;--paper-2:#111A2E;--surface:#131D33;--ink:#EAF0FB;--ink-2:#C2CCDE;--muted:#8B97AD;--subtle:#5E6A80;--line:rgba(234,240,251,.10);--line-strong:rgba(234,240,251,.20);--accent:#6E9BFF;--accent-ink:#9BBBFF;--accent-tint:rgba(110,155,255,.16);--amber:#DBB05F;--amber-tint:rgba(219,176,95,.18)}
-html[data-theme="dark"] body{background-image:radial-gradient(rgba(234,240,251,.032) 1px,transparent 1px)}
+html[data-theme="dark"]{--paper:#0A0F1A;--paper-2:#111A2E;--surface:#111A2E;--ink:#E9EEF6;--ink-2:#E9EEF6;--muted:#8B97AD;--subtle:#8B97AD;--line:rgba(233,238,246,.10);--line-strong:rgba(233,238,246,.18);--accent:#E9EEF6;--accent-ink:#E9EEF6;--accent-tint:rgba(233,238,246,.10);--signal:#4CC38A;--amber:#D9A441;--amber-tint:rgba(217,164,65,.14)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;
-  background-image:radial-gradient(rgba(11,18,32,.03) 1px,transparent 1px);background-size:26px 26px}
-::selection{background:var(--accent);color:#fff}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--paper)}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
 .mono{font-family:var(--mono)}
-.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--muted)}
 .eyebrow b{color:var(--accent);font-weight:500}
 
 /* ── masthead ─────────────────────────── */
 .microbar{border-bottom:1px solid var(--line);}
 .microbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:9px;padding-bottom:9px;
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--subtle)}
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--subtle)}
 .microbar span b{color:var(--accent);font-weight:500}
-nav.masthead{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 92%,transparent);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+nav.masthead{position:sticky;top:0;z-index:50;background:var(--paper);
+  
   border-bottom:2px solid var(--ink)}
 nav.masthead .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
 .wordmark{font-family:var(--display);font-weight:700;font-size:23px;letter-spacing:-.01em}
-.wordmark i{font-style:italic;font-weight:400;color:var(--accent)}
+.wordmark i{font-family:var(--mono);font-style:normal;font-weight:500;font-size:.8em;letter-spacing:0;color:var(--signal)}
 .navlinks{display:flex;align-items:center;gap:26px;font-size:13.5px;font-weight:500}
 .navlinks a:not(.btn){position:relative;color:var(--ink-2)}
 .navlinks a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1.5px;background:var(--accent);transition:width .25s}
@@ -104,15 +100,15 @@ nav.masthead .wrap{display:flex;align-items:center;justify-content:space-between
 /* ── hero ─────────────────────────────── */
 .hero{padding:72px 0 64px;border-top:1px solid var(--line-strong)}
 .hero .wrap{display:grid;grid-template-columns:7fr 4fr;gap:72px;align-items:end}
-.crumb{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--subtle);margin-bottom:18px}
+.crumb{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--subtle);margin-bottom:18px}
 .crumb a:hover{color:var(--accent)}
-h1{font-family:var(--display);font-weight:550;font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.022em;margin:14px 0 26px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.022em;margin:14px 0 26px}
 h1 .dim{color:var(--muted)}
-h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+h1 em{font-style:normal;font-weight:inherit;color:var(--muted)}
 .hero p.lede{font-size:17px;line-height:1.65;color:var(--ink-2);max-width:56ch;margin-bottom:32px}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px;
+.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;padding:5px 11px;border-radius:999px;
   border:1px solid var(--line-strong);color:var(--muted)}
 .chip.sage{background:var(--accent-tint);border-color:transparent;color:var(--accent-ink)}
 .chip.amber{background:var(--amber-tint);border-color:transparent;color:#7A5A1E}
@@ -123,7 +119,7 @@ html[data-theme="dark"] .chip.amber{color:#E7C98A}
 /* künye panel */
 .kunye{border:1px solid var(--line-strong);background:var(--surface);border-radius:12px;overflow:hidden}
 .kunye .khead{padding:14px 20px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10.5px;
-  letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+  letter-spacing:.16em;color:var(--muted);display:flex;justify-content:space-between}
 .kunye .row{display:flex;justify-content:space-between;align-items:baseline;padding:13px 20px;border-bottom:1px solid var(--line);gap:14px}
 .kunye .row:last-child{border-bottom:0}
 .kunye .k{font-size:13px;color:var(--muted)}
@@ -133,8 +129,8 @@ html[data-theme="dark"] .chip.amber{color:#E7C98A}
 /* ── section scaffolding ──────────────── */
 section.band{border-top:1px solid var(--line-strong);padding:64px 0}
 .sec-head{display:grid;grid-template-columns:7fr 4fr;gap:72px;align-items:end;margin-bottom:44px}
-h2{font-family:var(--display);font-weight:550;font-size:clamp(30px,3.6vw,46px);line-height:1.04;letter-spacing:-.018em;margin-top:14px}
-h2 em{font-style:italic;font-weight:400;color:var(--accent)}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.6vw,46px);line-height:1.04;letter-spacing:-.018em;margin-top:14px}
+h2 em{font-style:normal;font-weight:inherit;color:var(--muted)}
 .sec-head p{color:var(--muted);font-size:15px;max-width:44ch;justify-self:end;align-self:end}
 
 /* modül grid (danışmanlık .svc örüntüsünden) */
@@ -142,11 +138,11 @@ h2 em{font-style:italic;font-weight:400;color:var(--accent)}
 .svc .item{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:28px 22px 28px 4px;border-bottom:1px solid var(--line)}
 .svc .item:nth-child(odd){border-right:1px solid var(--line)}
 .svc .no{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:4px}
-.svc h3{font-family:var(--display);font-size:20px;font-weight:550;letter-spacing:-.01em;margin-bottom:7px;color:var(--ink)}
+.svc h3{font-family:var(--display);font-size:20px;font-weight:600;letter-spacing:-.01em;margin-bottom:7px;color:var(--ink)}
 .svc p{font-size:13.5px;color:var(--muted);line-height:1.6;max-width:48ch}
 .svc .minis{margin-top:10px}
 .minis{display:flex;gap:6px;flex-wrap:wrap}
-.mini{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:6px;
+.mini{font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:3px 9px;border-radius:6px;
   background:var(--paper-2);color:var(--muted)}
 
 /* ürün spread (KVKK bölümü) */
@@ -157,20 +153,20 @@ h2 em{font-style:italic;font-weight:400;color:var(--accent)}
 .featlist{border-top:1px solid var(--line-strong)}
 .feat{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:22px 4px;border-bottom:1px solid var(--line)}
 .feat .no{font-family:var(--mono);font-size:11px;color:var(--subtle);padding-top:5px}
-.feat h3{font-family:var(--display);font-size:19px;font-weight:550;margin-bottom:6px}
+.feat h3{font-family:var(--display);font-size:19px;font-weight:600;margin-bottom:6px}
 .feat p{font-size:13.5px;color:var(--muted);line-height:1.6;max-width:62ch;margin-bottom:10px}
 .stat-strip{display:flex;gap:0;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);overflow:hidden;margin-top:26px}
 .stat{flex:1;padding:18px 20px;border-right:1px solid var(--line)}
 .stat:last-child{border-right:0}
 .stat .n{font-family:var(--mono);font-size:24px;font-weight:500;letter-spacing:-.02em}
 .stat .n i{font-style:normal;font-size:13px;color:var(--subtle)}
-.stat .l{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.stat .l{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);margin-top:3px}
 
 /* data table break-out (blog'dan) */
 .tablewrap{margin:0;overflow-x:auto;border:1px solid var(--line-strong);border-radius:10px}
 table.dt{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--surface);min-width:640px}
 table.dt th,table.dt td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
-table.dt thead th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--paper-2)}
+table.dt thead th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--muted);background:var(--paper-2)}
 table.dt tbody tr:last-child td{border-bottom:0}
 table.dt td strong{color:var(--ink)}
 table.dt .kw{font-family:var(--mono);font-size:12px;color:var(--accent-ink);white-space:nowrap}
@@ -183,7 +179,7 @@ table.dt .kw{font-family:var(--mono);font-size:12px;color:var(--accent-ink);whit
 .faq summary::-webkit-details-marker{display:none}
 .faq summary:hover{background:var(--surface)}
 .faq summary .no{font-family:var(--mono);font-size:12px;color:var(--subtle)}
-.faq summary h3{font-family:var(--display);font-size:20px;font-weight:550;letter-spacing:-.01em}
+.faq summary h3{font-family:var(--display);font-size:20px;font-weight:600;letter-spacing:-.01em}
 .faq summary .pm{font-family:var(--mono);font-size:16px;color:var(--subtle);transition:transform .25s}
 .faq details[open] summary .pm{transform:rotate(45deg);color:var(--accent)}
 .faq .a{padding:0 6px 26px 74px;max-width:72ch;color:var(--ink-2);font-size:14px;line-height:1.75}
@@ -193,7 +189,7 @@ table.dt .kw{font-family:var(--mono);font-size:12px;color:var(--accent-ink);whit
 .cta-band .wrap{display:grid;grid-template-columns:7fr 4fr;gap:72px;align-items:center}
 .cta-band .eyebrow{color:rgba(246,244,238,.5)}
 .cta-band h2{color:var(--paper)}
-.cta-band h2 em{color:#7FA9FF}
+.cta-band h2 em{color:#8B97AD}
 .cta-band p{color:rgba(246,244,238,.72);font-size:15px;margin-top:14px;max-width:52ch}
 .cta-band .btn-paper{background:var(--paper);color:var(--ink);border-color:var(--paper);justify-self:end}
 .cta-band .btn-paper:hover{background:#fff}
@@ -201,7 +197,7 @@ table.dt .kw{font-family:var(--mono);font-size:12px;color:var(--accent-ink);whit
 .cta-band .btn-outline-p:hover{border-color:var(--paper)}
 .cta-band .acts{display:flex;flex-direction:column;gap:10px;justify-self:end}
 .cta-band .mailrow{margin-top:2px;font-family:var(--mono);font-size:12.5px;color:rgba(246,244,238,.55);text-align:right}
-.cta-band .mailrow a{color:#7FA9FF;border-bottom:1px solid rgba(127,169,255,.4)}
+.cta-band .mailrow a{color:#E9EEF6;border-bottom:1px solid rgba(233,238,246,.4)}
 html[data-theme="dark"] .cta-band{background:#0A1120}
 html[data-theme="dark"] .cta-band h2{color:#EAF0FB}
 html[data-theme="dark"] .cta-band .btn-paper{background:#EAF0FB;color:#0B1220;border-color:#EAF0FB}
@@ -210,7 +206,7 @@ html[data-theme="dark"] .cta-band .btn-outline-p{color:#EAF0FB;border-color:rgba
 /* footer */
 footer{padding:34px 0 46px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
-footer .fm{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--subtle)}
+footer .fm{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--subtle)}
 footer .links{display:flex;gap:20px;font-size:13px;color:var(--muted)}
 footer .links a:hover{color:var(--ink)}
 
@@ -243,7 +239,7 @@ html[data-theme="dark"] .tt .ic-sun{display:inline-flex}
 <div class="microbar">
   <div class="wrap">
     <span>Risk &amp; Uyum Yönetimi · AIGüven</span>
-    <span>İstanbul · <b>KVKK uyumlu</b> · Yakında — erken erişim</span>
+    <span>İstanbul · <b>Kurum içi yapay zekâ</b> · Yakında — erken erişim</span>
   </div>
 </div>
 
@@ -586,7 +582,7 @@ html[data-theme="dark"] .tt .ic-sun{display:inline-flex}
               <h3>İnsan onayı &amp; denetim izi</h3>
               <p>AI tespit eder ve önerir; risk değerlendirmesi, kontrol kapatma ve uyum kararı her zaman
                  yetkili kişinin onayından geçer. Her aksiyon denetim izine (audit trail) yazılır.</p>
-              <div class="minis"><span class="mini">Human-in-the-loop</span><span class="mini">Audit trail</span></div>
+              <div class="minis"><span class="mini">İnsan onayı</span><span class="mini">Denetim kaydı</span></div>
             </div>
           </div>
         </div>

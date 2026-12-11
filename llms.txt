@@ -1,26 +1,27 @@
 # FinHouse.ai
 
 > FinHouse.ai, kurumlar için birden fazla yapay zekâ uygulaması geliştiren bir AI portalıdır;
-> en güçlü olduğu alan finanstır (bankacılık, ödeme kuruluşları, sigorta). KVKK uyumlu yapay zeka çözümleri geliştirir ve
-> entegre eder. Ayırt edici yaklaşımı veri egemenliğidir: kişisel veri içeren yapay zeka
-> sorguları kurumun kendi altyapısındaki yerel büyük dil modelinde işlenir, buluta giden
-> içerik maskelenir ve her adım denetlenebilir şekilde kayıt altına alınır.
+> en güçlü olduğu alan finanstır (bankacılık, ödeme kuruluşları, sigorta). Kurumların kendi sunucusunda
+> çalışan yapay zekâ ürünleri geliştirir ve entegre eder. Ayırt edici yaklaşımı veri egemenliğidir:
+> yalnızca yerel çalışma yapılandırmasında şirket belgeleri, sohbetler ve model işlemleri kurum
+> altyapısında kalır; dış model ve web erişimi yalnız kurum izniyle açılır ve isteğin geçtiği
+> adımlar denetim kaydına yazılır.
 
 FinHouse.ai dört ürün geliştirir: FirmaAI (kurumsal AI platformu), AIWATCH (AI görünürlük
 platformu), FirmaCom (şirket kuruluşu ve hizmet platformu) ve AIGüven (kurumsal risk & uyum /
 GRC — yakında). Ürünlerin yanında doküman
 zekâsı (IDP), agentic iş akışları, Voice AI, süreç analitiği, AI test/doğruluk ve
-uyum/denetim alanlarında çözüm entegrasyonu yapar. Çalışma modeli: pilot ile başlar,
-ölçülebilir KPI'larla değeri kanıtlar, sonra yaygınlaştırır.
+uyum/denetim alanlarında çözüm entegrasyonu yapar. Çalışma modeli: önce iş akışı, veri sınırı
+ve başarı ölçütü belirlenir; pilot dar kapsamda denenir, sonuca göre yaygınlaştırma değerlendirilir.
 
 ## Ürünler
 
-- [FirmaAI](https://app.finhouse.ai): Şirketin yapay zeka işletim sistemi. C-level AI
-  yönetim kurulu (CEO/CFO/CTO persona'ları), chat-first kurumsal asistan, araç kullanan
-  otonom ajanlar (mail, takvim, görev, CRM, doküman), Stüdyo ile teklif/sözleşme/sunum/rapor
-  üretimi (Word, Excel, PDF, PowerPoint), mail triyajı, banka ekstresi analizi. Türkçe,
-  Almanca ve İngilizce. On-premise (kurumun kendi GPU sunucusu) veya bulut. Kritik ajan
-  aksiyonları insan onayına düşer (human-in-the-loop).
+- [FirmaAI](https://firmai.com.tr): Kurum içinde çalışabilen kurumsal yapay zekâ platformu.
+  Tek sohbetten iş araçlarına erişim, şirket belgelerinde kaynak göstererek arama (Bilgi Arama),
+  Excel/CSV dosyalarında sayıyı programın hesapladığı Veri Analizi, Resmî Gazete ve mevzuat
+  takibi, KVKK taraması ve kişisel veri yoğun isteğin yerel modelde tutulması, LDAP / Active
+  Directory ile giriş ve rol bazlı erişim. Türkçe, Almanca ve İngilizce. Kurum içi (kurumun
+  kendi sunucusu) veya bulut kurulum. İşlemler kullanıcı onaylamadan yapılmaz (insan onayı).
 - [AIWATCH](https://finhouse.ai/aiwatch.html): AI görünürlük (GEO) platformu. Markanın
   ChatGPT, Gemini, DeepSeek, Llama ve Qwen'de nasıl anlatıldığını ölçer; Google AI
   Overview'daki varlığı ve atıfları izler; AI cevaplarının kaynaklarını çıkarır (Citation
@@ -36,29 +37,28 @@ uyum/denetim alanlarında çözüm entegrasyonu yapar. Çalışma modeli: pilot 
   kontrol otomasyonu ve denetime hazır kanıt üretimi. Yerel modelde, insan onaylı. Erken erişime
   açık. Ürün sitesi: aiguven.com.tr
 
-## FirmaAI ürün yol haritası
+## FirmaAI ürün durumu
 
-FirmaAI, birlikte çalışan on beş üründen oluşan bir ailedir. Ürünler üç aşamadadır;
-planlanan ürünler bugün kullanılamaz. Hangi ürünün açılacağı kurumun kurulumuna ve erişim
-yetkilerine göre belirlenir.
+FirmaAI, birlikte çalışan ürünlerden oluşan bir ailedir. "Canlı sürümde" ifadesi özelliğin
+yayındaki FirmaAI sürümünde bulunduğunu gösterir; bir kurumda açık olup olmadığı o kurumun
+kurulumuna ve erişim yetkilerine göre belirlenir. Planlanan ürünler bugün kullanılamaz.
 
-- Kullanımda (6): Chat (tüm araçlara tek sohbetten erişim), RegOps (mevzuat takibi ve
-  karşılaştırma), Guard (KVKK taraması ve yerel yönlendirme), Models (kurum içinde çalışan
-  yapay zekâ), Core (kimlik, yetki ve kurum ayrımı), Artifacts (sohbetin yanında çalışma alanı).
-- Geliştiriliyor (5): Knowledge (kurum belgelerinde kaynaklı arama), Documents (Word, Excel
-  ve PDF üretimi), Skills (hazır iş yetenekleri), Connect (KEP, posta ve muhasebe
-  bağlantıları), Studio (kod yazmadan ajan tasarlama).
-- Planlanan (4): Data Analytics (kurum verisinden hesap ve grafik), FirmaLLM Studio (kuruma
-  özel model eğitimi), AI Gateway (model erişimi, bütçe ve kota), Developer Hub (güvenli kod
-  ve bileşen kataloğu).
+- Canlı sürümde: AI Chat (tüm araçlara tek sohbetten erişim), Bilgi Arama (kurum belgelerinde
+  kaynaklı arama; 11.12.2026'da çıktı), Veri Analizi (kurum verisinden hesap ve grafik),
+  Resmî Gazete ve mevzuat takibi (takip ve karşılaştırma), KVKK taraması (kişisel veri
+  taraması ve yerel yönlendirme), Kim Neye Erişiyor (kimin hangi veriye eriştiğinin dökümü;
+  11.12.2026'da çıktı), kurum içi model, kimlik ve yetki (kimlik, yetki ve kurum ayrımı),
+  Artifacts (sohbetin yanında çalışma alanı).
+- Pilot: KTT (kaza tespit tutanağı) okuma; kontrol gerektiren alan insan incelemesine gider.
+- Geliştiriliyor: belge üretimi (Word, Excel ve PDF), Skills (hazır iş yetenekleri),
+  bağlantılar (KEP, posta ve muhasebe), FirmaLLM Studio (kuruma özel model eğitimi).
+- Planlanan: AI Stüdyo (kod yazmadan ajan tasarlama), AI Gateway (model erişimi, bütçe ve
+  kota), Developer Hub (güvenli kod ve bileşen kataloğu).
 
-Ürünler beş grupta bir araya gelir: kullanıcının gördüğü (Chat, Studio, Artifacts,
-Documents); bilgi ve hesap (Knowledge, RegOps, Data Analytics); yapay zekâ gücü (Models,
-FirmaLLM Studio, AI Gateway); bağlantı ve yetenek (Connect, Skills, Developer Hub); ortak
-temel (Core, Guard). İlke: önce veri güvenliği, sonra yeni ürün — yeni bir ürün, veri izni
-testlerinden geçmeden açılmaz. Yol haritasındaki iş alanları: KEP ve resmî bildirimler,
-hukuk ve KVKK, sigorta ve KTT, CFO ve finans, destek ve teşvikler.
-Ayrıntı: https://finhouse.ai/#yol-haritasi
+İlke: önce veri güvenliği, sonra yeni ürün — yeni bir ürün, veri izni testlerinden geçmeden
+açılmaz. Yol haritasındaki iş alanları: KEP ve resmî bildirimler, hukuk ve KVKK, sigorta ve
+KTT, CFO ve finans, destek ve teşvikler.
+Ayrıntı: https://finhouse.ai/#durum
 
 ## Çözümler
 
@@ -74,7 +74,7 @@ Ayrıntı: https://finhouse.ai/#yol-haritasi
 Hazır ürünlerin yanında kuruma özel danışmanlık ve geliştirme hizmeti verilir:
 
 - AI altyapı ve uygulama danışmanlığı: yerel model (GPU sunucu, vLLM) ve RAG mimarisi kurulumu,
-  KVKK uyumlu veri akışı, model seçimi, maliyet/performans dengesi, pilottan üretime yol haritası.
+  KVKK gözetilerek tasarlanan veri akışı, model seçimi, maliyet/performans dengesi, pilottan üretime yol haritası.
 - AI Agent tasarımları: kuruma özgü ajan kurgusu — görev tanımı, araç seti (mail, CRM, doküman,
   mevzuat), insan onay kapıları (HITL) ve denetim izi.
 - Otonom AI agent kurulum ve kullandırımı: tasarlanan ajanların canlıya alınması, ekibe açılması,
@@ -89,7 +89,7 @@ Hazır ürünlerin yanında kuruma özel danışmanlık ve geliştirme hizmeti v
 - [Bankacılık](https://finhouse.ai/sectors/banking.html): Öne çıkan çözüm, Kredi Tahsis
   Asistanı — 5411 Sayılı Bankacılık Kanunu ve BDDK Kredi Tahsis ve İzleme Rehberi'nden
   beslenen mevzuat kasası, madde atıflı cevaplar, mali oran analizi ve kredi komitesine
-  karar öneri notu taslağı. Nihai karar her zaman insandadır. Canlı demo mevcuttur.
+  karar öneri notu taslağı. Nihai karar her zaman insandadır. Örnek veriyle demo.
 - [Ödeme & E-Para](https://finhouse.ai/sectors/payments.html): merchant onboarding,
   risk/uyum kontrolleri, SLA takibi
 - [Sigorta](https://finhouse.ai/sectors/insurance.html): hasar süreçleri, çağrı karşılama,
@@ -128,8 +128,9 @@ Hazır ürünlerin yanında kuruma özel danışmanlık ve geliştirme hizmeti v
 
 - FinHouse.ai ne yapar? Finans sektörüne özel yapay zeka çözümleri geliştirir ve entegre
   eder; dört ürünü (FirmaAI, AIWATCH, FirmaCom, AIGüven) ve çözüm alanları vardır.
-- Veriler nerede işlenir? Kişisel veri içeren sorgular kurumun kendi altyapısındaki yerel
-  modelde işlenir; buluta giden içerik maskelenir. KVKK uyumu tasarım gereğidir.
+- Veriler nerede işlenir? Yalnızca yerel kurulumda belgeler, sohbetler ve model işlemleri
+  kurum altyapısında kalır. Bulut modeli veya dış web erişimi kullanılacaksa bunlar kurumun
+  politikası ve izinleriyle ayrıca yapılandırılır.
 - GEO nedir? Generative Engine Optimization — markanın AI motorlarının (ChatGPT, Gemini
   vb.) cevaplarındaki görünürlüğünü ölçme ve iyileştirme disiplinidir. AIWATCH bu alanda
   Türkçe pazara odaklanmış platformdur.

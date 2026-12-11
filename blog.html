@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <script>(function(){try{var t=localStorage.getItem('fh-theme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <title>Blog | FinHouse.ai</title>
-<meta name="description" content="FinHouse.ai blog: finansal yapay zeka, kredi tahsisinde AI, agentic orchestration ve KVKK uyumlu kurumsal AI mimarileri üzerine uygulanabilir içgörüler.">
+<meta name="description" content="FinHouse.ai blog: finansal yapay zeka, kredi tahsisinde AI, agentic orchestration ve KVKK odaklı kurumsal AI mimarileri üzerine uygulanabilir içgörüler.">
 <link rel="canonical" href="https://finhouse.ai/blog.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"FinHouse.ai Blog","url":"https://finhouse.ai/blog.html","description":"Finansal yapay zeka, kurumsal AI mimarileri, agentic orchestration ve KVKK uyumlu AI üzerine içgörüler.","inLanguage":"tr-TR","publisher":{"@type":"Organization","name":"FinHouse.ai","url":"https://finhouse.ai"},"blogPost":[{"@type":"BlogPosting","headline":"AI botlarının sayfa tarama sırları","url":"https://finhouse.ai/blog-ai-bot-tarama.html"},{"@type":"BlogPosting","headline":"AXP: GEO'nun bir sonraki katmanı","url":"https://finhouse.ai/blog-axp-agent-experience.html"},{"@type":"BlogPosting","headline":"Neden her şirketin bir yapay zekâ yönetim kuruluna ihtiyacı var","url":"https://finhouse.ai/blog-ai-yonetim-kurulu.html"},{"@type":"BlogPosting","headline":"Loop engineering: prompt'tan döngüye","url":"https://finhouse.ai/blog-loop-engineering.html"},{"@type":"BlogPosting","headline":"Yapay zekânın uydurduğu bilgilerden kim sorumlu?","url":"https://finhouse.ai/blog-yapay-zeka-halusinasyon-sorumluluk.html"},{"@type":"BlogPosting","headline":"Kredi tahsisinde yapay zeka ve kendi modelini eğitmek","url":"https://finhouse.ai/blog-kredi-tahsis-yapay-zeka.html"},{"@type":"BlogPosting","headline":"FirmaAI: şirketlere özel kurumsal AI asistan","url":"https://finhouse.ai/blog-firmaai.html"},{"@type":"BlogPosting","headline":"Enterprise agentic automation: blueprint ve yol haritası","url":"https://finhouse.ai/blog-agentic-2.html"},{"@type":"BlogPosting","headline":"Agentic orchestration: neden orkestrasyon katmanı şart?","url":"https://finhouse.ai/blog-agentic-1.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"FinHouse.ai Blog","url":"https://finhouse.ai/blog.html","description":"Finansal yapay zeka, kurumsal AI mimarileri, agentic orchestration ve KVKK odaklı AI üzerine içgörüler.","inLanguage":"tr-TR","publisher":{"@type":"Organization","name":"FinHouse.ai","url":"https://finhouse.ai"},"blogPost":[{"@type":"BlogPosting","headline":"AI botlarının sayfa tarama sırları","url":"https://finhouse.ai/blog-ai-bot-tarama.html"},{"@type":"BlogPosting","headline":"AXP: GEO'nun bir sonraki katmanı","url":"https://finhouse.ai/blog-axp-agent-experience.html"},{"@type":"BlogPosting","headline":"Neden her şirketin bir yapay zekâ yönetim kuruluna ihtiyacı var","url":"https://finhouse.ai/blog-ai-yonetim-kurulu.html"},{"@type":"BlogPosting","headline":"Loop engineering: prompt'tan döngüye","url":"https://finhouse.ai/blog-loop-engineering.html"},{"@type":"BlogPosting","headline":"Yapay zekânın uydurduğu bilgilerden kim sorumlu?","url":"https://finhouse.ai/blog-yapay-zeka-halusinasyon-sorumluluk.html"},{"@type":"BlogPosting","headline":"Kredi tahsisinde yapay zeka ve kendi modelini eğitmek","url":"https://finhouse.ai/blog-kredi-tahsis-yapay-zeka.html"},{"@type":"BlogPosting","headline":"FirmaAI: şirketlere özel kurumsal AI asistan","url":"https://finhouse.ai/blog-firmaai.html"},{"@type":"BlogPosting","headline":"Enterprise agentic automation: blueprint ve yol haritası","url":"https://finhouse.ai/blog-agentic-2.html"},{"@type":"BlogPosting","headline":"Agentic orchestration: neden orkestrasyon katmanı şart?","url":"https://finhouse.ai/blog-agentic-1.html"}]}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FinHouse.ai">
 <meta property="og:title" content="Blog | FinHouse.ai">
@@ -19,36 +19,32 @@
 <meta name="twitter:title" content="Blog | FinHouse.ai">
 <meta name="twitter:image" content="https://finhouse.ai/assets/og/finhouse-og.jpg?v=2">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,550;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/fonts/fonts.css">
 <style>
 :root{
-  --paper:#F4F6FA; --paper-2:#EAEEF5; --surface:#FFFFFF;
-  --ink:#0B1220; --ink-2:#243049; --muted:#5A6478; --subtle:#93A0B5;
-  --line:rgba(11,18,32,.08); --line-strong:rgba(11,18,32,.15);
-  --accent:#2563EB; --accent-ink:#1D4ED8; --accent-tint:#E4ECFE;
-  --display:'Fraunces',Georgia,serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --paper:#F5F7FA; --paper-2:#EFF2F6; --surface:#FFFFFF;
+  --ink:#0F1B2E; --ink-2:#2A3448; --muted:#5A6478; --subtle:#5A6478;
+  --line:rgba(15,27,46,.08); --line-strong:rgba(15,27,46,.15);
+  --accent:#123A6B; --accent-ink:#123A6B; --accent-tint:#EFF2F6; --signal:#1F7A4D;
+  --display:'Inter Tight','Inter',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
 }
-html[data-theme="dark"]{--paper:#0B1220;--paper-2:#111A2E;--surface:#131D33;--ink:#EAF0FB;--ink-2:#C2CCDE;--muted:#8B97AD;--subtle:#5E6A80;--line:rgba(234,240,251,.10);--line-strong:rgba(234,240,251,.20);--accent:#6E9BFF;--accent-ink:#9BBBFF;--accent-tint:rgba(110,155,255,.16);--amber:#DBB05F;--amber-tint:rgba(219,176,95,.18)}
-html[data-theme="dark"] body{background-image:radial-gradient(rgba(234,240,251,.032) 1px,transparent 1px)}
+html[data-theme="dark"]{--paper:#0A0F1A;--paper-2:#111A2E;--surface:#111A2E;--ink:#E9EEF6;--ink-2:#E9EEF6;--muted:#8B97AD;--subtle:#8B97AD;--line:rgba(233,238,246,.10);--line-strong:rgba(233,238,246,.18);--accent:#E9EEF6;--accent-ink:#E9EEF6;--accent-tint:rgba(233,238,246,.10);--signal:#4CC38A;--amber:#D9A441;--amber-tint:rgba(217,164,65,.14)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink-2);font-family:var(--body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;
-  background-image:radial-gradient(rgba(11,18,32,.03) 1px,transparent 1px);background-size:26px 26px}
-::selection{background:var(--accent);color:#fff}
+body{background:var(--paper);color:var(--ink-2);font-family:var(--body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--paper)}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1000px;margin:0 auto;padding:0 32px}
-.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--muted)}
 .eyebrow b{color:var(--accent);font-weight:500}
 /* masthead */
 .microbar{border-bottom:1px solid var(--line)}
-.microbar .wrap{max-width:1240px;display:flex;justify-content:space-between;gap:16px;padding:9px 32px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--subtle)}
+.microbar .wrap{max-width:1240px;display:flex;justify-content:space-between;gap:16px;padding:9px 32px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--subtle)}
 .microbar b{color:var(--accent);font-weight:500}
-nav.masthead{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+nav.masthead{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:2px solid var(--ink)}
 nav.masthead .wrap{max-width:1240px;display:flex;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
 .wordmark{font-family:var(--display);font-weight:700;font-size:23px;letter-spacing:-.01em;color:var(--ink)}
-.wordmark i{font-style:italic;font-weight:400;color:var(--accent)}
+.wordmark i{font-family:var(--mono);font-style:normal;font-weight:500;font-size:.8em;letter-spacing:0;color:var(--signal)}
 .navlinks{display:flex;align-items:center;gap:26px;font-size:13.5px;font-weight:500}
 .navlinks a:not(.btn){color:var(--ink-2)}
 .navlinks a.active{color:var(--accent)}
@@ -60,22 +56,22 @@ nav.masthead .wrap{max-width:1240px;display:flex;align-items:center;justify-cont
 .btn:hover .arr{transform:translateX(3px)}
 /* hero */
 .blog-hero{padding:64px 0 40px;border-top:1px solid var(--line-strong)}
-h1{font-family:var(--display);font-weight:550;font-size:clamp(40px,6vw,68px);line-height:1;letter-spacing:-.02em;color:var(--ink);margin:16px 0 18px}
-h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(40px,6vw,68px);line-height:1;letter-spacing:-.02em;color:var(--ink);margin:16px 0 18px}
+h1 em{font-style:normal;font-weight:inherit;color:var(--muted)}
 .blog-hero p{font-size:17px;color:var(--ink-2);max-width:56ch}
 /* posts index */
 .posts{border-top:1px solid var(--line-strong)}
 .posts a.post{display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:baseline;padding:30px 6px;border-bottom:1px solid var(--line);transition:background .2s}
 .posts a.post:hover{background:var(--surface)}
-.post .meta{grid-column:1/-1;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:-4px}
-.post h2{font-family:var(--display);font-size:clamp(21px,2.6vw,27px);font-weight:550;letter-spacing:-.012em;color:var(--ink);line-height:1.12}
+.post .meta{grid-column:1/-1;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--accent);margin-bottom:-4px}
+.post h2{font-family:var(--display);font-size:clamp(21px,2.6vw,27px);font-weight:600;letter-spacing:-.012em;color:var(--ink);line-height:1.12}
 .post p{grid-column:1/-1;font-size:14px;color:var(--muted);line-height:1.6;max-width:76ch}
 .post .go{font-family:var(--mono);font-size:20px;color:var(--subtle);transition:all .2s;align-self:center}
 .posts a.post:hover .go{color:var(--accent);transform:translateX(4px)}
 /* footer */
 footer{padding:40px 0 48px;border-top:2px solid var(--ink);margin-top:56px}
 footer .wrap{max-width:1240px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:baseline}
-footer .fm{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--subtle)}
+footer .fm{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--subtle)}
 footer .links{display:flex;gap:20px;font-size:13px;color:var(--muted)}
 footer .links a:hover{color:var(--ink)}
 @media(max-width:720px){.navlinks a:not(.btn){display:none}}
@@ -95,7 +91,7 @@ html[data-theme="dark"] .chip.amber{color:#E7C98A}
 <body>
 
 <div class="microbar">
-  <div class="wrap"><span>Finansal Yapay Zeka Çözümleri Evi</span><span>İstanbul · <b>KVKK uyumlu</b></span></div>
+  <div class="wrap"><span>Finansal Yapay Zeka Çözümleri Evi</span><span>İstanbul · <b>Kurum içi yapay zekâ</b></span></div>
 </div>
 
 <nav class="masthead">
@@ -116,7 +112,7 @@ html[data-theme="dark"] .chip.amber{color:#E7C98A}
     <div class="wrap">
       <div class="eyebrow"><b>Blog</b> · İçgörüler &amp; yayınlar</div>
       <h1>Finansal yapay zekâ,<br/><em>uygulanabilir</em> içgörülerle.</h1>
-      <p>Kredi tahsisinden agentic otomasyona, KVKK uyumlu mimarilerden veri kaynaklarına — finans
+      <p>Kredi tahsisinden agentic otomasyona, KVKK odaklı mimarilerden veri kaynaklarına — finans
          kurumları için kısa, dayanaklı ve sahaya dönük içerikler.</p>
     </div>
   </header>
@@ -179,7 +175,7 @@ html[data-theme="dark"] .chip.amber{color:#E7C98A}
           <h2>FirmaAI: şirketlere özel kurumsal AI asistan</h2>
           <span class="go">→</span>
           <p>Mail yönetiminden görev takibine, öğrenen kişiselleştirmeden paylaşım ağına — şirketinize
-             özel, KVKK uyumlu kurumsal AI platformu.</p>
+             özel, kurum içinde çalışabilen kurumsal AI platformu.</p>
         </a>
 
         <a class="post" href="./blog-agentic-2.html">

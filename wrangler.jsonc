@@ -2,6 +2,6 @@
   "name": "finhouse-ai-site",
   "compatibility_date": "2026-07-09",
   "observability": { "enabled": true },
-  "assets": { "directory": "." },
+  "assets": { "directory": ".", "not_found_handling": "404-page" },
   "compatibility_flags": ["nodejs_compat"]
 }
