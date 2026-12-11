@@ -358,7 +358,9 @@ html[data-theme="dark"] .agent-step:nth-child(3n){background:#3a2f28;color:#f9ea
 .rm-lines{margin-bottom:26px}
 .rm-fit{margin-bottom:14px}
 @media(max-width:960px){.rm-stages{grid-template-columns:1fr;margin-bottom:40px}.svc{grid-template-columns:1fr}.svc .item:nth-child(odd){border-right:0}}
-@media(min-width:961px) and (max-width:1130px){.navlinks{gap:12px}}
+nav.masthead .wrap{gap:14px}.navlinks a{white-space:nowrap}
+@media(min-width:1161px){.navlinks{gap:clamp(9px,1.4vw,20px);font-size:13px}}
+@media(max-width:1160px){.navlinks{gap:14px}.navlinks a:not(.btn){display:none}}
 @media(max-width:760px){.needs-entry,.agent-steps,.fit-grid{grid-template-columns:1fr}.needs-entry .btn{width:100%}}
 </style>
 </head>
