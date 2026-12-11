@@ -92,7 +92,7 @@
     {
       "@type":"FAQPage",
       "mainEntity":[
-         {"@type":"Question","name":"FirmaAI nedir?","acceptedAnswer":{"@type":"Answer","text":"FirmaAI; şirket belgelerinde kaynaklı arama, kurumsal sohbet, belge üretimi ve mevzuat takibini bir araya getirir. Kullanılabilen modüller ve iş araçları kurumun kurulumuna ve erişim yetkilerine göre belirlenir."}},
+         {"@type":"Question","name":"FirmaAI nedir?","acceptedAnswer":{"@type":"Answer","text":"FirmaAI, kurumsal yapay zekâ için birlikte çalışan on beş üründen oluşan bir ailedir. Altı ürün kullanımda, beş ürün geliştiriliyor, dört ürün planlanıyor; ürünlerin listesi Yol Haritası bölümündedir. Kullanılabilen ürünler ve iş araçları kurumun kurulumuna ve erişim yetkilerine göre belirlenir."}},
          {"@type":"Question","name":"Verimiz şirket dışına çıkar mı?","acceptedAnswer":{"@type":"Answer","text":"Yalnızca yerel kurulumda belgeler, sohbetler ve model işlemleri şirket altyapınızda kalır. Bulut modeli veya dış web erişimi kullanılacaksa bunlar kurumunuzun politikası ve izinleriyle ayrıca yapılandırılır."}},
          {"@type":"Question","name":"LDAP veya Active Directory ile giriş yapılabilir mi?","acceptedAnswer":{"@type":"Answer","text":"Evet. Çalışanlar mevcut kurumsal hesaplarıyla giriş yapabilir. Grup eşlemesi ve FirmaAI rolleriyle erişim yönetilir; kurum politikasına göre çok faktörlü doğrulama uygulanabilir."}},
          {"@type":"Question","name":"ISO/IEC 27001 sertifikası var mı?","acceptedAnswer":{"@type":"Answer","text":"Sertifikasyon hazırlığı kapsamında erişim, oturum, denetim kaydı ve bağımlılık güvenliği kontrolleri geliştiriliyor. Bu hazırlık bir sertifika beyanı değildir."}},
@@ -341,6 +341,23 @@ html[data-theme="dark"] .needs-entry{background:#202b44;color:var(--ink)}
 html[data-theme="dark"] .agent-step{background:#1e3436;color:#e0f2ec}
 html[data-theme="dark"] .agent-step:nth-child(3n+2){background:#2b2945;color:#eeebff}
 html[data-theme="dark"] .agent-step:nth-child(3n){background:#3a2f28;color:#f9eadb}
+#yol-haritasi>.wrap>.intro p{max-width:66ch;margin-top:16px;color:var(--ink-2)}
+.rm-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:30px 0 56px}
+.rm-stage{padding:22px;border:1px solid var(--line-strong);border-radius:14px;background:var(--surface)}
+.rm-stage h3{font-family:var(--display);font-size:25px;font-weight:550;letter-spacing:-.015em;margin-top:8px}
+.rm-stage .rm-note{font-size:13px;color:var(--muted);margin:4px 0 16px}
+.rm-stage ul{list-style:none;border-top:1px solid var(--line-strong)}
+.rm-stage li{padding:12px 0;border-bottom:1px solid var(--line)}
+.rm-stage li:last-child{border-bottom:0;padding-bottom:0}
+.rm-stage li b{display:block;font-size:14.5px;font-weight:600;color:var(--ink)}
+.rm-stage li span{display:block;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.rm-stage li a{color:var(--accent-ink);border-bottom:1px solid currentColor}
+.rm-h3{font-family:var(--display);font-size:clamp(24px,2.6vw,32px);font-weight:550;line-height:1.1;letter-spacing:-.015em;margin:14px 0 16px}
+.rm-h3 em{font-style:italic;font-weight:400;color:var(--accent)}
+#yol-haritasi .rm-lines-title{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.rm-lines{margin-bottom:26px}
+.rm-fit{margin-bottom:14px}
+@media(max-width:960px){.rm-stages{grid-template-columns:1fr;margin-bottom:40px}.svc{grid-template-columns:1fr}.svc .item:nth-child(odd){border-right:0}}
 @media(min-width:961px) and (max-width:1130px){.navlinks{gap:12px}}
 @media(max-width:760px){.needs-entry,.agent-steps,.fit-grid{grid-template-columns:1fr}.needs-entry .btn{width:100%}}
 </style>
@@ -570,29 +587,87 @@ html[data-theme="dark"] .agent-step:nth-child(3n){background:#3a2f28;color:#f9ea
 
   <section class="band" id="yol-haritasi">
     <div class="wrap">
+      <div class="intro rv">
+        <div class="eyebrow"><b>FirmaAI</b> · Ürün yol haritası</div>
+        <h2>On beş ürün, <em>üç aşama.</em></h2>
+        <p>FirmaAI tek bir uygulama değil; birlikte çalışan on beş üründen oluşan bir ailedir. Altı ürün kullanımda, beş ürün geliştiriliyor, dört ürün planlanıyor. Hangi ürünün açılacağı kurumun kurulumuna ve erişim yetkilerine göre belirlenir.</p>
+      </div>
+      <div class="rm-stages rv">
+        <article class="rm-stage" aria-labelledby="rmStage1">
+          <div class="eyebrow"><b>Aşama 1</b> · 6 ürün</div>
+          <h3 id="rmStage1">Kullanımda</h3>
+          <p class="rm-note">Bugün kullanılan ürünler.</p>
+          <ul>
+            <li><b>Chat</b><span>Tüm araçlara tek sohbetten erişim.</span></li>
+            <li><b>RegOps</b><span>Mevzuat takibi ve karşılaştırma.</span></li>
+            <li><b>Guard</b><span>KVKK taraması ve yerel yönlendirme.</span></li>
+            <li><b>Models</b><span>Kurum içinde çalışan yapay zekâ.</span></li>
+            <li><b>Core</b><span>Kimlik, yetki ve kurum ayrımı.</span></li>
+            <li><b>Artifacts</b><span>Sohbetin yanında çalışma alanı.</span></li>
+          </ul>
+        </article>
+        <article class="rm-stage" aria-labelledby="rmStage2">
+          <div class="eyebrow"><b>Aşama 2</b> · 5 ürün</div>
+          <h3 id="rmStage2">Geliştiriliyor</h3>
+          <p class="rm-note">Üzerinde çalışılan ürünler; ürün olarak henüz tamamlanmadı.</p>
+          <ul>
+            <li><b>Knowledge</b><span>Kurum belgelerinde kaynaklı arama.</span></li>
+            <li><b>Documents</b><span>Word, Excel ve PDF üretimi.</span></li>
+            <li><b>Skills</b><span>Hazır iş yetenekleri.</span></li>
+            <li><b>Connect</b><span>KEP, posta ve muhasebe bağlantıları.</span></li>
+            <li><b>Studio</b><span>Kod yazmadan ajan tasarlama.</span></li>
+          </ul>
+        </article>
+        <article class="rm-stage" aria-labelledby="rmStage3">
+          <div class="eyebrow"><b>Aşama 3</b> · 4 ürün</div>
+          <h3 id="rmStage3">Planlanan</h3>
+          <p class="rm-note">Tasarım aşamasındaki ürünler; bugün kullanılamaz.</p>
+          <ul>
+            <li><b>Data Analytics</b><span>Kurum verisinden hesap ve grafik.</span></li>
+            <li><b><a href="#firmaillm-egitim">FirmaLLM Studio</a></b><span>Kuruma özel model eğitimi.</span></li>
+            <li><b>AI Gateway</b><span>Model erişimi, bütçe ve kota.</span></li>
+            <li><b>Developer Hub</b><span>Güvenli kod ve bileşen kataloğu.</span></li>
+          </ul>
+        </article>
+      </div>
       <div class="spread">
         <div class="intro rv">
-          <div class="eyebrow"><b>FirmaAI</b> · Ürün yol haritası</div>
-          <h2>Kurum süreçlerine <em>adım adım.</em></h2>
-          <p>Önce ölçülebilir bir iş akışı seçiyoruz; kurumun veri kaynakları, erişim rolleri ve kabul ölçütleriyle pilot kapsamını belirliyoruz.</p>
+          <div class="eyebrow"><b>İlke</b> · Açılış sırası</div>
+          <h3 class="rm-h3">Önce veri güvenliği, <em>sonra yeni ürün.</em></h3>
+          <p>Yeni bir ürün, veri izni testlerinden geçmeden açılmaz. Kimin hangi veriyi görebildiği önce sınanır; ürün ancak bu testler geçildikten sonra kullanıma alınır.</p>
+          <p class="rm-lines-title">Yol haritasındaki iş alanları</p>
+          <div class="minis rm-lines"><span class="mini">KEP ve resmî bildirimler</span><span class="mini">Hukuk ve KVKK</span><span class="mini">Sigorta ve KTT</span><span class="mini">CFO ve finans</span><span class="mini">Destek ve teşvikler</span></div>
           <a class="btn btn-ink" href="./demo.html">Pilot kapsamını görüşelim <span class="arr">→</span></a>
         </div>
-        <div class="featlist rv">
+        <div class="rv">
+        <div class="eyebrow rm-fit"><b>Yapı</b> · Ürünler nasıl bir araya geliyor</div>
+        <div class="featlist">
           <div class="feat">
             <span class="no">/01</span>
-            <div><h3>Bugün: kurumsal asistan ve mevzuat</h3>
-              <p>Şirket bilgisine dayalı sohbet, belge üretimi ve mevzuat takibi. Kurulum ve modüller kurumun ihtiyaçlarına göre seçilir.</p></div>
+            <div><h3>Kullanıcının gördüğü</h3>
+              <p>Chat, Studio, Artifacts ve Documents.</p></div>
           </div>
           <div class="feat">
             <span class="no">/02</span>
-            <div><h3>Pilot odağı: hukuk, finans ve sigorta</h3>
-              <p>Hukukta emsal ve talep akışları, CFO’da kuruma özel finans görünümü, sigortada kaza tutanağı okuma ve eksper incelemesi.</p></div>
+            <div><h3>Bilgi ve hesap</h3>
+              <p>Knowledge, RegOps ve Data Analytics.</p></div>
           </div>
           <div class="feat">
             <span class="no">/03</span>
-            <div><h3>Yol haritası: KEP, teşvik ve entegrasyonlar</h3>
-              <p>KEP iletilerinden süre ve aksiyon takibi, KOSGEB ve teşvik süreçleri, muhasebe ve ERP bağlantıları geliştirme planında. <a href="#firmaillm-egitim">FirmaLLM Studio</a> için de kontrollü model eğitimi pilotu hedefleniyor.</p></div>
+            <div><h3>Yapay zekâ gücü</h3>
+              <p>Models, FirmaLLM Studio ve AI Gateway.</p></div>
           </div>
+          <div class="feat">
+            <span class="no">/04</span>
+            <div><h3>Bağlantı ve yetenek</h3>
+              <p>Connect, Skills ve Developer Hub.</p></div>
+          </div>
+          <div class="feat">
+            <span class="no">/05</span>
+            <div><h3>Ortak temel</h3>
+              <p>Core ve Guard; diğer bütün ürünler bu ikisinin üzerinde çalışır.</p></div>
+          </div>
+        </div>
         </div>
       </div>
     </div>
@@ -929,7 +1004,7 @@ html[data-theme="dark"] .agent-step:nth-child(3n){background:#3a2f28;color:#f9ea
       <div class="faq rv">
         <details>
           <summary><span class="no">/01</span><h3>FirmaAI nedir?</h3><span class="pm">+</span></summary>
-          <div class="a">FirmaAI; şirket belgelerinde kaynaklı arama, kurumsal sohbet, belge üretimi ve mevzuat takibini bir araya getirir. Kullanılabilen modüller ve iş araçları kurumun kurulumuna ve erişim yetkilerine göre belirlenir.</div>
+          <div class="a">FirmaAI, kurumsal yapay zekâ için birlikte çalışan on beş üründen oluşan bir ailedir. Altı ürün kullanımda, beş ürün geliştiriliyor, dört ürün planlanıyor; ürünlerin listesi Yol Haritası bölümündedir. Kullanılabilen ürünler ve iş araçları kurumun kurulumuna ve erişim yetkilerine göre belirlenir.</div>
         </details>
         <details>
           <summary><span class="no">/02</span><h3>Verimiz şirket dışına çıkar mı?</h3><span class="pm">+</span></summary>
