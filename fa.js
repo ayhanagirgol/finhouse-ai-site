@@ -1,11 +1,17 @@
-/* finhouse.ai — çerezsiz, gizlilik-öncelikli ziyaret beacon'ı.
-   Veri üçüncü tarafa gitmez; kendi altyapımızda toplanır. Kayıt aynı alan adındaki /api/hit
-   yoluna gider (functions/api/hit.js); toplayıcının adresi bu dosyada yazmaz.
-   Çerez YOK · kalıcı kimlik YOK (sekme-ömrü session) · ham IP saklanmaz · DNT'ye saygı. */
+/* finhouse.ai ziyaret ölçümü.
+   Bu dosyayı sayfalar doğrudan yüklemez; yalnız onay.js, ziyaretçi "Kabul et" dedikten sonra yükler.
+   Kayıt aynı alan adındaki /api/hit yoluna gider (functions/api/hit.js); toplayıcının adresi bu dosyada yazmaz.
+   HTTP çerezi yerleştirmez. Sekme kapanınca silinen rastgele bir oturum kimliği (sessionStorage: _fa_s) kullanır.
+   Tarayıcıda "İzlenmeyi istemiyorum" (Do Not Track) açıksa çalışmaz. Ayrıntı: /cerez.html */
 (function () {
   try {
     var dnt = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
     if (dnt === "1" || dnt === "yes") return;
+    // İkinci kilit: onay kaydı yoksa, "kabul" değilse ya da 12 aydan eskiyse hiçbir şey yapma.
+    var onay = null;
+    try { onay = JSON.parse(localStorage.getItem("fh-olcum-onay") || "null"); } catch (e) { onay = null; }
+    var verildi = onay && onay.karar === "kabul" ? Date.parse(onay.tarih) : NaN;
+    if (!(verildi > 0) || Date.now() - verildi > 365 * 24 * 60 * 60 * 1000) return;
     var COLLECT = "/api/hit";
     var sid = "";
     try {

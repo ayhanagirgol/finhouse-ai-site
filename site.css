@@ -440,3 +440,41 @@ h4 { font-family: var(--baslik-yazi); font-weight: 600; font-size: 17px; letter-
 .tanitim .etiket, .bolum-ic-bas .etiket { margin-bottom: 14px; }
 .durum-tablo a { color: var(--baglanti); }
 .bolum p a, .sss .a a { color: var(--baglanti); }
+
+/* ---- Yasal metin sayfaları: kvkk.html, gizlilik.html, cerez.html ---- */
+.alt .yasal-bag { flex-basis: 100%; }
+.yasal-sayfa { padding: 72px 0 88px; }
+.yasal-sayfa h1 { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; }
+.yasal-tarih { font-family: var(--mono-yazi); font-size: 12px; letter-spacing: .04em; color: var(--soluk); margin: 20px 0 0; }
+.yasal-gecis { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; padding: 0; list-style: none; }
+.yasal-gecis a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--cizgi-guclu); border-radius: 6px; font-size: 13.5px; font-weight: 500; color: var(--murekkep); text-decoration: none; }
+.yasal-gecis a:hover { border-color: var(--murekkep); }
+.yasal-gecis a[aria-current="page"] { background: var(--murekkep); color: var(--kagit); border-color: var(--murekkep); }
+.yasal-izgara { margin-top: 56px; align-items: start; }
+.yasal-icindekiler { position: sticky; top: 88px; border-top: 1px solid var(--cizgi-guclu); padding-top: 16px; }
+.yasal-icindekiler ol { list-style: none; margin: 0; padding: 0; }
+.yasal-icindekiler a { display: block; padding: 6px 0; font-size: 13.5px; color: var(--murekkep-2); text-decoration: none; }
+.yasal-icindekiler a:hover { color: var(--murekkep); text-decoration: underline; }
+.yasal > :first-child { margin-top: 0; }
+.yasal h2 { font-size: 22px; line-height: 1.2; margin: 48px 0 0; padding-top: 28px; border-top: 1px solid var(--cizgi-guclu); scroll-margin-top: 80px; }
+.yasal h2:first-child { padding-top: 0; border-top: 0; }
+.yasal h3 { margin: 32px 0 0; scroll-margin-top: 80px; }
+.yasal p, .yasal li { font-size: 15px; line-height: 1.65; color: var(--murekkep-2); max-width: 72ch; }
+.yasal p { margin: 14px 0 0; }
+.yasal ul { margin: 12px 0 0; padding-left: 20px; }
+.yasal li + li { margin-top: 6px; }
+.yasal b, .yasal strong { color: var(--murekkep); font-weight: 600; }
+.yasal a { color: var(--baglanti); }
+.tablo-sar { overflow-x: auto; margin-top: 16px; border: 1px solid var(--cizgi-guclu); border-radius: 8px; background: var(--yuzey); }
+.yasal table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px; }
+.yasal th { text-align: left; font-family: var(--mono-yazi); font-weight: 400; font-size: 11.5px; letter-spacing: .08em; color: var(--soluk); padding: 12px 14px; border-bottom: 1px solid var(--cizgi-guclu); vertical-align: bottom; }
+.yasal td { padding: 12px 14px; border-bottom: 1px solid var(--cizgi); vertical-align: top; color: var(--murekkep-2); line-height: 1.5; }
+.yasal tr:last-child td { border-bottom: 0; }
+.yasal td:first-child { color: var(--murekkep); font-weight: 600; }
+.yasal .kutu-not { border: 1px solid var(--cizgi-guclu); border-radius: 8px; background: var(--yuzey); padding: 18px 20px; margin-top: 16px; }
+.yasal .kutu-not p:first-child { margin-top: 0; }
+@media (max-width: 1023px) {
+  .yasal-sayfa { padding: 48px 0 64px; }
+  .yasal-izgara { margin-top: 36px; }
+  .yasal-icindekiler { position: static; }
+}

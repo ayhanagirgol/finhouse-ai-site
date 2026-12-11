@@ -1,6 +1,6 @@
 # FinHouse.ai
 
-> FinHouse.ai, kurumlar için birden fazla yapay zekâ uygulaması geliştiren bir AI portalıdır;
+> FinHouse.ai (şirket unvanı: FinHouse A.Ş.), kurumlar için birden fazla yapay zekâ uygulaması geliştiren bir AI portalıdır;
 > en güçlü olduğu alan finanstır (bankacılık, ödeme kuruluşları, sigorta). Kurumların kendi sunucusunda
 > çalışan yapay zekâ ürünleri geliştirir ve entegre eder. Ayırt edici yaklaşımı veri egemenliğidir:
 > yalnızca yerel çalışma yapılandırmasında şirket belgeleri, sohbetler ve model işlemleri kurum
@@ -8,7 +8,7 @@
 > adımlar denetim kaydına yazılır.
 
 FinHouse.ai'nin ana ürünü FirmaAI'dır (kurumsal AI platformu). Ürün ailesinin öteki başlıkları:
-FirmaLLM Studio (kuruma özel model eğitimi — planlanan), AIWATCH (AI görünürlük platformu),
+Model Stüdyosu (kuruma özel model eğitimi — planlanan), AIWATCH (AI görünürlük platformu),
 Sigorta AI (sigorta sektörü için çözüm seti), FirmaCom (şirket kuruluşu ve hizmet platformu —
 erken erişim), AIGüven (kurumsal risk & uyum / GRC — yakında) ve AIveri (Türkçe veri katmanı —
 yakında). Ürünlerin yanında doküman
@@ -41,25 +41,30 @@ ve başarı ölçütü belirlenir; pilot dar kapsamda denenir, sonuca göre yayg
 
 ## FirmaAI ürün durumu
 
-FirmaAI, birlikte çalışan ürünlerden oluşan bir ailedir. "Canlı sürümde" ifadesi özelliğin
-yayındaki FirmaAI sürümünde bulunduğunu gösterir; bir kurumda açık olup olmadığı o kurumun
-kurulumuna ve erişim yetkilerine göre belirlenir. Planlanan ürünler bugün kullanılamaz.
+FirmaAI, FinHouse A.Ş.'nin ürünüdür ve birlikte çalışan ürünlerden oluşan bir ailedir. Üç durum
+vardır: Kullanımda, Geliştiriliyor, Planlanan. "Kullanımda" ifadesi özelliğin FirmaAI'da bugün
+çalıştığını gösterir; bir kurumda açık olup olmadığı o kurumun kurulumuna ve erişim yetkilerine
+göre belirlenir. Planlanan ürünler bugün kullanılamaz.
 
-- Canlı sürümde: AI Chat (tüm araçlara tek sohbetten erişim), Bilgi Arama (kurum belgelerinde
-  kaynaklı arama; 11.12.2026'da çıktı), Veri Analizi (kurum verisinden hesap ve grafik),
-  Resmî Gazete ve mevzuat takibi (takip ve karşılaştırma), KVKK taraması (kişisel veri
-  taraması ve yerel yönlendirme), Kim Neye Erişiyor (kimin hangi veriye eriştiğinin dökümü;
-  11.12.2026'da çıktı), kurum içi model, kimlik ve yetki (kimlik, yetki ve kurum ayrımı),
+- Kullanımda: AI Chat (tüm araçlara tek sohbetten erişim), Bilgi Arama (kurum belgelerinde
+  kaynaklı arama), Veri Analizi (kurum verisinden hesap ve grafik), belge üretimi (Word,
+  Excel, PDF ve PowerPoint), Resmî Gazete ve mevzuat takibi (takip ve karşılaştırma), GİB
+  yayın takibi (kamuya açık yayınlar; pilot), KEP (kayıtlı elektronik posta iletilerinin
+  takibi), e-posta ve takvim okuma, Hukuk Asistanı (kurum bazında açılır), KVKK taraması
+  (kişisel veri taraması ve yerel yönlendirme), Kim Neye Erişiyor (kimin hangi veriye
+  eriştiğinin dökümü), kurum içi model, kimlik ve yetki (kimlik, yetki ve kurum ayrımı),
   Artifacts (sohbetin yanında çalışma alanı).
-- Pilot: KTT (kaza tespit tutanağı) okuma; kontrol gerektiren alan insan incelemesine gider.
-- Geliştiriliyor: belge üretimi (Word, Excel ve PDF), Skills (hazır iş yetenekleri),
-  bağlantılar (KEP, posta ve muhasebe).
-- Planlanan: FirmaLLM Studio (kuruma özel model eğitimi), AI Stüdyo (kod yazmadan ajan
-  tasarlama), AI Gateway (model erişimi, bütçe ve kota), Developer Hub (güvenli kod ve
-  bileşen kataloğu).
+- Geliştiriliyor: KTT (kaza tespit tutanağı) okuma (bir sigorta şirketiyle pilot; kontrol
+  gerektiren alan insan incelemesine gider), Skills (hazır iş yetenekleri), muhasebe
+  bağlantıları.
+- Planlanan: Model Stüdyosu (kuruma özel model eğitimi), AI Stüdyo (kod yazmadan ajan
+  tasarlama), FirmaAI Bireysel (verisi bilgisayarınızda kalan kişisel yapay zekâ), AI Gateway
+  (model erişimi, bütçe ve kota), Developer Hub (güvenli kod ve bileşen kataloğu).
+
+Fiyat: Teklifle. Kapsam belirlendikten sonra teklif verilir; yayımlanmış fiyat listesi yoktur.
 
 İlke: önce veri güvenliği, sonra yeni ürün — yeni bir ürün, veri izni testlerinden geçmeden
-açılmaz. Yol haritasındaki iş alanları: KEP ve resmî bildirimler, hukuk ve KVKK, sigorta ve
+açılmaz. Çalıştığımız iş alanları: KEP ve resmî bildirimler, hukuk ve KVKK, sigorta ve
 KTT, CFO ve finans, destek ve teşvikler.
 Ayrıntı: https://finhouse.ai/#durum
 
@@ -76,7 +81,7 @@ Ayrıntı: https://finhouse.ai/#durum
 
 Hazır ürünlerin yanında kuruma özel danışmanlık ve geliştirme hizmeti verilir:
 
-- AI altyapı ve uygulama danışmanlığı: yerel model (GPU sunucu, vLLM) ve RAG mimarisi kurulumu,
+- AI altyapı ve uygulama danışmanlığı: yerel model ve RAG mimarisi kurulumu,
   KVKK gözetilerek tasarlanan veri akışı, model seçimi, maliyet/performans dengesi, pilottan üretime yol haritası.
 - AI Agent tasarımları: kuruma özgü ajan kurgusu — görev tanımı, araç seti (mail, CRM, doküman,
   mevzuat), insan onay kapıları (HITL) ve denetim izi.
@@ -127,10 +132,17 @@ Hazır ürünlerin yanında kuruma özel danışmanlık ve geliştirme hizmeti v
 - E-posta: info@finhouse.ai
 - LinkedIn: https://www.linkedin.com/company/finhouse-ai
 
+## Yasal
+
+- Şirket unvanı: FinHouse A.Ş.
+- [KVKK Aydınlatma Metni](https://finhouse.ai/kvkk)
+- [Gizlilik Politikası](https://finhouse.ai/gizlilik)
+- [Çerez Politikası](https://finhouse.ai/cerez)
+
 ## Sık sorulanlar
 
 - FinHouse.ai ne yapar? Finans sektörüne özel yapay zeka çözümleri geliştirir ve entegre
-  eder; ana ürünü FirmaAI'dır, yanında FirmaLLM Studio, AIWATCH, Sigorta AI, FirmaCom, AIGüven
+  eder; ana ürünü FirmaAI'dır, yanında Model Stüdyosu, AIWATCH, Sigorta AI, FirmaCom, AIGüven
   ve AIveri başlıkları ile çözüm alanları vardır.
 - Veriler nerede işlenir? Yalnızca yerel kurulumda belgeler, sohbetler ve model işlemleri
   kurum altyapısında kalır. Bulut modeli veya dış web erişimi kullanılacaksa bunlar kurumun

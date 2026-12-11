@@ -85,6 +85,8 @@ h1 em{font-style:normal;font-weight:inherit;color:var(--muted)}
 .check input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
 .formnote{margin-top:14px;font-size:13px;color:var(--muted);min-height:18px}
+.kvkk-not{margin-top:22px;max-width:68ch}
+.kvkk-not + .actions{margin-top:14px}
 .formnote a{color:var(--accent-ink);border-bottom:1px solid var(--accent-tint)}
 /* aside */
 .aside .eyebrow{margin-bottom:14px}
@@ -172,7 +174,7 @@ html[data-theme="dark"] .chip.amber{color:#E7C98A}
                   <select id="teamSize" name="teamSize"><option value="">Seçiniz</option><option>1–50</option><option>51–200</option><option>201–500</option><option>501+</option></select>
                 </label>
                 <label class="field" for="need">Öncelikli ihtiyaç
-                  <select id="need" name="need"><option value="">Seçiniz</option><option>Kurumsal sohbet ve şirket bilgisi</option><option>Mevzuat ve uyum</option><option>GİB yayın takibi</option><option>Resmî Gazete takibi</option><option>Dijital Vergi Dairesi takibi</option><option>Sigorta ve KTT</option><option>CFO ve finans</option><option>Kurum içi yapay zekâ</option><option value="FirmaiLLM model eğitimi">FirmaLLM Studio · Model eğitimi</option></select>
+                  <select id="need" name="need"><option value="">Seçiniz</option><option>Kurumsal sohbet ve şirket bilgisi</option><option>Mevzuat ve uyum</option><option>GİB yayın takibi</option><option>Resmî Gazete takibi</option><option>Dijital Vergi Dairesi takibi</option><option>Sigorta ve KTT</option><option>CFO ve finans</option><option>Kurum içi yapay zekâ</option><option value="Model Stüdyosu">Model Stüdyosu · Model eğitimi</option></select>
                 </label>
                 <label class="field" for="deployment">Kurulum tercihi
                   <select id="deployment" name="deployment"><option value="">Henüz belirlenmedi</option><option>Kurum içi</option><option>Özel bulut</option><option>Bulut</option></select>
@@ -199,8 +201,9 @@ html[data-theme="dark"] .chip.amber{color:#E7C98A}
               <textarea name="message" rows="5" placeholder="Örn: kredi dosyalarında oran analizi + mevzuat kontrolü, hasar evraklarında IDP + triyaj, contact center AI..."></textarea>
             </div>
           </div>
+          <p class="formnote kvkk-not" id="kvkkNot">Formdaki bilgileriniz, demo talebinize dönüş yapmak amacıyla veri sorumlusu FinHouse A.Ş. tarafından işlenir ve gönderim için yurt dışında yerleşik barındırma ve e-posta hizmet sağlayıcılarımıza (Cloudflare, Spacemail) aktarılır. Serbest metin alanlarına özel nitelikli kişisel veri veya başkalarına ait kişisel veri yazmayınız. Ayrıntılar ve haklarınız için <a href="/kvkk.html">KVKK Aydınlatma Metni</a>’ni okuyabilirsiniz.</p>
           <div class="actions">
-            <button type="submit" class="btn btn-ink">Web üzerinden gönder <span class="arr">→</span></button>
+            <button type="submit" class="btn btn-ink" aria-describedby="kvkkNot">Web üzerinden gönder <span class="arr">→</span></button>
             <button type="button" class="btn btn-outline" id="mailtoBtn">E-posta ile gönder</button>
             <button type="button" class="btn btn-ghost" id="gmailBtn">Gmail ile gönder</button>
           </div>
@@ -213,7 +216,7 @@ html[data-theme="dark"] .chip.amber{color:#E7C98A}
         <div class="eyebrow"><b>Süreç</b> · Nasıl ilerler</div>
         <div class="step"><span class="n">/01</span><div><h3>Keşif görüşmesi</h3><p>Öncelikli iş akışı, kurum içi altyapı, LDAP veya <span lang="en">Active Directory</span> ve bilgi güvenliği gereksinimleri.</p></div></div>
         <div class="step"><span class="n">/02</span><div><h3>Pilot kapsamı</h3><p>Ölçülebilir KPI'larla dar, net bir pilot birlikte tanımlanır.</p></div></div>
-        <div class="step"><span class="n">/03</span><div><h3>Canlı demo</h3><p>Kendi senaryonuzu görüşelim; yalnızca yerel çalışma gerekiyorsa pilotu kurum altyapınıza göre tasarlayalım.</p></div></div>
+        <div class="step"><span class="n">/03</span><div><h3>Demo</h3><p>Kendi senaryonuzu görüşelim; yalnızca yerel çalışma gerekiyorsa pilotu kurum altyapınıza göre tasarlayalım.</p></div></div>
         <div class="direct">
           <div class="lab">Doğrudan iletişim</div>
           <a href="mailto:info@finhouse.ai">info@finhouse.ai</a>
@@ -226,14 +229,16 @@ html[data-theme="dark"] .chip.amber{color:#E7C98A}
 
 <footer>
   <div class="wrap">
-    <span class="fm">© <span id="y"></span> FinHouse.ai — Finansal Yapay Zeka Çözümleri Evi</span>
+    <span class="fm">© <span id="y"></span> FinHouse A.Ş. — Finansal Yapay Zeka Çözümleri Evi</span>
     <div class="links">
       <a href="https://firmai.com.tr" target="_blank" rel="noopener">FirmaAI</a>
       <a href="./aiwatch.html">AIWATCH</a>
       <a href="./blog.html">Blog</a>
       <a href="mailto:info@finhouse.ai">info@finhouse.ai</a>
     </div>
-  </div>
+  <div class="fh-yasal" style="width:100%;flex-basis:100%;margin-top:16px;font-size:12.5px;line-height:2"><a style="text-decoration:underline;text-underline-offset:3px;display:inline-block;margin-right:16px" href="/kvkk.html">KVKK Aydınlatma Metni</a><a style="text-decoration:underline;text-underline-offset:3px;display:inline-block;margin-right:16px" href="/gizlilik.html">Gizlilik Politikası</a><a style="text-decoration:underline;text-underline-offset:3px;display:inline-block;margin-right:16px" href="/cerez.html">Çerez Politikası</a><a style="text-decoration:underline;text-underline-offset:3px;display:inline-block;margin-right:16px" href="/cerez.html#tercihler" data-cerez-tercih>Çerez tercihleri</a></div>
+
+</div>
 </footer>
 
 <script>
@@ -251,7 +256,9 @@ document.getElementById('y').textContent = new Date().getFullYear();
   const params = new URLSearchParams(window.location.search);
   for (const name of ["teamSize", "need", "deployment"]) {
     const control = form.elements.namedItem(name);
-    const selected = params.get(name);
+    let selected = params.get(name);
+    // Eski bağlantılar: model eğitimi seçeneğinin önceki değeri yeni adına eşlenir.
+    if (name === "need" && selected && /model eğitimi$/.test(selected)) selected = "Model Stüdyosu";
     if (selected && Array.from(control.options).some(option => option.value === selected)) control.value = selected;
   }
 
@@ -304,6 +311,6 @@ document.getElementById('y').textContent = new Date().getFullYear();
 })();
 </script>
 <script>(function(){var b=document.getElementById('themeToggle');if(!b)return;b.addEventListener('click',function(){var d=document.documentElement.getAttribute('data-theme')==='dark';var n=d?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('fh-theme',n);}catch(e){}});})();</script>
-<script src="/fa.js" defer></script>
+<script src="/onay.js" defer></script>
 </body>
 </html>

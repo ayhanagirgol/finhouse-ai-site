@@ -4,6 +4,7 @@
 // 3) Metin/zemin kontrastı (WCAG 2.x, en az 4.5:1)
 // 4) Kırık iç bağlantı: bütün .html dosyalarındaki href/src hedefleri ve sayfa içi çapalar var mı
 // 5) app.finhouse.ai kalmadı mı; içerik kilitleri (sahnede sayı yok, kaldırılan iddialar geri gelmedi)
+// 6) Sahip kararları (12.12.2026) ve KVKK: durum adları, ürün adı, unvan, yasal sayfalar, onay bandı
 // Kapsam dışı: gerçek tarayıcı ölçümü (yatay taşma, odak sırası). Bunun için sayfayı 375 ve 1440 px'te açıp
 // document.documentElement.scrollWidth <= innerWidth olduğuna bakın.
 // docs/ ve functions/ yayınlanmaz (.assetsignore); yalnız app.finhouse.ai denetimine girer.
@@ -34,7 +35,8 @@ const yayinDisi = (d) => d.startsWith('docs/') || d.startsWith('functions/') || 
 const sayfalar = hepsi.filter((d) => d.endsWith('.html') && !yayinDisi(d));
 const stiller = ['site.css', 'styles.css', 'assets/fonts/fonts.css'];
 const sahneDosya = 'assets/js/fh-sahne.js';
-const icerik = Object.fromEntries([...sayfalar, ...stiller, sahneDosya].map((d) => [d, oku(d)]));
+const yasalSayfalar = ['kvkk.html', 'gizlilik.html', 'cerez.html'];
+const icerik = Object.fromEntries([...sayfalar, ...stiller, sahneDosya, 'onay.js', 'fa.js'].map((d) => [d, oku(d)]));
 
 // ---------------------------------------------------------------- 1
 console.log('== 1. Dış kaynak ==');
@@ -52,7 +54,7 @@ for (const [ad, m] of Object.entries(icerik)) {
   for (const d of disKaynak) for (const es of m.matchAll(d)) bulgular.push(`satır ${satirNo(m, es.index)}: ${es[0].slice(0, 70)}`);
   yaz(bulgular.length === 0, `${ad}: dış kaynak ${bulgular.length ? bulgular.join('; ') : 'yok'}`);
 }
-for (const ad of ['site.css', 'assets/fonts/fonts.css', sahneDosya]) {
+for (const ad of ['site.css', 'assets/fonts/fonts.css', sahneDosya, 'onay.js', 'fa.js']) {
   const es = icerik[ad].match(/https?:\/\//);
   yaz(!es, `${ad}: http(s):// ile başlayan adres ${es ? 'VAR' : 'yok'}`);
 }
@@ -87,7 +89,7 @@ for (const [adi, desen] of yasaklar) {
   yaz(nerede.length === 0, `${adi}: ${nerede.length ? nerede.join(', ') : 'yok'}`);
 }
 // Emoji: yeni tasarım dosyalarında hiç olmamalı.
-for (const ad of ['index.html', '404.html', 'site.css', sahneDosya]) {
+for (const ad of ['index.html', '404.html', ...yasalSayfalar, 'site.css', sahneDosya, 'onay.js']) {
   const es = [...icerik[ad].matchAll(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu)].map((e) => `satır ${satirNo(icerik[ad], e.index)}`);
   yaz(es.length === 0, `${ad}: emoji ${es.length ? es.join(', ') : 'yok'}`);
 }
@@ -122,7 +124,7 @@ const acikCiftler = [
   ['murekkep', 'kagit', 'başlık ve gövde'], ['murekkep', 'yuzey', 'kart, mobil menü'],
   ['murekkep-2', 'kagit', 'paragraf, menü bağlantısı'], ['murekkep-2', 'yuzey', 'kart metni'], ['murekkep-2', 'kagit-2', 'küçük etiket'],
   ['soluk', 'kagit', 'etiket, ikinci başlık satırı, not'], ['soluk', 'kagit-2', 'üst şerit'], ['soluk', 'yuzey', 'kart içi soluk metin'],
-  ['baglanti', 'kagit', 'metin bağlantısı'], ['yesil', 'kagit', 'Canlı sürümde çipi, .ai'],
+  ['baglanti', 'kagit', 'metin bağlantısı'], ['yesil', 'kagit', 'Kullanımda çipi, .ai'],
   ['kagit', 'murekkep', 'birincil düğme'], ['pilot-metin', 'pilot-zemin', 'Pilot çipi'], ['gelis-metin', 'kagit', 'Geliştiriliyor çipi'],
 ];
 const koyuCiftler = [
@@ -130,7 +132,7 @@ const koyuCiftler = [
   ['murekkep-2', 'kagit-2', 'küçük etiket'],
   ['soluk', 'kagit', 'etiket, ikinci başlık satırı, mono şerit'], ['soluk', 'kagit-2', 'üst şerit (koyu tema)'],
   ['soluk', 'yuzey', 'çizim düğümü alt satırı'], ['baglanti', 'kagit', 'metin bağlantısı'],
-  ['yesil', 'kagit', 'Canlı sürümde çipi, .ai'], ['kagit', 'murekkep', 'birincil düğme'],
+  ['yesil', 'kagit', 'Kullanımda çipi, .ai'], ['kagit', 'murekkep', 'birincil düğme'],
   ['pilot-metin', 'kagit', 'Pilot çipi'], ['gelis-metin', 'kagit', 'Geliştiriliyor çipi'],
 ];
 olc('site.css açık', acik, acikCiftler);
@@ -196,7 +198,7 @@ ozet('3. Kontrast', n);
 // ---------------------------------------------------------------- 3b
 console.log('\n== 3b. Token dışı renk kodu (yeni tasarım dosyaları) ==');
 n = isaret();
-for (const ad of ['site.css', 'index.html', '404.html', sahneDosya]) {
+for (const ad of ['site.css', 'index.html', '404.html', ...yasalSayfalar, sahneDosya]) {
   const m = icerik[ad];
   const disi = [];
   for (const es of m.matchAll(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b(?![0-9a-zA-Z-])/g)) {
@@ -283,15 +285,22 @@ n = isaret();
   }
   yaz(nerede.length === 0, `uyum iddiası (“KVKK uyumlu / uyumu”, “tam uyumlu”, “tam uygunluk”, “otomatik anonimleştirme”, “uçtan uca şifreleme”) ${nerede.length ? 'VAR: ' + nerede.join('; ') : `yok (${kapsam.length} dosya)`}`);
 }
-// Ürün durumu: iki sitede aynı değer. FirmaLLM Studio ve AI Stüdyo, karar gelene kadar “Planlanan”.
+// Ürün durumu: üç durum adı (Kullanımda, Geliştiriliyor, Planlanan); iki sitede aynı değer.
 {
   const anaSayfa = icerik['index.html'];
   const satir = (ad) => (anaSayfa.match(new RegExp(`<tr><td>(?:<a [^>]*>)?(?:<span lang="en">)?${ad}[\\s\\S]*?</tr>`)) || [''])[0];
-  for (const ad of ['FirmaLLM Studio', 'AI Stüdyo']) yaz(/cip-plan">Planlanan</.test(satir(ad)), `index.html: ${ad} durum tablosunda “Planlanan”`);
-  yaz(/cip-gelis">Geliştiriliyor</.test(satir('Belge üretimi')) && /<h3>Belge üretimi ve inceleme <span class="cip cip-gelis">Geliştiriliyor<\/span><\/h3>/.test(anaSayfa), 'index.html: belge üretimi tabloda ve 04 · FirmaAI kartında aynı durumda (“Geliştiriliyor”)');
+  for (const ad of ['Model Stüdyosu', 'AI Stüdyo', 'FirmaAI Bireysel']) yaz(/cip-plan">Planlanan</.test(satir(ad)), `index.html: ${ad} durum tablosunda “Planlanan”`);
+  for (const ad of ['Bilgi Arama', 'Kim Neye Erişiyor', 'Veri Analizi', 'KEP', 'E-posta ve takvim', 'Hukuk Asistanı']) yaz(/cip-kullanimda">Kullanımda</.test(satir(ad)), `index.html: ${ad} durum tablosunda “Kullanımda”`);
+  yaz(/cip-kullanimda">Kullanımda</.test(satir('Belge üretimi')) && /PowerPoint/.test(satir('Belge üretimi')) && /<h3>Belge üretimi ve inceleme <span class="cip cip-kullanimda">Kullanımda<\/span><\/h3>/.test(anaSayfa), 'index.html: belge üretimi tabloda ve 04 · FirmaAI kartında “Kullanımda” (Word, Excel, PDF, PowerPoint)');
+  const tabloGovde = anaSayfa.slice(anaSayfa.indexOf('<table class="durum-tablo">'), anaSayfa.indexOf('</table>', anaSayfa.indexOf('<table class="durum-tablo">')));
+  const cipler = [...tabloGovde.matchAll(/<span class="cip cip-[a-z]+">([^<]+)<\/span>/g)].map((e) => e[1]);
+  const disAd = [...new Set(cipler.filter((c) => !['Kullanımda', 'Geliştiriliyor', 'Planlanan'].includes(c)))];
+  yaz(cipler.length >= 20 && disAd.length === 0, `index.html: durum tablosunda yalnız üç durum adı${disAd.length ? ' DEĞİL: ' + disAd.join(', ') : ''} (${cipler.length} satır)`);
   const llms = oku('llms.txt');
   const plan = (llms.match(/- Planlanan:[\s\S]*?\n\n/) || [''])[0];
-  yaz(/FirmaLLM Studio/.test(plan) && /AI Stüdyo/.test(plan), 'llms.txt: FirmaLLM Studio ve AI Stüdyo “Planlanan” satırında');
+  yaz(/Model Stüdyosu/.test(plan) && /AI Stüdyo/.test(plan) && /FirmaAI Bireysel/.test(plan), 'llms.txt: Model Stüdyosu, AI Stüdyo ve FirmaAI Bireysel “Planlanan” satırında');
+  const kullanimda = (llms.match(/- Kullanımda:[\s\S]*?\n- Geliştiriliyor:/) || [''])[0];
+  yaz(/belge üretimi/.test(kullanimda) && /PowerPoint/.test(kullanimda) && /KEP/.test(kullanimda), 'llms.txt: belge üretimi (PowerPoint dahil) ve KEP “Kullanımda” satırında');
   yaz(!/dört ürün/i.test(llms), 'llms.txt: “dört ürün” sayımı yok');
 }
 // Sahne metni firmai.com.tr’deki ortak sahneyle aynı (ürünün kendi cümlesi).
@@ -299,7 +308,6 @@ yaz(icerik[sahneDosya].includes('Dosyanız saklanmaz; 60 dakika sonra silinir.')
 const ana = icerik['index.html'];
 for (const [desen, ad] of [
   [/Gerçek çalışmadan/, '“Gerçek çalışmadan” ifadesi (çalışma kaydı yok)'],
-  [/Kullanımda/, '“Kullanımda” etiketi (teyit gelene kadar “Canlı sürümde”)'],
   [/teyit bekliyor|Önizleme|önizleme/, 'önizleme notu ya da “teyit bekliyor”'],
   [/Sahada|kanıtlanmış/, '“Sahada kanıtlanmış kullanım” başlığı'],
   [/C-Level/i, 'C-Level kutusu'],
@@ -308,7 +316,7 @@ for (const [desen, ad] of [
   [/Canlı demo/, '“Canlı demo” ifadesi'],
   [/Fraunces/, 'Fraunces yazı tipi'],
 ]) yaz(!desen.test(ana), `index.html: ${ad} yok`);
-yaz((ana.match(/11\.12\.2026/g) || []).length === 3, 'index.html: tarih yalnız üst şeritte (Bilgi Arama) ve iki ürün satırında (Bilgi Arama, Kim Neye Erişiyor)');
+yaz(!/\b\d{1,2}\.\d{1,2}\.20\d\d\b/.test(ana), 'index.html: ürün durumunda ve üst şeritte tarih yok');
 yaz(/<fh-sahne sekmeler="bilgi,kaynak-yok,veri">/.test(ana), 'index.html: <fh-sahne> üç sekmeyle hero’da');
 {
   const menu = ana.slice(ana.indexOf('<div class="menu-baglar">'), ana.indexOf('<div class="menu-sag">'));
@@ -363,6 +371,87 @@ for (const ad of ['index.html', '404.html', sahneDosya, 'llms.txt']) {
   yaz(/prefers-reduced-motion/.test(css), 'site.css: hareket azaltma kuralı var');
 }
 ozet('5. İçerik kilitleri', n);
+
+// ---------------------------------------------------------------- 6
+console.log('\n== 6. Sahip kararları ve KVKK ==');
+n = isaret();
+{
+  const yayinMetin = [...sayfalar, 'llms.txt', 'firmaillm-simulasyon.js', 'model-uygunluk.js', 'app.js', 'onay.js', 'fa.js'];
+  const ara = (desen) => yayinMetin.filter((d) => desen.test(icerik[d] ?? oku(d)));
+  let k = ara(/Canlı sürümde/);
+  yaz(k.length === 0, `“Canlı sürümde” ${k.length ? 'şu dosyalarda kaldı: ' + k.join(', ') : `hiçbir dosyada yok (${yayinMetin.length} dosya)`}`);
+  k = ara(/Firm(?:a|ai)?LLM/); // dosya adı ve çapa küçük harflidir (firmaillm-…); görünen ad büyük harfle yazılırdı
+  yaz(k.length === 0, `eski ürün adı (FirmaLLM / FirmLLM / FirmaiLLM) ${k.length ? 'şu dosyalarda kaldı: ' + k.join(', ') : 'hiçbir dosyada yok'}`);
+  k = ara(/Firmai Teknoloji/i);
+  yaz(k.length === 0, `“Firmai Teknoloji” ${k.length ? 'şu dosyalarda kaldı: ' + k.join(', ') : 'hiçbir dosyada yok'}`);
+  k = ara(/ücretsiz deneme|"lowPrice"|"highPrice"|"price"\s*:/i);
+  yaz(k.length === 0, `fiyat ve “ücretsiz deneme” ifadesi ${k.length ? 'şu dosyalarda VAR: ' + k.join(', ') : 'yok'}`);
+  yaz(/teklifle/i.test(ana) && /Fiyat: Teklifle/.test(oku('llms.txt')), 'index.html ve llms.txt: fiyat “teklifle”');
+  yaz(/"legalName":"FinHouse A\.Ş\."/.test(ana), 'index.html: JSON-LD künyesinde legalName “FinHouse A.Ş.”');
+  // Demo formunun beklediği değer ile öteki sayfaların (ve firmai.com.tr’nin) gönderdiği değer aynı.
+  const deger = 'Model Stüdyosu';
+  yaz(icerik['demo.html'].includes(`<option value="${deger}">`) && ana.includes(`<option value="${deger}">`) && oku('model-uygunluk.js').includes(`"${deger}"`) && oku('firmaillm-simulasyon.js').includes(`need: "${deger}"`) && icerik['firmaillm-simulasyon.html'].includes('need=Model+St%C3%BCdyosu'), `model eğitimi seçeneğinin değeri her yerde “${deger}”`);
+
+  // Altbilgi: unvan ve dört yasal bağlantı her sayfada.
+  const eksik = [];
+  for (const sayfa of sayfalar) {
+    const m = icerik[sayfa];
+    const yok = [];
+    if (!m.includes('FinHouse A.Ş.')) yok.push('unvan');
+    for (const [hedef, ad] of [['/kvkk.html', 'KVKK'], ['/gizlilik.html', 'Gizlilik'], ['/cerez.html', 'Çerez'], ['/cerez.html#tercihler', 'Çerez tercihleri']]) {
+      if (!new RegExp(`<a [^>]*href="${hedef.replace(/[.#]/g, '\\$&')}"`).test(m)) yok.push(ad);
+    }
+    if (!/<a [^>]*href="\/cerez\.html#tercihler" data-cerez-tercih>/.test(m)) yok.push('data-cerez-tercih');
+    if (yok.length) eksik.push(`${sayfa} (${yok.join(', ')})`);
+  }
+  yaz(eksik.length === 0, `altbilgi: FinHouse A.Ş. ile KVKK, Gizlilik, Çerez ve Çerez tercihleri bağlantıları ${eksik.length ? 'EKSİK: ' + eksik.join('; ') : `her sayfada (${sayfalar.length} sayfa)`}`);
+
+  // Yasal sayfalar
+  for (const ad of yasalSayfalar) {
+    yaz(var_(ad), `${ad} var`);
+    const m = icerik[ad] || '';
+    yaz(m.includes('Son güncelleme: 12 Aralık 2026'), `${ad}: sabit son güncelleme tarihi`);
+    yaz(m.includes('site.css') && !/<style/.test(m), `${ad}: sitenin stil dosyasını kullanır, sayfa içi stil bloğu yok`);
+    const yasak = m.match(/Tailscale|standart sözleşme|yeterlilik kararı|Google Fonts|fonts\.googleapis|MERSİS|VERBİS|\[[^\]]*(?:Adres|Unvan|KEP)[^\]]*\]|\b(?:2 yıl|30 gün sakla|12 ay sakla)/i);
+    yaz(!yasak, `${ad}: doğrulanmamış iddia ya da yer tutucu ${yasak ? 'VAR: ' + yasak[0] : 'yok'}`);
+  }
+  yaz(/Resend/.test(icerik['kvkk.html']) && /Brevo/.test(icerik['kvkk.html']), 'kvkk.html: yedek e-posta gönderim hizmeti alıcı tablosunda');
+  yaz(/id="tercihler"/.test(icerik['cerez.html']) && /<button [^>]*data-cerez-tercih/.test(icerik['cerez.html']), 'cerez.html: #tercihler bölümü ve bandı açan düğme');
+
+  // Onay bandı: fa.js’yi hiçbir sayfa doğrudan yüklemez; yalnız onay.js, “Kabul et” sonrasında yükler.
+  const dogrudan = sayfalar.filter((d) => /<script\b[^>]*\bsrc\s*=\s*["'][^"']*fa\.js/.test(icerik[d]));
+  yaz(dogrudan.length === 0, `fa.js’yi doğrudan yükleyen <script> ${dogrudan.length ? 'VAR: ' + dogrudan.join(', ') : 'yok'}`);
+  const onaysiz = sayfalar.filter((d) => (icerik[d].match(/<script src="\/onay\.js"(?: data-olcum="yok")? defer><\/script>/g) || []).length !== 1);
+  yaz(onaysiz.length === 0, `onay.js her sayfada bir kez ${onaysiz.length ? 'DEĞİL: ' + onaysiz.join(', ') : ''}`);
+  yaz(/data-olcum="yok"/.test(icerik['firmaillm-simulasyon.html']), 'firmaillm-simulasyon.html: bu sayfada ölçüm yok (data-olcum="yok")');
+  const onay = icerik['onay.js'];
+  const fa = icerik['fa.js'];
+  yaz(/s\.src = "\/fa\.js"/.test(onay) && (onay.match(/olcumuYukle\(\)/g) || []).length === 3, 'onay.js: fa.js yalnız iki yerden yüklenir (kayıtlı “kabul” ve “Kabul et” düğmesi)');
+  yaz(/if \(olcumYok \|\| dnt\(\)\) return;/.test(onay) && /if \(mevcut \|\| olcumYok \|\| dnt\(\)\) return;/.test(onay), 'onay.js: Do Not Track açıksa fa.js yüklenmez, bant sorulmaz');
+  yaz(/365 \* 24 \* 60 \* 60 \* 1000/.test(onay) && /tarih: new Date\(\)\.toISOString\(\)/.test(onay) && /localStorage\.setItem\(ANAHTAR/.test(onay), 'onay.js: tercih tarihle localStorage’da, 12 ay sonra yeniden sorulur');
+  yaz(/dugme\("Kabul et"/.test(onay) && /dugme\("Reddet"/.test(onay) && !/\.fh-onay button\.[a-z]/.test(onay), 'onay.js: “Kabul et” ve “Reddet” aynı düğme stilinde');
+  yaz(/role", "dialog"/.test(onay) && /aria-labelledby/.test(onay) && /e\.key === "Escape"/.test(onay) && /aria-live/.test(onay) && /acan\.focus\(\)/.test(onay), 'onay.js: iletişim kutusu rolü, Esc ile kapanma, odak geri dönüşü ve canlı duyuru');
+  yaz(/sessionStorage\.removeItem\("_fa_s"\)/.test(onay), 'onay.js: “Reddet” oturum kimliğini siler');
+  yaz(/fh-olcum-onay/.test(fa) && /onay\.karar === "kabul"/.test(fa) && fa.indexOf('fh-olcum-onay') < fa.indexOf('sessionStorage.setItem'), 'fa.js: onay kaydı yoksa oturum kimliği oluşturmaz (ikinci kilit)');
+  const iddia = fa.match(/ham IP|IP sakla|çerezsiz|gizlilik-öncelikli|kalıcı kimlik YOK/i);
+  yaz(!iddia, `fa.js: doğrulanmamış iddia ${iddia ? 'VAR: ' + iddia[0] : 'yok'}`);
+
+  // Demo formu: kısa aydınlatma notu gönder düğmesinin hemen üstünde.
+  {
+    const d = icerik['demo.html'];
+    const notu = d.indexOf('id="kvkkNot"');
+    const dugme = d.indexOf('<button type="submit"');
+    yaz(notu > 0 && dugme > notu && dugme - notu < 900 && /id="kvkkNot">[^<]*FinHouse A\.Ş\.[\s\S]{0,500}href="\/kvkk\.html"/.test(d), 'demo.html: aydınlatma notu ve kvkk.html bağlantısı gönder düğmesinin hemen üstünde');
+  }
+  // Yayından çıkan iç dosyalar
+  {
+    const yok = oku('.assetsignore').split(/\r?\n/).map((s) => s.trim());
+    const gerek = ['CLOUDFLARE-PAGES-KURULUM.md', 'DEMO-MAIL-SETUP.txt', 'DEMO-EMAIL-FUNCTION-SETUP.txt', 'NETLIFY-FORMS-SETUP.txt', 'REDIRECTS-NOTE.txt', 'README.md', 'docs', 'scripts'];
+    const eksikler = gerek.filter((g) => !yok.includes(g));
+    yaz(eksikler.length === 0, `.assetsignore: iç dosyalar yayın dışında${eksikler.length ? ' DEĞİL: ' + eksikler.join(', ') : ''}`);
+  }
+}
+ozet('6. Sahip kararları ve KVKK', n);
 
 console.log(`\nSONUÇ: ${hata === 0 ? `bütün denetimler geçti (${tamam} denetim)` : hata + ' hata'}`);
 process.exit(hata ? 1 : 0);
