@@ -1,0 +1,15 @@
+.git
+.git/**
+.wrangler
+node_modules
+functions
+wrangler.jsonc
+wrangler.toml
+.assetsignore
+.gitignore
+README.md
+CLOUDFLARE-PAGES-KURULUM.md
+DEMO-EMAIL-FUNCTION-SETUP.txt
+DEMO-MAIL-SETUP.txt
+NETLIFY-FORMS-SETUP.txt
+REDIRECTS-NOTE.txt
