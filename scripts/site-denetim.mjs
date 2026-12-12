@@ -290,7 +290,7 @@ n = isaret();
 {
   const anaSayfa = icerik['index.html'];
   const satir = (ad) => (anaSayfa.match(new RegExp(`<tr><td>(?:<a [^>]*>)?(?:<span lang="en">)?${ad}[\\s\\S]*?</tr>`)) || [''])[0];
-  for (const ad of ['Model Stüdyosu', 'AI Stüdyo', 'FirmaAI Bireysel']) yaz(/cip-plan">Planlanan</.test(satir(ad)), `index.html: ${ad} durum tablosunda “Planlanan”`);
+  for (const ad of ['Model Creator', 'AI Stüdyo', 'FirmaAI Bireysel']) yaz(/cip-plan">Planlanan</.test(satir(ad)), `index.html: ${ad} durum tablosunda “Planlanan”`);
   for (const ad of ['Bilgi Arama', 'Kim Neye Erişiyor', 'Veri Analizi', 'KEP', 'E-posta ve takvim', 'Hukuk Asistanı']) yaz(/cip-kullanimda">Kullanımda</.test(satir(ad)), `index.html: ${ad} durum tablosunda “Kullanımda”`);
   yaz(/cip-kullanimda">Kullanımda</.test(satir('Belge üretimi')) && /PowerPoint/.test(satir('Belge üretimi')) && /<h3>Belge üretimi ve inceleme <span class="cip cip-kullanimda">Kullanımda<\/span><\/h3>/.test(anaSayfa), 'index.html: belge üretimi tabloda ve 04 · FirmaAI kartında “Kullanımda” (Word, Excel, PDF, PowerPoint)');
   const tabloGovde = anaSayfa.slice(anaSayfa.indexOf('<table class="durum-tablo">'), anaSayfa.indexOf('</table>', anaSayfa.indexOf('<table class="durum-tablo">')));
@@ -299,7 +299,7 @@ n = isaret();
   yaz(cipler.length >= 20 && disAd.length === 0, `index.html: durum tablosunda yalnız üç durum adı${disAd.length ? ' DEĞİL: ' + disAd.join(', ') : ''} (${cipler.length} satır)`);
   const llms = oku('llms.txt');
   const plan = (llms.match(/- Planlanan:[\s\S]*?\n\n/) || [''])[0];
-  yaz(/Model Stüdyosu/.test(plan) && /AI Stüdyo/.test(plan) && /FirmaAI Bireysel/.test(plan), 'llms.txt: Model Stüdyosu, AI Stüdyo ve FirmaAI Bireysel “Planlanan” satırında');
+  yaz(/Model Creator/.test(plan) && /AI Stüdyo/.test(plan) && /FirmaAI Bireysel/.test(plan), 'llms.txt: Model Creator, AI Stüdyo ve FirmaAI Bireysel “Planlanan” satırında');
   const kullanimda = (llms.match(/- Kullanımda:[\s\S]*?\n- Geliştiriliyor:/) || [''])[0];
   yaz(/belge üretimi/.test(kullanimda) && /PowerPoint/.test(kullanimda) && /KEP/.test(kullanimda), 'llms.txt: belge üretimi (PowerPoint dahil) ve KEP “Kullanımda” satırında');
   yaz(!/dört ürün/i.test(llms), 'llms.txt: “dört ürün” sayımı yok');
@@ -427,8 +427,8 @@ n = isaret();
   yaz(/01 · KTT Ajanı · Geliştiriliyor/.test(ana) && !/Her birinin aşaması kendi başlığında yazar/.test(ana), 'index.html: Sigorta AI altındaki KTT Ajanı kartı “Geliştiriliyor” yazıyor');
   yaz(/"legalName":"FinHouse A\.Ş\."/.test(ana), 'index.html: JSON-LD künyesinde legalName “FinHouse A.Ş.”');
   // Demo formunun beklediği değer ile öteki sayfaların (ve firmai.com.tr’nin) gönderdiği değer aynı.
-  const deger = 'Model Stüdyosu';
-  yaz(icerik['demo.html'].includes(`<option value="${deger}">`) && ana.includes(`<option value="${deger}">`) && oku('model-uygunluk.js').includes(`"${deger}"`) && oku('firmaillm-simulasyon.js').includes(`need: "${deger}"`) && icerik['firmaillm-simulasyon.html'].includes('need=Model+St%C3%BCdyosu'), `model eğitimi seçeneğinin değeri her yerde “${deger}”`);
+  const deger = 'Model Creator';
+  yaz(icerik['demo.html'].includes(`<option value="${deger}">`) && ana.includes(`<option value="${deger}">`) && oku('model-uygunluk.js').includes(`"${deger}"`) && oku('firmaillm-simulasyon.js').includes(`need: "${deger}"`) && icerik['firmaillm-simulasyon.html'].includes('need=Model+Creator'), `model eğitimi seçeneğinin değeri her yerde “${deger}”`);
 
   // Altbilgi: unvan ve dört yasal bağlantı her sayfada.
   const eksik = [];
