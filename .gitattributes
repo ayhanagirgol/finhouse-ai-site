@@ -6,6 +6,7 @@ DEMO-MAIL-SETUP.txt export-ignore
 NETLIFY-FORMS-SETUP.txt export-ignore
 REDIRECTS-NOTE.txt export-ignore
 docs/ export-ignore
+scripts/ export-ignore
 .gitattributes export-ignore
 .gitignore export-ignore
 .assetsignore export-ignore
