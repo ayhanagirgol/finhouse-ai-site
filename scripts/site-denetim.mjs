@@ -395,7 +395,7 @@ n = isaret();
     [/audit-ready/i, '“Audit-ready”'],
     [/\b7\/24\b/, '“7/24”'],
     [/\b7 modül\b|Yedi modül|%100/i, '“7 modül” / “%100”'],
-    [/kurum izniyle/i, '“yalnız kurum izniyle” (doğrusu: kurum ayarına bağlıdır; kurum kapatabilir)'],
+    [/kurum izniyle|izinleriyle ayrıca yapılandırılır/i, '“yalnız kurum izniyle” / “izinleriyle ayrıca yapılandırılır” (doğrusu: kurum ayarına bağlıdır; kurum kapatabilir)'],
     // Durum adı yalnız üç tane: Kullanımda, Geliştiriliyor, Planlanan.
     [/erken erişim|yakında/i, '“Erken erişim” / “Yakında” durum adı'],
     [/Pilot odağı|· yayında|· Yol haritası|>Yeni ürün</, '“Pilot odağı”, “yayında”, “Yol haritası”, “Yeni ürün” durum etiketi'],

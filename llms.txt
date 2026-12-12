@@ -145,8 +145,8 @@ Hazır ürünlerin yanında kuruma özel danışmanlık ve geliştirme hizmeti v
   eder; ana ürünü FirmaAI'dır, yanında Model Stüdyosu, AIWATCH, Sigorta AI, FirmaCom, AIGüven
   ve AIveri başlıkları ile çözüm alanları vardır.
 - Veriler nerede işlenir? Yalnızca yerel kurulumda belgeler, sohbetler ve model işlemleri
-  kurum altyapısında kalır. Bulut modeli veya dış web erişimi kullanılacaksa bunlar kurumun
-  politikası ve izinleriyle ayrıca yapılandırılır.
+  kurum altyapısında kalır. Dış model ve web araması kurum ayarına bağlıdır; kurum
+  kapatabilir. Hazır paketlerde açık gelir.
 - GEO nedir? Generative Engine Optimization — markanın AI motorlarının (ChatGPT, Gemini
   vb.) cevaplarındaki görünürlüğünü ölçme ve iyileştirme disiplinidir. AIWATCH bu alanda
   Türkçe pazara odaklanmış platformdur.
