@@ -55,7 +55,7 @@
 
 <h2 id="olcum">3. Ziyaret ölçümü</h2>
 <p>Sitemizi geliştirmek için, <strong>yalnız onay verirseniz</strong>, hangi sayfaların ne zaman ve hangi tür cihazlarla görüntülendiğini ölçeriz.</p>
-<p><strong>Nasıl çalışır:</strong> Onay verdiğinizde sayfaya küçük bir betik (fa.js) yüklenir. Bu betik her sayfa açılışında sayfa yolunu, geldiğiniz sayfanın adresini, sayfa başlığını, ekran genişliğini, tarayıcı dilinizi ve sekmeye özel rastgele bir oturum kimliğini sitemizin alan adı üzerinden FinHouse’un kendi işlettiği sunucuya gönderir. Sunucu, geldiğiniz sayfanın yalnız alan adını ve yolunu; tarayıcı bilginizden de yalnız cihaz türünü ve tarayıcı ailesini kaydeder.</p>
+<p><strong>Nasıl çalışır:</strong> Onay verdiğinizde sayfaya küçük bir betik (fa.js) yüklenir. Bu betik her sayfa açılışında sayfa yolunu, geldiğiniz sayfanın adresini, sayfa başlığını, ekran genişliğini, tarayıcı dilinizi ve sekmeye özel rastgele bir oturum kimliğini sitemizin alan adı üzerinden, bir ağ geçidi hizmeti aracılığıyla FinHouse’un kendi işlettiği sunucuya gönderir. Tarayıcı bilginiz sunucuya kısaltılarak iletilir: yalnız tarayıcı ailesi ve cihaz türü. Sunucu, geldiğiniz sayfanın yalnız alan adını ve yolunu kaydeder.</p>
 <p><strong>Neleri yapmaz:</strong></p>
 <ul>
 <li>HTTP çerezi yerleştirmez. Bunun yerine oturum kimliğini tarayıcınızın oturum depolama alanında (sessionStorage) tutar; bu da çerez benzeri bir teknolojidir ve bu nedenle onayınıza bağlıdır. Kimlik yalnız o sekme için tutulur ve sekmeyi kapattığınızda tarayıcınızdan silinir.</li>

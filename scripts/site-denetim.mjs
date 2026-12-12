@@ -5,6 +5,7 @@
 // 4) Kırık iç bağlantı: bütün .html dosyalarındaki href/src hedefleri ve sayfa içi çapalar var mı
 // 5) app.finhouse.ai kalmadı mı; içerik kilitleri (sahnede sayı yok, kaldırılan iddialar geri gelmedi)
 // 6) Sahip kararları (12.12.2026) ve KVKK: durum adları, ürün adı, unvan, yasal sayfalar, onay bandı
+//    (iki temada kontrast, alt boşluk), dayanaksız ifade kilitleri, koşullu veri sözü, Pages Functions
 // Kapsam dışı: gerçek tarayıcı ölçümü (yatay taşma, odak sırası). Bunun için sayfayı 375 ve 1440 px'te açıp
 // document.documentElement.scrollWidth <= innerWidth olduğuna bakın.
 // docs/ ve functions/ yayınlanmaz (.assetsignore); yalnız app.finhouse.ai denetimine girer.
@@ -384,8 +385,40 @@ n = isaret();
   yaz(k.length === 0, `eski ürün adı (FirmaLLM / FirmLLM / FirmaiLLM) ${k.length ? 'şu dosyalarda kaldı: ' + k.join(', ') : 'hiçbir dosyada yok'}`);
   k = ara(/Firmai Teknoloji/i);
   yaz(k.length === 0, `“Firmai Teknoloji” ${k.length ? 'şu dosyalarda kaldı: ' + k.join(', ') : 'hiçbir dosyada yok'}`);
-  k = ara(/ücretsiz deneme|"lowPrice"|"highPrice"|"price"\s*:/i);
-  yaz(k.length === 0, `fiyat ve “ücretsiz deneme” ifadesi ${k.length ? 'şu dosyalarda VAR: ' + k.join(', ') : 'yok'}`);
+  k = ara(/ücretsiz\s+dene|"lowPrice"|"highPrice"|"price"\s*:/i);
+  yaz(k.length === 0, `fiyat ve “ücretsiz dene / deneyin / deneme” ifadesi ${k.length ? 'şu dosyalarda VAR: ' + k.join(', ') : 'yok'}`);
+  k = ara(/aiwatch\.com\.tr\/register/i);
+  yaz(k.length === 0, `kayıt sayfasına giden “deneyin” bağlantısı ${k.length ? 'şu dosyalarda VAR: ' + k.join(', ') : 'yok'} (çağrı “Teklif isteyin”, demo.html)`);
+  yaz(/href="\.\/demo\.html">Teklif isteyin</.test(icerik['aiwatch.html']) && !/400M\+|%47|%82|\b17\+|\b20\+/.test(icerik['aiwatch.html']), 'aiwatch.html: çağrı “Teklif isteyin”; kaynaksız sayılar (400M+, %47, %82, 17+, 20+) yok');
+  // Dayanaksız ifade ve sayı kilitleri (bütün yayınlanan sayfalar).
+  for (const [desen, ad] of [
+    [/audit-ready/i, '“Audit-ready”'],
+    [/\b7\/24\b/, '“7/24”'],
+    [/\b7 modül\b|Yedi modül|%100/i, '“7 modül” / “%100”'],
+    [/kurum izniyle/i, '“yalnız kurum izniyle” (doğrusu: kurum ayarına bağlıdır; kurum kapatabilir)'],
+    // Durum adı yalnız üç tane: Kullanımda, Geliştiriliyor, Planlanan.
+    [/erken erişim|yakında/i, '“Erken erişim” / “Yakında” durum adı'],
+    [/Pilot odağı|· yayında|· Yol haritası|>Yeni ürün</, '“Pilot odağı”, “yayında”, “Yol haritası”, “Yeni ürün” durum etiketi'],
+    // Veri sözü yalnız “yalnızca yerel kurulumda” koşuluyla yazılır; genel maskeleme iddiası yazılmaz.
+    [/(?:kurumdan|buluta|dışarıya?|kurum\s+dışına)\s+çıkmaz|(?:kurumdan|kurum\s+dışına)\s+çık(?:ar)?mayan|buluta\s+(?:giden|gitmesi\s+gereken)\s+içerik\s+(?:önce\s+)?maskelen|maskeli bulut|PII maskeleme/i, 'koşulsuz “kurumdan çıkmaz / buluta çıkmaz” sözü ya da genel maskeleme iddiası'],
+  ]) {
+    const nerede = [];
+    for (const d of yayinMetin) { const m = icerik[d] ?? oku(d); for (const es of m.matchAll(new RegExp(desen.source, desen.flags + 'g'))) nerede.push(`${d}:${satirNo(m, es.index)}`); }
+    yaz(nerede.length === 0, `${ad} ${nerede.length ? 'VAR: ' + nerede.join(', ') : `yok (${yayinMetin.length} dosya)`}`);
+  }
+  {
+    // Durum çipleri (kullanımda / geliştiriliyor / planlanan sınıfı) her sayfada yalnız üç adı taşır.
+    const disAd = [];
+    for (const d of sayfalar) for (const es of icerik[d].matchAll(/<span class="cip cip-(kullanimda|gelis|plan)">([^<]+)<\/span>/g)) {
+      const beklenen = { kullanimda: 'Kullanımda', gelis: 'Geliştiriliyor', plan: 'Planlanan' }[es[1]];
+      if (es[2] !== beklenen) disAd.push(`${d}:${satirNo(icerik[d], es.index)} “${es[2]}”`);
+    }
+    yaz(disAd.length === 0, `durum çipleri yalnız üç durum adını taşır${disAd.length ? ' DEĞİL: ' + disAd.join(', ') : ''}`);
+    yaz(/id="firmacom">[\s\S]{0,1500}cip-gelis">Geliştiriliyor</.test(ana) && /id="aiguven">[\s\S]{0,6000}?cip-plan">Planlanan</.test(ana) && /id="aiveri">[\s\S]{0,1800}cip-plan">Planlanan</.test(ana), 'index.html: FirmaCom “Geliştiriliyor”, AIGüven ve AIveri “Planlanan”');
+    yaz(/kurum ayarına bağlıdır; kurum kapatabilir/.test(ana) && /kurum ayarına bağlıdır, kurum kapatabilir/.test(oku('llms.txt')) && /kurum ayarına bağlıdır; kurum kapatabilir/.test(icerik['ai/index.html']), 'index.html, llms.txt ve ai/index.html: dış model ve web araması “kurum ayarına bağlıdır; kurum kapatabilir”');
+    // Adlar firmai.com.tr ürün durumu listesiyle aynı.
+    yaz(/<tr><td>KTT Ajanı<\/td><td><span class="cip cip-gelis">Geliştiriliyor</.test(ana) && /<tr><td>Bağlantılar<\/td><td><span class="cip cip-gelis">Geliştiriliyor<\/span><\/td><td class="not mono">muhasebe ve diğer iş sistemleri bağlantıları</.test(ana) && !/KTT tutanak okuma|Muhasebe bağlantıları/.test(ana) && /KTT Ajanı/.test(oku('llms.txt')), 'index.html ve llms.txt: “KTT Ajanı” ve “Bağlantılar” adları firmai.com.tr ile aynı');
+  }
   yaz(/teklifle/i.test(ana) && /Fiyat: Teklifle/.test(oku('llms.txt')), 'index.html ve llms.txt: fiyat “teklifle”');
   yaz(/"legalName":"FinHouse A\.Ş\."/.test(ana), 'index.html: JSON-LD künyesinde legalName “FinHouse A.Ş.”');
   // Demo formunun beklediği değer ile öteki sayfaların (ve firmai.com.tr’nin) gönderdiği değer aynı.
@@ -416,6 +449,8 @@ n = isaret();
     yaz(!yasak, `${ad}: doğrulanmamış iddia ya da yer tutucu ${yasak ? 'VAR: ' + yasak[0] : 'yok'}`);
   }
   yaz(/Resend/.test(icerik['kvkk.html']) && /Brevo/.test(icerik['kvkk.html']), 'kvkk.html: yedek e-posta gönderim hizmeti alıcı tablosunda');
+  yaz(/<tr><td>Barındırma ve ağ geçidi hizmeti sağlayıcıları<\/td>/.test(icerik['kvkk.html']), 'kvkk.html: ölçüm isteğini sunucuya ulaştıran ağ geçidi hizmeti alıcı tablosunda (genel kategori, marka adı yok)');
+  yaz(/id="kvkkNot">[^<]*Cloudflare[^<]*Spacemail[^<]*Resend[^<]*Brevo/.test(icerik['demo.html']), 'demo.html: alıcı notu kvkk.html ile aynı alıcıları sayar (Cloudflare, Spacemail, yedek Resend ve Brevo)');
   yaz(/id="tercihler"/.test(icerik['cerez.html']) && /<button [^>]*data-cerez-tercih/.test(icerik['cerez.html']), 'cerez.html: #tercihler bölümü ve bandı açan düğme');
 
   // Onay bandı: fa.js’yi hiçbir sayfa doğrudan yüklemez; yalnız onay.js, “Kabul et” sonrasında yükler.
@@ -430,7 +465,33 @@ n = isaret();
   yaz(/if \(olcumYok \|\| dnt\(\)\) return;/.test(onay) && /if \(mevcut \|\| olcumYok \|\| dnt\(\)\) return;/.test(onay), 'onay.js: Do Not Track açıksa fa.js yüklenmez, bant sorulmaz');
   yaz(/365 \* 24 \* 60 \* 60 \* 1000/.test(onay) && /tarih: new Date\(\)\.toISOString\(\)/.test(onay) && /localStorage\.setItem\(ANAHTAR/.test(onay), 'onay.js: tercih tarihle localStorage’da, 12 ay sonra yeniden sorulur');
   yaz(/dugme\("Kabul et"/.test(onay) && /dugme\("Reddet"/.test(onay) && !/\.fh-onay button\.[a-z]/.test(onay), 'onay.js: “Kabul et” ve “Reddet” aynı düğme stilinde');
-  yaz(/role", "dialog"/.test(onay) && /aria-labelledby/.test(onay) && /e\.key === "Escape"/.test(onay) && /aria-live/.test(onay) && /acan\.focus\(\)/.test(onay), 'onay.js: iletişim kutusu rolü, Esc ile kapanma, odak geri dönüşü ve canlı duyuru');
+  yaz(/role", "dialog"/.test(onay) && /role", "region"/.test(onay) && /rolVer\(istekle\)/.test(onay) && /if \(istekle\) h\.focus\(\)/.test(onay) && /aria-labelledby/.test(onay) && /e\.key === "Escape"/.test(onay) && /aria-live/.test(onay) && /acan\.focus\(\)/.test(onay), 'onay.js: kendiliğinden açılışta bölge (region), ziyaretçi açınca iletişim kutusu (dialog) ve odak; Esc ile kapanma, odak geri dönüşü, canlı duyuru');
+  yaz(/t > simdi \+ SAAT_PAYI/.test(onay) && /verildi > Date\.now\(\) \+ 5 \* 60 \* 1000/.test(fa), 'onay.js ve fa.js: tarihi gelecekte olan onay kaydı geçersiz sayılır');
+  yaz(/function depoVar\(\)/.test(onay) && /if \(!depoVar\(\)\) return;/.test(onay) && /if \(k === "kabul" && !saklandi\)/.test(onay), 'onay.js: tercih saklanamıyorsa (localStorage kapalı) ölçüm açılmaz ve “ölçüm açık” denmez');
+  // Bant: sayfanın token’larına bağlı değildir; açık ve koyu zemin için iki sabit renk çifti taşır.
+  {
+    const renk = Object.fromEntries([...onay.matchAll(/(acik|koyu): \{ zemin: "(#[0-9A-Fa-f]{6})", yazi: "(#[0-9A-Fa-f]{6})", soluk: "(#[0-9A-Fa-f]{6})" \}/g)].map((e) => [e[1], { zemin: e[2], yazi: e[3], soluk: e[4] }]));
+    yaz(!!renk.acik && !!renk.koyu, 'onay.js: bandın açık ve koyu renk çifti tanımlı');
+    for (const [tema, r] of Object.entries(renk)) {
+      for (const [m, z, nerede] of [['yazi', 'zemin', 'başlık, bağlantı, düğme'], ['soluk', 'zemin', 'açıklama'], ['zemin', 'yazi', 'üzerine gelinen düğme']]) {
+        const o = oran(r[m], r[z]);
+        yaz(o >= 4.5, `onay.js bant ${tema}: ${o.toFixed(2).padStart(5)}:1  ${r[m]} / ${r[z]}  ${nerede}`);
+      }
+    }
+    const bantStil = onay.slice(onay.indexOf('function stil()'), onay.indexOf('function sayfaKoyu()'));
+    const sayfaTokeni = bantStil.match(/var\(--(?!fh-onay-)[a-z0-9-]+/);
+    yaz(!sayfaTokeni, `onay.js: bant sayfanın renk token’ını kullanmaz ${sayfaTokeni ? '(VAR: ' + sayfaTokeni[0] + ')' : ''}(koyu sayfada beyaz üstüne beyaz olmaz)`);
+    yaz(/classList\.toggle\("fh-onay-koyu", sayfaKoyu\(\)\)/.test(onay) && /getComputedStyle\(ogeler\[i\]\)\.backgroundColor/.test(onay), 'onay.js: koyu çift, sayfa zemininin hesaplanan rengine göre seçilir');
+    // Alt boşluk: sabit bant altbilgideki yasal bağlantıları örtmez.
+    yaz(/govde\.style\.paddingBottom = \(eskiAltBosluk\.taban \+ bant\.offsetHeight\) \+ "px"/.test(onay) && /new ResizeObserver\(altBoslukVer\)/.test(onay) && /addEventListener\("resize", guncelle\)/.test(onay) && /bant = null;\s+altBosluguKaldir\(\);/.test(onay), 'onay.js: bant açıkken gövdeye bant yüksekliği kadar alt boşluk verilir, boyut değişince güncellenir, kapanınca kaldırılır');
+  }
+  // Pages Functions: tarayıcı bilgisi kısaltılır; hata kaydına sunucu yanıtı girmez.
+  {
+    const hit = oku('functions/api/hit.js');
+    yaz(/"user-agent": kisaTarayici\(ua\)/.test(hit) && !/"user-agent": request\.headers/.test(hit) && /if \(BOT\.test\(ua\)\) return BOS\(\);/.test(hit), 'functions/api/hit.js: tarayıcı bilgisi yalnız aile ve cihaz türü olarak iletilir; bot isteği iletilmez');
+    const demoFn = oku('functions/api/demo-request.js');
+    yaz(!/\.slice\(0, 120\)/.test(demoFn) && !/console\.error\([^)]*\.message/.test(demoFn) && /console\.error\("demo-request", hataKodu\(e\)\)/.test(demoFn), 'functions/api/demo-request.js: hata kaydına yalnız hata kodu girer');
+  }
   yaz(/sessionStorage\.removeItem\("_fa_s"\)/.test(onay), 'onay.js: “Reddet” oturum kimliğini siler');
   yaz(/fh-olcum-onay/.test(fa) && /onay\.karar === "kabul"/.test(fa) && fa.indexOf('fh-olcum-onay') < fa.indexOf('sessionStorage.setItem'), 'fa.js: onay kaydı yoksa oturum kimliği oluşturmaz (ikinci kilit)');
   const iddia = fa.match(/ham IP|IP sakla|çerezsiz|gizlilik-öncelikli|kalıcı kimlik YOK/i);

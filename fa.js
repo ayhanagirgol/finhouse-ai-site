@@ -7,11 +7,11 @@
   try {
     var dnt = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
     if (dnt === "1" || dnt === "yes") return;
-    // İkinci kilit: onay kaydı yoksa, "kabul" değilse ya da 12 aydan eskiyse hiçbir şey yapma.
+    // İkinci kilit: onay kaydı yoksa, "kabul" değilse, tarihi gelecekteyse ya da 12 aydan eskiyse hiçbir şey yapma.
     var onay = null;
     try { onay = JSON.parse(localStorage.getItem("fh-olcum-onay") || "null"); } catch (e) { onay = null; }
     var verildi = onay && onay.karar === "kabul" ? Date.parse(onay.tarih) : NaN;
-    if (!(verildi > 0) || Date.now() - verildi > 365 * 24 * 60 * 60 * 1000) return;
+    if (!(verildi > 0) || verildi > Date.now() + 5 * 60 * 1000 || Date.now() - verildi > 365 * 24 * 60 * 60 * 1000) return;
     var COLLECT = "/api/hit";
     var sid = "";
     try {

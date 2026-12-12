@@ -50,9 +50,9 @@
 .aw-section h2{font-family:var(--font-display);font-size:clamp(24px,3vw,34px);font-weight:600;letter-spacing:-.015em;color:var(--ink);text-align:center;margin-bottom:16px}
 .aw-section .subtitle{text-align:center;font-size:15px;color:var(--muted);max-width:600px;margin:0 auto 40px}
 .aw-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:40px 0;border:1px solid var(--line-strong);border-radius:12px;overflow:hidden}
-.aw-stat{text-align:center;padding:24px;background:var(--surface);border-right:1px solid var(--line)}
+.aw-stat{text-align:center;padding:24px 16px;min-width:0;background:var(--surface);border-right:1px solid var(--line)}
 .aw-stat:last-child{border-right:0}
-.aw-stat .num{font-family:var(--font-mono);font-size:30px;font-weight:500;color:var(--ink);letter-spacing:-.02em}
+.aw-stat .num{font-family:var(--font-display);font-size:18px;font-weight:600;color:var(--ink);letter-spacing:-.01em;overflow-wrap:anywhere}
 .aw-stat .label{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;color:var(--muted);margin-top:6px}
 .aw-compare{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:40px 0}
 .aw-compare>div{padding:26px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface)}
@@ -99,20 +99,20 @@
       <h1 class="aw-h1">AI markanız hakkında <em>yanlış bilgi mi yayıyor?</em></h1>
       <p class="aw-sub">ChatGPT, Gemini, DeepSeek, Llama ve Qwen şirketinizi nasıl anlatıyor? Google AI Overview'da var mısınız? Halüsinasyonları tespit edin, atıf kaynaklarınızı yönetin, rakiplerinizi geçin.</p>
       <div class="aw-cta">
-        <a class="primary" href="https://aiwatch.com.tr/register" target="_blank" rel="noopener">Ücretsiz Deneyin</a>
-        <a class="outline" href="https://aiwatch.com.tr" target="_blank" rel="noopener">Ürünü İnceleyin</a>
+        <a class="primary" href="./demo.html">Teklif isteyin</a>
+        <a class="outline" href="https://aiwatch.com.tr" target="_blank" rel="noopener">AIWATCH sitesi</a>
       </div>
     </section>
 
     <!-- PROBLEM -->
     <section class="aw-section">
       <h2>Neden AIWATCH?</h2>
-      <p class="subtitle">Müşterileriniz artık Google'a değil, ChatGPT'ye soruyor. AI yanıtlarında siz var mısınız?</p>
+      <p class="subtitle">Müşteriler ürün ve marka araştırırken yapay zekâ asistanlarına da soruyor. AIWATCH bu yanıtlarda markanızın nasıl anlatıldığını dört başlıkta izler.</p>
       <div class="aw-stats">
-        <div class="aw-stat"><div class="num">400M+</div><div class="label">Haftalık ChatGPT Kullanıcısı</div></div>
-        <div class="aw-stat"><div class="num">%47</div><div class="label">AI ile Araştırma Oranı</div></div>
-        <div class="aw-stat"><div class="num">%82</div><div class="label">AI-Uyumsuz Web İçerik</div></div>
-        <div class="aw-stat"><div class="num">17+</div><div class="label">Dashboard Ekranı</div></div>
+        <div class="aw-stat"><div class="num">Görünürlük</div><div class="label">Markanız yanıtlarda geçiyor mu</div></div>
+        <div class="aw-stat"><div class="num">Doğruluk</div><div class="label">Yanıtta yanlış bilgi var mı</div></div>
+        <div class="aw-stat"><div class="num">Kaynaklar</div><div class="label">Yanıt hangi siteye dayanıyor</div></div>
+        <div class="aw-stat"><div class="num">Rakipler</div><div class="label">Yanıtlarda kim öne çıkıyor</div></div>
       </div>
     </section>
 
@@ -154,7 +154,7 @@
         <div class="aw-card">
           <div class="icon">👥</div>
           <h3>Rakip Analizi</h3>
-          <p>20+ rakiple karşılaştırma. Share of Voice, GEO Index, görünürlük ve duygu analizi. Otomatik alert.</p>
+          <p>Rakiplerle karşılaştırma. Share of Voice, GEO Index, görünürlük ve duygu analizi. Otomatik alert.</p>
         </div>
         <div class="aw-card">
           <div class="icon">🤖</div>
@@ -211,7 +211,7 @@
       <p class="subtitle">AIWATCH kurumsal markalar ve kişisel markalar için çalışır.</p>
       <div class="aw-grid">
         <div class="aw-card"><div class="icon">🏦</div><h3>Bankacılık & Fintech</h3><p>Dijital bankacılık, ödeme kuruluşları, sigorta şirketleri için AI görünürlüğü.</p></div>
-        <div class="aw-card"><div class="icon">🛡️</div><h3>Sigorta</h3><p>Kasko, sağlık, konut sigortası. 20+ sigorta şirketi takibi.</p></div>
+        <div class="aw-card"><div class="icon">🛡️</div><h3>Sigorta</h3><p>Kasko, sağlık ve konut sigortası markaları için AI görünürlüğü.</p></div>
         <div class="aw-card"><div class="icon">💻</div><h3>SaaS & Teknoloji</h3><p>Bulut yazılım, e-ticaret platformları, dijital çözümler.</p></div>
         <div class="aw-card"><div class="icon">🎵</div><h3>Kişisel Marka</h3><p>Influencer, YouTuber, sanatçı, sporcu, yazar, podcast yayıncısı.</p></div>
       </div>
@@ -220,7 +220,7 @@
     <!-- PAKETLER -->
     <section class="aw-section">
       <h2>Paketler</h2>
-      <p class="subtitle">İhtiyacınıza göre üç katman. Güncel fiyatlandırma için bizimle görüşün.</p>
+      <p class="subtitle">İhtiyacınıza göre üç katman. Fiyat teklifle verilir.</p>
       <div class="aw-pricing">
         <div class="aw-price-card">
           <h3>Keşfet</h3>
@@ -231,7 +231,7 @@
             <li>Haftalık tarama</li>
             <li>Temel raporlar</li>
           </ul>
-          <a class="aw-cta primary" href="https://aiwatch.com.tr/register" target="_blank" rel="noopener" style="display:block;text-align:center;padding:12px;border-radius:8px;border:1px solid var(--line-strong);color:var(--ink);text-decoration:none;font-weight:600;">Ücretsiz dene</a>
+          <a class="aw-cta primary" href="./demo.html" style="display:block;text-align:center;padding:12px;border-radius:8px;border:1px solid var(--line-strong);color:var(--ink);text-decoration:none;font-weight:600;">Teklif isteyin</a>
         </div>
         <div class="aw-price-card popular">
           <h3>Profesyonel</h3>
@@ -245,7 +245,7 @@
             <li>Custom GPT oluşturucu</li>
             <li>Detaylı raporlar</li>
           </ul>
-          <a class="aw-cta primary" href="https://aiwatch.com.tr/register" target="_blank" rel="noopener" style="display:block;text-align:center;padding:12px;border-radius:8px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;">Ücretsiz dene</a>
+          <a class="aw-cta primary" href="./demo.html" style="display:block;text-align:center;padding:12px;border-radius:8px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;">Teklif isteyin</a>
         </div>
         <div class="aw-price-card">
           <h3>Kurumsal</h3>
@@ -257,7 +257,7 @@
             <li>Danışmanlık desteği</li>
             <li>White-label seçeneği</li>
           </ul>
-          <a class="aw-cta primary" href="https://finhouse.ai/demo.html" style="display:block;text-align:center;padding:12px;border-radius:8px;border:1px solid var(--line-strong);color:var(--ink);text-decoration:none;font-weight:600;">İletişim</a>
+          <a class="aw-cta primary" href="./demo.html" style="display:block;text-align:center;padding:12px;border-radius:8px;border:1px solid var(--line-strong);color:var(--ink);text-decoration:none;font-weight:600;">Teklif isteyin</a>
         </div>
       </div>
     </section>

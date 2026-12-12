@@ -4,14 +4,14 @@
 > en güçlü olduğu alan finanstır (bankacılık, ödeme kuruluşları, sigorta). Kurumların kendi sunucusunda
 > çalışan yapay zekâ ürünleri geliştirir ve entegre eder. Ayırt edici yaklaşımı veri egemenliğidir:
 > yalnızca yerel çalışma yapılandırmasında şirket belgeleri, sohbetler ve model işlemleri kurum
-> altyapısında kalır; dış model ve web erişimi yalnız kurum izniyle açılır ve isteğin geçtiği
-> adımlar denetim kaydına yazılır.
+> altyapısında kalır; dış model ve web araması kurum ayarına bağlıdır, kurum kapatabilir
+> (hazır paketlerde açık gelir). İsteğin geçtiği adımlar denetim kaydına yazılır.
 
 FinHouse.ai'nin ana ürünü FirmaAI'dır (kurumsal AI platformu). Ürün ailesinin öteki başlıkları:
 Model Stüdyosu (kuruma özel model eğitimi — planlanan), AIWATCH (AI görünürlük platformu),
 Sigorta AI (sigorta sektörü için çözüm seti), FirmaCom (şirket kuruluşu ve hizmet platformu —
-erken erişim), AIGüven (kurumsal risk & uyum / GRC — yakında) ve AIveri (Türkçe veri katmanı —
-yakında). Ürünlerin yanında doküman
+geliştiriliyor), AIGüven (kurumsal risk & uyum / GRC — planlanan) ve AIveri (Türkçe veri katmanı —
+planlanan). Ürünlerin yanında doküman
 zekâsı (IDP), agentic iş akışları, Voice AI, süreç analitiği, AI test/doğruluk ve
 uyum/denetim alanlarında çözüm entegrasyonu yapar. Çalışma modeli: önce iş akışı, veri sınırı
 ve başarı ölçütü belirlenir; pilot dar kapsamda denenir, sonuca göre yaygınlaştırma değerlendirilir.
@@ -30,14 +30,14 @@ ve başarı ölçütü belirlenir; pilot dar kapsamda denenir, sonuca göre yayg
   Intelligence); halüsinasyonları tespit eder; rakip karşılaştırması ve 0-100 GEO Index
   skoru üretir. Kişisel markalar (influencer, sanatçı, sporcu) için ayrı mod:
   https://personal.aiwatch.com.tr — Ürün sitesi: https://aiwatch.com.tr
-- FirmaCom (erken erişim): Şirket kuruluşu ve sonrası için tek platform. Yeni şirkete
+- FirmaCom (geliştiriliyor): Şirket kuruluşu ve sonrası için tek platform. Yeni şirkete
   kuruluş belge setini üretir ve yolculuğu adım adım takip eder; kurulu şirketlere banka
   hesabı, POS, e-imza/KEP, sigorta gibi hizmetlerde alternatif karşılaştırma ve başvuru
   takibi sunar. Belgeler tek kasada durur. İletişim: info@finhouse.ai
-- [AIGüven](https://finhouse.ai/aiguven.html) (yakında): Yapay zekâ destekli kurumsal risk &
+- [AIGüven](https://finhouse.ai/aiguven.html) (planlanan): Yapay zekâ destekli kurumsal risk &
   uyum (GRC) yönetim uygulaması. KVKK, BDDK, SPK, MASAK ve ISO 27001 çerçevesinde mevzuat radarı,
-  kontrol otomasyonu ve denetime hazır kanıt üretimi. Yerel modelde, insan onaylı. Erken erişime
-  açık. Ürün sitesi: aiguven.com.tr
+  kontrol otomasyonu ve denetime hazır kanıt üretimi. Yerel model hedefi, insan onaylı.
+  Ürün sitesi: aiguven.com.tr
 
 ## FirmaAI ürün durumu
 
@@ -54,9 +54,9 @@ göre belirlenir. Planlanan ürünler bugün kullanılamaz.
   (kişisel veri taraması ve yerel yönlendirme), Kim Neye Erişiyor (kimin hangi veriye
   eriştiğinin dökümü), kurum içi model, kimlik ve yetki (kimlik, yetki ve kurum ayrımı),
   Artifacts (sohbetin yanında çalışma alanı).
-- Geliştiriliyor: KTT (kaza tespit tutanağı) okuma (bir sigorta şirketiyle pilot; kontrol
-  gerektiren alan insan incelemesine gider), Skills (hazır iş yetenekleri), muhasebe
-  bağlantıları.
+- Geliştiriliyor: KTT Ajanı (kaza tespit tutanağını okuma; bir sigorta şirketiyle pilot; kontrol
+  gerektiren alan insan incelemesine gider), Skills (hazır iş yetenekleri), Bağlantılar
+  (muhasebe ve diğer iş sistemleri bağlantıları).
 - Planlanan: Model Stüdyosu (kuruma özel model eğitimi), AI Stüdyo (kod yazmadan ajan
   tasarlama), FirmaAI Bireysel (verisi bilgisayarınızda kalan kişisel yapay zekâ), AI Gateway
   (model erişimi, bütçe ve kota), Developer Hub (güvenli kod ve bileşen kataloğu).

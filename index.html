@@ -71,7 +71,7 @@
       "name":"FirmaCom",
       "applicationCategory":"BusinessApplication",
       "operatingSystem":"Web",
-      "description":"Şirket kuruluşu ve sonrası için tek platform (erken erişim): kuruluş belge setini üretir, yolculuğu adım adım takip eder; kurulu şirketlere banka, POS, e-imza/KEP ve sigorta hizmetlerinde karşılaştırma ve başvuru takibi sunar.",
+      "description":"Şirket kuruluşu ve sonrası için tek platform (geliştiriliyor): kuruluş belge setini üretir, yolculuğu adım adım takip eder; kurulu şirketlere banka, POS, e-imza/KEP ve sigorta hizmetlerinde karşılaştırma ve başvuru takibi sunar.",
       "creator":{"@id":"https://finhouse.ai/#org"}
     },
     {
@@ -79,7 +79,7 @@
       "name":"AIGüven",
       "applicationCategory":"BusinessApplication",
       "operatingSystem":"Web",
-      "description":"Kurumsal risk ve mevzuat uyumu yönetim uygulaması (yakında): BDDK, KVKK, SPK, MASAK ve Resmî Gazete değişikliklerini izler, uyum kontrol listelerini otomatik yürütür, boşlukları tespit eder ve denetime hazır kanıt üretir; kritik değerlendirmeler insan onayından geçer.",
+      "description":"Kurumsal risk ve mevzuat uyumu yönetim uygulaması (planlanan): BDDK, KVKK, SPK, MASAK ve Resmî Gazete değişikliklerini izler, uyum kontrol listelerini otomatik yürütür, boşlukları tespit eder ve denetime hazır kanıt üretir; kritik değerlendirmeler insan onayından geçer.",
       "creator":{"@id":"https://finhouse.ai/#org"}
     },
     {
@@ -87,22 +87,22 @@
       "name":"AIveri",
       "applicationCategory":"BusinessApplication",
       "operatingSystem":"Web",
-      "description":"Yapay zeka uygulamaları için veri platformu (yakında): kamu, regülasyon ve piyasa verisini (Resmî Gazete, BDDK, SPK, KVKK, MASAK, TCMB, TÜİK) makine-okunur, madde-atıflı ve RAG-hazır hale getirip dışarıya veri servisi/API olarak sağlar; portalın kendi uygulamalarından toplanan iç veriyle (gerçek-soru havuzu, marka bilinirlik zaman serisi) beslenir.",
+      "description":"Yapay zeka uygulamaları için veri platformu (planlanan): kamu, regülasyon ve piyasa verisini (Resmî Gazete, BDDK, SPK, KVKK, MASAK, TCMB, TÜİK) makine-okunur, madde-atıflı ve RAG-hazır hale getirip dışarıya veri servisi/API olarak sağlar; portalın kendi uygulamalarından toplanan iç veriyle (gerçek-soru havuzu, marka bilinirlik zaman serisi) beslenir.",
       "creator":{"@id":"https://finhouse.ai/#org"}
     },
     {
       "@type":"FAQPage",
       "mainEntity":[
          {"@type":"Question","name":"FirmaAI nedir?","acceptedAnswer":{"@type":"Answer","text":"FirmaAI, kurumsal yapay zekâ için birlikte çalışan ürünlerden oluşan bir ailedir. Hangi ürünün kullanımda olduğu, hangisinin geliştirildiği ya da planlandığı Ürün durumu bölümünde yazar. Kullanılabilen ürünler ve iş araçları kurumun kurulumuna ve erişim yetkilerine göre belirlenir."}},
-         {"@type":"Question","name":"Verimiz şirket dışına çıkar mı?","acceptedAnswer":{"@type":"Answer","text":"Yalnızca yerel kurulumda belgeler, sohbetler ve model işlemleri şirket altyapınızda kalır. Bulut modeli veya dış web erişimi kullanılacaksa bunlar kurumunuzun politikası ve izinleriyle ayrıca yapılandırılır."}},
+         {"@type":"Question","name":"Verimiz şirket dışına çıkar mı?","acceptedAnswer":{"@type":"Answer","text":"Yalnızca yerel kurulumda belgeler, sohbetler ve model işlemleri şirket altyapınızda kalır. Dış model ve web araması kurum ayarına bağlıdır; kurum kapatabilir. Hazır paketlerde açık gelir."}},
          {"@type":"Question","name":"LDAP veya Active Directory ile giriş yapılabilir mi?","acceptedAnswer":{"@type":"Answer","text":"Evet. Çalışanlar mevcut kurumsal hesaplarıyla giriş yapabilir. Grup eşlemesi ve FirmaAI rolleriyle erişim yönetilir; kurum politikasına göre çok faktörlü doğrulama uygulanabilir."}},
          {"@type":"Question","name":"ISO/IEC 27001 sertifikası var mı?","acceptedAnswer":{"@type":"Answer","text":"Sertifikasyon hazırlığı kapsamında erişim, oturum, denetim kaydı ve bağımlılık güvenliği kontrolleri geliştiriliyor. Bu hazırlık bir sertifika beyanı değildir."}},
-         {"@type":"Question","name":"Türkiye’de hangi resmî kaynaklar takip ediliyor?","acceptedAnswer":{"@type":"Answer","text":"Resmî Gazete ve mevzuat takibi kurumun kaynak kapsamına göre yapılandırılır. GİB Yayın Takip Ajanı kamuya açık yayınlara odaklanır. Kuruma özel Dijital Vergi Dairesi takibi yol haritasındadır."}},
+         {"@type":"Question","name":"Türkiye’de hangi resmî kaynaklar takip ediliyor?","acceptedAnswer":{"@type":"Answer","text":"Resmî Gazete ve mevzuat takibi kurumun kaynak kapsamına göre yapılandırılır. GİB Yayın Takip Ajanı kamuya açık yayınlara odaklanır. Kuruma özel Dijital Vergi Dairesi takibi planlanan bir çalışmadır."}},
          {"@type":"Question","name":"Şirketimize özel model eğitimi kimlere uygun?","acceptedAnswer":{"@type":"Answer","text":"Tekrarlanan bir iş akışı, eğitim için izinli veya sentetik örnekler ve ölçülebilir bir başarı hedefi olan ekipler için ince ayar pilotu değerlendirilebilir. Öncelik güncel şirket belgelerinden yanıt almaksa önce kaynaklı belge araması denenir."}},
          {"@type":"Question","name":"Pilot süreci nasıl işler?","acceptedAnswer":{"@type":"Answer","text":"Önce iş akışını, veri sınırını ve başarı ölçütünü belirleriz. Uygun senaryoda pilotu dar kapsamda dener, ölçüm sonuçlarına göre yaygınlaştırmayı değerlendiririz. Fiyat, kapsam belirlendikten sonra teklifle verilir."}},
          {"@type":"Question","name":"GEO nedir, AIWATCH ne ölçer?","acceptedAnswer":{"@type":"Answer","text":"GEO, markanın yapay zekâ yanıtlarındaki görünürlüğünü ölçme ve iyileştirme yaklaşımıdır. AIWATCH marka anlatımını ve AI yanıtlarının başvurduğu kaynakları izler."}},
          {"@type":"Question","name":"FirmaCom kimin için?","acceptedAnswer":{"@type":"Answer","text":"Yeni şirket kuran veya mevcut şirketi için kurumsal hizmet arayan ekipler içindir. Kuruluş adımları, belge hazırlığı ve hizmet başvurularının takibine odaklanır."}},
-         {"@type":"Question","name":"AIGüven hangi ihtiyaca odaklanır?","acceptedAnswer":{"@type":"Answer","text":"AIGüven, kurumsal risk ve mevzuat uyumuna odaklanır. Erken erişim kapsamı için FinHouse ekibiyle görüşebilirsiniz."}}
+         {"@type":"Question","name":"AIGüven hangi ihtiyaca odaklanır?","acceptedAnswer":{"@type":"Answer","text":"AIGüven, kurumsal risk ve mevzuat uyumuna odaklanır. AIGüven planlanan bir üründür; kapsamı için FinHouse ekibiyle görüşebilirsiniz."}}
       ]
     }
   ]
@@ -210,12 +210,12 @@
         <p style="margin-top:0">Her sahne bir soruyu adım adım izler: soru nereden geçti, hangi belge bulundu, yanıt hangi kaynağa dayanıyor. Bugün iki sahne açık: Bilgi Arama (kaynak bulunamayan örneğiyle birlikte) ve Veri Analizi. Sahneler birer örnek akıştır; canlı model çağrılmaz. Diğerleri hazır oldukça eklenir.</p>
         <ul class="sekme-seridi" aria-label="Sahne sırası">
           <li class="baslik" aria-hidden="true">Sahne sırası</li>
-          <li>Bilgi Arama · yayında</li>
-          <li>Veri Analizi · yayında</li>
+          <li>Bilgi Arama · açık</li>
+          <li>Veri Analizi · açık</li>
           <li class="sonra">KVKK taraması · sırada</li>
           <li class="sonra">Kim Neye Erişiyor · sırada</li>
           <li class="sonra">Mevzuat karşılaştırma · sırada</li>
-          <li class="sonra">KTT tutanak okuma (pilot) · sırada</li>
+          <li class="sonra">KTT Ajanı · sırada</li>
         </ul>
       </div>
     </div>
@@ -260,7 +260,7 @@
           <!-- Geniş ekran çizimi -->
           <svg class="genis" viewBox="0 0 768 364" role="img" aria-labelledby="cizimBaslik cizimAciklama">
             <title id="cizimBaslik">Veri sınırı çizimi</title>
-            <desc id="cizimAciklama">Kesik çizgili “Kurum ağınız” sınırının içinde istek sırayla kimlik (LDAP/AD), KVKK taraması, yönlendirme, yerel model, araçlar ve insan onayından geçer; adımlar denetim kaydına yazılır. Sınırın dışında dış model ve web kapıları durur; bunlar yalnız kurum izniyle açılır.</desc>
+            <desc id="cizimAciklama">Kesik çizgili “Kurum ağınız” sınırının içinde istek sırayla kimlik (LDAP/AD), KVKK taraması, yönlendirme, yerel model, araçlar ve insan onayından geçer; adımlar denetim kaydına yazılır. Sınırın dışında dış model ve web kapıları durur; bunlar kurum ayarına bağlıdır, kurum kapatabilir.</desc>
 
             <text class="sinir-ad" x="20" y="30">Kurum ağınız</text>
             <rect class="sinir" x="20" y="44" width="548" height="304" rx="8"/>
@@ -308,15 +308,15 @@
             <!-- sınırın dışındaki kapılar -->
             <rect class="kapi" x="612" y="72" width="136" height="44" rx="6"/>
             <text x="680" y="99" text-anchor="middle">Dış model</text>
-            <text class="m" x="680" y="134" text-anchor="middle">yalnız kurum izniyle</text>
+            <text class="m" x="680" y="134" text-anchor="middle">kurum ayarına bağlı</text>
             <rect class="kapi" x="612" y="230" width="136" height="44" rx="6"/>
             <text x="680" y="257" text-anchor="middle">Web</text>
-            <text class="m" x="680" y="292" text-anchor="middle">yalnız kurum izniyle</text>
+            <text class="m" x="680" y="292" text-anchor="middle">kurum ayarına bağlı</text>
           </svg>
 
           <!-- Dar ekran çizimi -->
           <svg class="dar" viewBox="0 0 340 604" role="img" aria-labelledby="cizimDarBaslik">
-            <title id="cizimDarBaslik">Veri sınırı çizimi: kurum ağının içinde kimlik, KVKK taraması, yönlendirme, yerel model, araçlar, insan onayı ve denetim kaydı; dışında yalnız kurum izniyle açılan dış model ve web kapıları.</title>
+            <title id="cizimDarBaslik">Veri sınırı çizimi: kurum ağının içinde kimlik, KVKK taraması, yönlendirme, yerel model, araçlar, insan onayı ve denetim kaydı; dışında kurum ayarına bağlı dış model ve web kapıları; kurum bunları kapatabilir.</title>
 
             <text class="sinir-ad" x="10" y="20">Kurum ağınız</text>
             <rect class="sinir" x="10" y="32" width="320" height="436" rx="8"/>
@@ -360,14 +360,14 @@
             <text x="90" y="555" text-anchor="middle">Dış model</text>
             <rect class="kapi" x="180" y="530" width="140" height="40" rx="6"/>
             <text x="250" y="555" text-anchor="middle">Web</text>
-            <text class="m" x="170" y="592" text-anchor="middle">yalnız kurum izniyle</text>
+            <text class="m" x="170" y="592" text-anchor="middle">kurum ayarına bağlı</text>
           </svg>
         </div>
       </div>
       <div class="s4">
         <ul class="aciklama">
           <li><b>Sınırın içi</b>Yalnızca yerel çalışma yapılandırmasında uygulama, model ve belge deposu şirket altyapınızda çalışır.</li>
-          <li><b>Kapılar</b>Dış model ve web erişimi yalnız kurum izniyle açılır; kurum politikanıza göre kapatılabilir.</li>
+          <li><b>Kapılar</b>Dış model ve web araması kurum ayarına bağlıdır; kurum kapatabilir. Hazır paketlerde açık gelir.</li>
           <li><b>İnsan onayı</b>İşlem siz onaylamadan yapılmaz; onay kartı gerçek araç sonucundan oluşur.</li>
           <li><b>Denetim kaydı</b>İsteğin geçtiği adımlar denetim kaydına yazılır.</li>
         </ul>
@@ -411,9 +411,9 @@
             <tr><td>Kurum içi model</td><td><span class="cip cip-kullanimda">Kullanımda</span></td><td class="not mono">kurum içinde çalışan yapay zekâ</td></tr>
             <tr><td>Kimlik ve yetki</td><td><span class="cip cip-kullanimda">Kullanımda</span></td><td class="not mono">kimlik, yetki ve kurum ayrımı</td></tr>
             <tr><td><span lang="en">Artifacts</span></td><td><span class="cip cip-kullanimda">Kullanımda</span></td><td class="not mono">sohbetin yanında çalışma alanı</td></tr>
-            <tr><td>KTT tutanak okuma <span style="font-weight:400;color:var(--soluk)">(kaza tespit tutanağı)</span></td><td><span class="cip cip-gelis">Geliştiriliyor</span></td><td class="not mono">bir sigorta şirketiyle pilot · kontrol gerektiren alan insan incelemesine gider</td></tr>
+            <tr><td>KTT Ajanı</td><td><span class="cip cip-gelis">Geliştiriliyor</span></td><td class="not mono">kaza tespit tutanağını okuma · bir sigorta şirketiyle pilot · kontrol gerektiren alan insan incelemesine gider</td></tr>
             <tr><td><span lang="en">Skills</span></td><td><span class="cip cip-gelis">Geliştiriliyor</span></td><td class="not mono">hazır iş yetenekleri</td></tr>
-            <tr><td>Muhasebe bağlantıları</td><td><span class="cip cip-gelis">Geliştiriliyor</span></td><td class="not mono">muhasebe yazılımlarıyla bağlantı</td></tr>
+            <tr><td>Bağlantılar</td><td><span class="cip cip-gelis">Geliştiriliyor</span></td><td class="not mono">muhasebe ve diğer iş sistemleri bağlantıları</td></tr>
             <tr><td><a href="#firmaillm-egitim">Model Stüdyosu</a></td><td><span class="cip cip-plan">Planlanan</span></td><td class="not mono">kuruma özel model eğitimi · tarih verilmedi</td></tr>
             <tr><td>AI Stüdyo</td><td><span class="cip cip-plan">Planlanan</span></td><td class="not mono">kod yazmadan ajan tasarlama · tarih verilmedi</td></tr>
             <tr><td>FirmaAI Bireysel</td><td><span class="cip cip-plan">Planlanan</span></td><td class="not mono">verisi bilgisayarınızda kalan kişisel yapay zekâ · tarih verilmedi</td></tr>
@@ -470,7 +470,7 @@
             <span class="no">/01</span>
             <div>
               <h3>Kurumsal sohbet ve uzman asistanlar</h3>
-              <p>Şirket belgelerine ve bilgi tabanına erişin; onay gerektiren işlemleri uygulamadan önce gözden geçirin. KEP ile e-posta ve takvim okuma kullanımda; muhasebe bağlantıları geliştiriliyor.</p>
+              <p>Şirket belgelerine ve bilgi tabanına erişin; onay gerektiren işlemleri uygulamadan önce gözden geçirin. KEP ile e-posta ve takvim okuma kullanımda; muhasebe ve diğer iş sistemleri bağlantıları geliştiriliyor.</p>
               <div class="minikler"><span class="minik">Şirket bilgisi</span><span class="minik">İş araçları</span><span class="minik">İnsan onayı</span></div>
             </div>
           </div>
@@ -524,8 +524,8 @@
       <article><h3>Şirket bilgi asistanı</h3><p>İlgili şirket belgelerini bulur ve kaynaklarıyla bir yanıt hazırlar.</p></article>
       <article><h3>Resmî Gazete ve Mevzuat Ajanı</h3><p>Resmî Gazete yayınlarını ve mevzuat değişikliklerini takip eder. İlgili duyuruları kaynak bağlantılarıyla uyum ekibinin incelemesine sunar.</p></article>
       <article><h3>GİB Yayın Takip Ajanı</h3><p>Gelir İdaresi Başkanlığının kamuya açık duyuru ve yayınlarını takip etmeye, ilgili kayıtları ayırıp kaynaklarıyla incelemeye taşımaya odaklanır.</p></article>
-      <article><h3>Dijital Vergi Dairesi Takip Ajanı · Yol haritası</h3><p>Kuruma özel bildirim ve işlem durumlarını yetkili erişimle takip etmek, hatırlatma ve insan onaylı görev akışları oluşturmak hedefleniyor.</p></article>
-      <article><h3>KTT · Pilot odağı</h3><p>Tutanak alanlarını okur ve kontrol gerektiren noktaları eksperin incelemesine taşır.</p></article>
+      <article><h3>Dijital Vergi Dairesi Takip Ajanı · Planlanan</h3><p>Kuruma özel bildirim ve işlem durumlarını yetkili erişimle takip etmek, hatırlatma ve insan onaylı görev akışları oluşturmak hedefleniyor.</p></article>
+      <article><h3>KTT Ajanı · Geliştiriliyor</h3><p>Kaza tespit tutanağının alanlarını okur ve kontrol gerektiren noktaları eksperin incelemesine taşır.</p></article>
     </div>
   </div>
 </section>
@@ -555,7 +555,7 @@
       <a class="kutu-bag" href="./sectors/insurance.html">
         <span class="no">03</span>
         <h3>Sigorta</h3>
-        <span class="cip cip-pilot">Bir sigorta şirketiyle pilot: KTT tutanak okuma</span>
+        <span class="cip cip-pilot">Bir sigorta şirketiyle pilot: KTT Ajanı</span>
         <p>Hasar süreçleri, çağrı karşılama ve doküman yoğun operasyonlar.</p>
         <span class="git">Detaylı incele →</span>
       </a>
@@ -701,9 +701,9 @@
       </div>
       <div class="iki-kutu">
         <article class="cozum">
-          <div class="no">01 · KTT Kaza Tespit Tutanağı Asistanı</div>
+          <div class="no">01 · KTT Ajanı</div>
           <h4>Tutanağı okuyun, doğrulayın, operatör onayına hazır hale getirin.</h4>
-          <p>KTT ve ilgili belgelerde araç, sürücü, poliçe, plaka, ehliyet sınıfı ve kullanım şekli gibi alanları AI ile çıkarır; tutarsız veya düşük güvenli alanları operatör kontrolüne yönlendirir.</p>
+          <p>Kaza tespit tutanağı ve ilgili belgelerde araç, sürücü, poliçe, plaka, ehliyet sınıfı ve kullanım şekli gibi alanları AI ile çıkarır; tutarsız veya düşük güvenli alanları operatör kontrolüne yönlendirir.</p>
           <div class="minikler"><span class="minik">Belge okuma</span><span class="minik">Tutarlılık kontrolü</span><span class="minik">İnsan onayı</span><span class="minik">Denetim kaydı</span></div>
           <div class="dugme-sira"><a class="dugme dugme-birincil" href="./downloads/FinHouse_KTT_Kaza_Tespit_Tutanagi_Asistani_One_Pager_v1.pdf" download>PDF özetini indir</a><a class="dugme dugme-cerceve" href="./demo.html">Demo talep et</a></div>
         </article>
@@ -734,15 +734,15 @@
   <div class="urun" id="firmacom">
       <div class="yayilim">
         <div class="tanitim">
-          <div class="etiket">Yeni ürün</div>
+          <div class="etiket">Geliştiriliyor</div>
           <h3 class="alt-baslik">FirmaCom — şirket kuruluşu <em>ve sonrası,</em> tek platform.</h3>
           <p>Yeni şirket için kuruluş belge setini üretir, yolculuğu adım adım takip eder; kurulu şirketlere
              banka, POS, e-imza/KEP ve sigorta gibi hizmetlerde karşılaştırma ve başvuru takibi sunar.
              Belgeler tek kasada.</p>
           <div class="dugme-sira">
-            <a class="dugme dugme-birincil" href="mailto:info@finhouse.ai?subject=FirmaCom%20Erken%20Eri%C5%9Fim">Erken erişim talebi</a>
+            <a class="dugme dugme-birincil" href="mailto:info@finhouse.ai?subject=FirmaCom">Bilgi isteyin</a>
           </div>
-          <div class="cipler"><span class="cip cip-pilot">Erken erişim</span><span class="cip cip-cerceve">Kuruluş yolculuğu</span><span class="cip cip-cerceve">Belge kasası</span><span class="cip cip-cerceve">Hizmet karşılaştırma</span></div>
+          <div class="cipler"><span class="cip cip-gelis">Geliştiriliyor</span><span class="cip cip-cerceve">Kuruluş yolculuğu</span><span class="cip cip-cerceve">Belge kasası</span><span class="cip cip-cerceve">Hizmet karşılaştırma</span></div>
         </div>
         <div class="madde-liste">
           <div class="madde">
@@ -796,31 +796,31 @@
           </div>
         </div>
         <div class="tanitim">
-          <div class="etiket">Yakında</div>
+          <div class="etiket">Planlanan</div>
           <h3 class="alt-baslik">AIGüven — risk ve uyum yönetimi, <em>tek panelde.</em></h3>
           <p>Kurumsal riski ve mevzuat uyumunu yapay zekâ ile yönetin: değişen mevzuatı izler, kontrolleri
              otomatik yürütür, boşlukları tespit eder ve denetime hazır kanıt üretir. KVKK, BDDK ve sektörel
              düzenlemeler tek kasada.</p>
           <div class="dugme-sira">
-            <a class="dugme dugme-birincil" href="mailto:info@finhouse.ai?subject=AIG%C3%BCven%20Erken%20Eri%C5%9Fim">Erken erişim listesine gir</a>
+            <a class="dugme dugme-birincil" href="mailto:info@finhouse.ai?subject=AIG%C3%BCven">Bilgi isteyin</a>
             <a class="dugme dugme-cerceve" href="./aiguven.html">AIGüven'i incele</a>
           </div>
-          <div class="cipler"><span class="cip cip-pilot">Yakında</span><span class="cip cip-cerceve">Mevzuat radarı</span><span class="cip cip-cerceve">Kontrol otomasyonu</span><span class="cip cip-cerceve">Denetim kanıtı</span></div>
+          <div class="cipler"><span class="cip cip-plan">Planlanan</span><span class="cip cip-cerceve">Mevzuat radarı</span><span class="cip cip-cerceve">Kontrol otomasyonu</span><span class="cip cip-cerceve">Denetim kanıtı</span></div>
         </div>
       </div>
     </div>
   <div class="urun" id="aiveri">
       <div class="yayilim">
         <div class="tanitim">
-          <div class="etiket">Yakında</div>
+          <div class="etiket">Planlanan</div>
           <h3 class="alt-baslik">AIveri — yapay zekânın <em>Türkçe veri katmanı.</em></h3>
           <p>Yapay zeka uygulamalarını besleyen veri platformu. İki kanalda çalışır: kamu, regülasyon ve
              piyasa verisini makine-okunur, madde-atıflı ve RAG-hazır hale getirip dışarıya sağlar; portalın
              kendi uygulamalarından toplanan iç veriyle beslenir. Türkiye'nin AI-hazır veri boşluğunu kapatmayı hedefliyoruz.</p>
           <div class="dugme-sira">
-            <a class="dugme dugme-birincil" href="mailto:info@finhouse.ai?subject=AIveri%20Erken%20Eri%C5%9Fim">Erken erişim listesine gir</a>
+            <a class="dugme dugme-birincil" href="mailto:info@finhouse.ai?subject=AIveri">Bilgi isteyin</a>
           </div>
-          <div class="cipler"><span class="cip cip-pilot">Yakında</span><span class="cip cip-cerceve">Kamu &amp; regülasyon verisi</span><span class="cip cip-cerceve">RAG-hazır</span><span class="cip cip-cerceve">İki kanal</span></div>
+          <div class="cipler"><span class="cip cip-plan">Planlanan</span><span class="cip cip-cerceve">Kamu &amp; regülasyon verisi</span><span class="cip cip-cerceve">RAG-hazır</span><span class="cip cip-cerceve">İki kanal</span></div>
         </div>
         <div class="madde-liste">
           <div class="madde">
@@ -927,7 +927,7 @@
       </details>
       <details>
         <summary><span class="no">02</span><h3>Verimiz şirket dışına çıkar mı?</h3><span class="pm" aria-hidden="true">+</span></summary>
-        <div class="a">Yalnızca yerel kurulumda belgeler, sohbetler ve model işlemleri şirket altyapınızda kalır. Bulut modeli veya dış web erişimi kullanılacaksa bunlar kurumunuzun politikası ve izinleriyle ayrıca yapılandırılır.</div>
+        <div class="a">Yalnızca yerel kurulumda belgeler, sohbetler ve model işlemleri şirket altyapınızda kalır. Dış model ve web araması kurum ayarına bağlıdır; kurum kapatabilir. Hazır paketlerde açık gelir.</div>
       </details>
       <details>
         <summary><span class="no">03</span><h3>LDAP veya <span lang="en">Active Directory</span> ile giriş yapılabilir mi?</h3><span class="pm" aria-hidden="true">+</span></summary>
@@ -939,7 +939,7 @@
       </details>
       <details>
         <summary><span class="no">05</span><h3>Türkiye’de hangi resmî kaynaklar takip ediliyor?</h3><span class="pm" aria-hidden="true">+</span></summary>
-        <div class="a">Resmî Gazete ve mevzuat takibi kurumun kaynak kapsamına göre yapılandırılır. GİB Yayın Takip Ajanı kamuya açık yayınlara odaklanır. Kuruma özel Dijital Vergi Dairesi takibi yol haritasındadır.</div>
+        <div class="a">Resmî Gazete ve mevzuat takibi kurumun kaynak kapsamına göre yapılandırılır. GİB Yayın Takip Ajanı kamuya açık yayınlara odaklanır. Kuruma özel Dijital Vergi Dairesi takibi planlanan bir çalışmadır.</div>
       </details>
       <details>
         <summary><span class="no">06</span><h3>Şirketimize özel model eğitimi kimlere uygun?</h3><span class="pm" aria-hidden="true">+</span></summary>
@@ -959,7 +959,7 @@
       </details>
       <details>
         <summary><span class="no">10</span><h3>AIGüven hangi ihtiyaca odaklanır?</h3><span class="pm" aria-hidden="true">+</span></summary>
-        <div class="a">AIGüven, kurumsal risk ve mevzuat uyumuna odaklanır. Erken erişim kapsamı için FinHouse ekibiyle görüşebilirsiniz.</div>
+        <div class="a">AIGüven, kurumsal risk ve mevzuat uyumuna odaklanır. AIGüven planlanan bir üründür; kapsamı için FinHouse ekibiyle görüşebilirsiniz.</div>
       </details>
     </div>
     <div class="dugme-sira"><a class="dugme dugme-cerceve" href="#model-uygunluk">Model eğitimi uygunluk anketi</a></div>

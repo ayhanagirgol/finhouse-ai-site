@@ -67,14 +67,15 @@ export async function onRequestPost(context) {
     }
     return json({ ok: false, error: "No mail provider configured" }, 500);
   } catch (e) {
-    console.error("demo-request", (e && e.message) || e);
+    // Hata kaydına yalnız hata kodu girer; sunucu yanıtı, hata iletisi ve form içeriği girmez.
+    console.error("demo-request", hataKodu(e));
     return json({ ok: false, error: "send failed" }, 500);
   }
 }
 
 // ── SMTP over TLS (implicit, 465) ──
 async function sendSmtp({ host, port, user, pass, from, to, replyTo, subject, html }) {
-  for (const v of [from, to, replyTo]) if (/[\r\n<>]/.test(v || "")) throw new Error("invalid mail header value");
+  for (const v of [from, to, replyTo]) if (/[\r\n<>]/.test(v || "")) throw kodlu("gecersiz-baslik-degeri");
   const socket = connect({ hostname: host, port }, { secureTransport: "on", allowHalfOpen: false });
   const writer = socket.writable.getWriter();
   const reader = socket.readable.getReader();
@@ -83,13 +84,13 @@ async function sendSmtp({ host, port, user, pass, from, to, replyTo, subject, ht
   const readResp = async (expect) => {
     while (!/(^|\r\n)\d{3} [^\r\n]*\r\n$/.test(buf)) {
       const { value, done } = await reader.read();
-      if (done) throw new Error("SMTP bağlantı kapandı");
+      if (done) throw kodlu("smtp-baglanti-kapandi");
       buf += dec.decode(value, { stream: true });
     }
     const line = buf.trim().split("\r\n").pop();
     const code = parseInt(line.slice(0, 3), 10);
     buf = "";
-    if (expect && code !== expect) throw new Error(`SMTP ${code} (beklenen ${expect}): ${line.slice(0, 120)}`);
+    if (expect && code !== expect) throw kodlu(`smtp-${Number.isInteger(code) ? code : "yanit"}-beklenen-${expect}`);
     return code;
   };
   const send = (str) => writer.write(enc.encode(str));
@@ -120,6 +121,9 @@ async function sendSmtp({ host, port, user, pass, from, to, replyTo, subject, ht
 }
 
 const EMAIL_RE = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
+// Hata kaydı için: yalnız bu dosyanın ürettiği kod ya da hatanın türü (ör. "TypeError").
+function kodlu(kod) { const e = new Error(kod); e.kod = kod; return e; }
+function hataKodu(e) { return (e && typeof e.kod === "string" && e.kod) || (e && typeof e.name === "string" && /^[A-Za-z]{1,40}$/.test(e.name) && e.name) || "bilinmeyen-hata"; }
 function s(v) { return (v == null ? "" : v).toString().trim(); }
 function b64(str) { let bin = ""; for (const b of new TextEncoder().encode(str)) bin += String.fromCharCode(b); return btoa(bin); }
 function b64utf8(str) { return b64(str); }
