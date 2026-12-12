@@ -453,9 +453,10 @@ n = isaret();
     const yasak = m.match(/Tailscale|standart sözleşme|yeterlilik kararı|Google Fonts|fonts\.googleapis|MERSİS|VERBİS|\[[^\]]*(?:Adres|Unvan|KEP)[^\]]*\]|\b(?:2 yıl|30 gün sakla|12 ay sakla)/i);
     yaz(!yasak, `${ad}: doğrulanmamış iddia ya da yer tutucu ${yasak ? 'VAR: ' + yasak[0] : 'yok'}`);
   }
-  yaz(/Resend/.test(icerik['kvkk.html']) && /Brevo/.test(icerik['kvkk.html']), 'kvkk.html: yedek e-posta gönderim hizmeti alıcı tablosunda');
+  const eskiSaglayici = ['demo.html', 'kvkk.html', 'gizlilik.html', 'functions/api/demo-request.js'].filter((d) => /resend|brevo/i.test(oku(d)));
+  yaz(eskiSaglayici.length === 0, `kullanılmayan e-posta sağlayıcısı (Resend, Brevo) metinde ve form kodunda ${eskiSaglayici.length ? 'VAR: ' + eskiSaglayici.join(', ') : 'yok'}`);
   yaz(/<tr><td>Barındırma ve ağ geçidi hizmeti sağlayıcıları<\/td>/.test(icerik['kvkk.html']), 'kvkk.html: ölçüm isteğini sunucuya ulaştıran ağ geçidi hizmeti alıcı tablosunda (genel kategori, marka adı yok)');
-  yaz(/id="kvkkNot">[^<]*Cloudflare[^<]*Spacemail[^<]*Resend[^<]*Brevo/.test(icerik['demo.html']), 'demo.html: alıcı notu kvkk.html ile aynı alıcıları sayar (Cloudflare, Spacemail, yedek Resend ve Brevo)');
+  yaz(/id="kvkkNot">[^<]*\(Cloudflare, Spacemail\)/.test(icerik['demo.html']), 'demo.html: alıcı notu kvkk.html ile aynı alıcıları sayar (Cloudflare, Spacemail)');
   yaz(/id="tercihler"/.test(icerik['cerez.html']) && /<button [^>]*data-cerez-tercih/.test(icerik['cerez.html']), 'cerez.html: #tercihler bölümü ve bandı açan düğme');
 
   // Onay bandı: fa.js’yi hiçbir sayfa doğrudan yüklemez; yalnız onay.js, “Kabul et” sonrasında yükler.

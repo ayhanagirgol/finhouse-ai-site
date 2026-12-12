@@ -58,8 +58,7 @@ Ana sayfanın stili `site.css`, öteki sayfalarınki `styles.css` ve sayfa içi 
 - Yasal sayfalar: `kvkk.html`, `gizlilik.html`, `cerez.html`. Metinler koddaki duruma göre yazıldı.
   Şunlardan biri değişirse metin de güncellenir: `functions/api/hit.js` (ziyaretçi IP'si aktarılmaz),
   `functions/api/demo-request.js` (e-posta sağlayıcıları), `fa.js` (gönderilen alanlar), `_headers`.
-  Yayın günü Pages ortam değişkenlerine bakın: `RESEND_API_KEY` ve `BREVO_API_KEY` tanımlı değilse
-  ve tanımlanmayacaksa, metinlerdeki "yedek e-posta gönderim hizmeti" satırları kaldırılabilir.
+  Demo formunun tek e-posta yolu Spacemail'dir; `SMTP_PASS` tanımlı değilse form hata döner, başka sağlayıcıya geçmez.
 - `_headers`: bir yıllık önbellek yalnız `/assets` altındaki görsel ve woff2 dosyalarındadır.
   `assets/fonts/fonts.css` ve `assets/js/fh-sahne.js` beş dakikalık kurala girer ve `?v=` ile çağrılır;
   biri değişirse bütün sayfalardaki ve `styles.css` içindeki `?v=` değeri de değiştirilir.
