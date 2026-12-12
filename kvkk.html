@@ -86,7 +86,7 @@
 <li>tarayıcı bilginizden çıkarılan cihaz türü (masaüstü, mobil, tablet) ve tarayıcı ailesi,</li>
 <li>aynı sekmedeki sayfa görüntülemelerini birleştirmek için üretilen rastgele bir oturum kimliği.</li>
 </ul>
-<p><strong>IP adresi:</strong> Ölçüm isteği önce sitemizin kendi alan adındaki bir aktarıcıya gelir. Bu aktarıcı Cloudflare altyapısında çalışır; yukarıdaki bilgileri ve tarayıcı bilginizi FinHouse’un işlettiği sunucuya iletir, IP adresinizi iletmez. IP adresiniz bu sırada yalnız 2.3’te anlatılan barındırma ve güvenlik kayıtları kapsamında işlenir.</p>
+<p><strong>IP adresi:</strong> Ölçüm isteği önce sitemizin kendi alan adındaki bir aktarıcıya gelir. Bu aktarıcı Cloudflare altyapısında çalışır; yukarıdaki bilgileri FinHouse’un işlettiği sunucuya iletir; tarayıcı bilginizden yalnız tarayıcı ailesi ve cihaz türü iletilir, IP adresiniz iletilmez. IP adresiniz bu sırada yalnız 2.3’te anlatılan barındırma ve güvenlik kayıtları kapsamında işlenir.</p>
 <p><strong>Amaç:</strong> Sayfa görüntüleme, oturum, trafik kaynağı, saat ve cihaz dağılımı istatistiklerini çıkarmak ve siteyi bu istatistiklere göre geliştirmek.</p>
 <p><strong>Hukuki sebep:</strong> Açık rızanız (KVKK m.5/1). Onay vermezseniz ölçüm yapılmaz ve siteyi aynı şekilde kullanabilirsiniz. Onayınızı dilediğiniz zaman sayfa altındaki “Çerez tercihleri” bağlantısından geri alabilirsiniz. Geri alma, o ana kadar yapılmış işlemleri etkilemez.</p>
 <p><strong>Toplama yöntemi:</strong> Onay verdiğinizde sayfaya küçük bir betik (fa.js) yüklenir. Bu betik, bilgileri her sayfa açılışında sitemizin alan adı üzerinden FinHouse’un kendi işlettiği sunucuya gönderir. Tarayıcınızda “İzlenmeyi istemiyorum” (Do Not Track) ayarı açıksa ölçüm yapılmaz ve onayınız sorulmaz. Bilinen arama motoru botlarından ve otomatik araçlardan gelen istekler kaydedilmez.</p>
@@ -101,7 +101,7 @@
 <thead><tr><th scope="col">Alıcı</th><th scope="col">Konumu</th><th scope="col">Aktarım amacı</th><th scope="col">İlgili veriler</th></tr></thead>
 <tbody>
 <tr><td>Cloudflare, Inc. (barındırma ve ağ hizmeti)</td><td>ABD merkezli; küresel sunucu ağı</td><td>Siteyi sunmak, güvenliği sağlamak, demo formunu e-postaya dönüştürüp iletmek, onay verdiyseniz ölçüm isteğini sunucumuza aktarmak</td><td>Barındırma ve güvenlik kayıtları; demo formu içeriği ve ölçüm isteği (iletim sırasında)</td></tr>
-<tr><td>Barındırma ve ağ geçidi hizmeti sağlayıcıları</td><td>Yurt dışında yerleşik olabilir</td><td>Onay verdiyseniz ölçüm isteğini FinHouse’un işlettiği FirmaAI sunucusuna ulaştırmak</td><td>Ölçüm isteği (iletim sırasında)</td></tr>
+<tr><td>Barındırma ve ağ geçidi hizmeti sağlayıcıları</td><td>Yurt dışı</td><td>Onay verdiyseniz ölçüm isteğini FinHouse’un işlettiği FirmaAI sunucusuna ulaştırmak</td><td>Ölçüm isteği (iletim sırasında)</td></tr>
 <tr><td>Spaceship, Inc. (Spacemail e-posta hizmeti)</td><td>ABD merkezli</td><td>Demo taleplerini ve e-postaları iletmek; info@finhouse.ai posta kutusunda saklamak</td><td>Demo formu içeriği, e-posta yazışmaları</td></tr>
 <tr><td>Resend, Inc. (ABD) veya Brevo (Fransa): yedek e-posta gönderim hizmeti</td><td>Yurt dışı</td><td>Birincil e-posta yolu yapılandırılmadığında demo taleplerini iletmek</td><td>Demo formu içeriği</td></tr>
 <tr><td>Yetkili kamu kurum ve kuruluşları, yargı mercileri</td><td>Türkiye</td><td>Kanundan doğan yükümlülüklerimizi yerine getirmek (talep hâlinde)</td><td>Talebin kapsamına giren veriler</td></tr>
@@ -109,7 +109,7 @@
 <p>Ölçüm isteği, bir ağ geçidi hizmeti üzerinden FinHouse’un kendi işlettiği FirmaAI sunucusuna ulaşır ve orada saklanır. Tarayıcı bilginiz bu sunucuya kısaltılarak iletilir: yalnız tarayıcı ailesi ve cihaz türü. Ölçüm verisi satılmaz ve reklam amacıyla paylaşılmaz.</p>
 
 <h2 id="yurt-disi">4. Yurt dışına aktarım</h2>
-<p>Cloudflare ve Spaceship (Spacemail) yurt dışında yerleşiktir. Verileriniz bu şirketlerin yurt dışındaki sunucularında işlenebilir. Yedek e-posta gönderim hizmetleri (Resend ve Brevo) de yurt dışındadır; yalnız birincil e-posta yolu yapılandırılmadığında kullanılır. Ölçüm isteğini sunucumuza ulaştıran ağ geçidi hizmeti sağlayıcısı da yurt dışında yerleşik olabilir. Bu veriler, 3. bölümdeki tabloda yazan amaçlarla KVKK m.9 kapsamında yurt dışına aktarılır.</p>
+<p>Cloudflare ve Spaceship (Spacemail) yurt dışında yerleşiktir. Verileriniz bu şirketlerin yurt dışındaki sunucularında işlenebilir. Yedek e-posta gönderim hizmetleri (Resend ve Brevo) de yurt dışındadır; yalnız birincil e-posta yolu yapılandırılmadığında kullanılır. Ölçüm isteğini sunucumuza ulaştıran ağ geçidi hizmeti sağlayıcısı da yurt dışında yerleşiktir. Bu veriler, 3. bölümdeki tabloda yazan amaçlarla KVKK m.9 kapsamında yurt dışına aktarılır.</p>
 <p>“Gmail ile gönder” seçeneğinde form içeriği, sizin seçiminizle ve kendi Google hesabınız üzerinden Google LLC’ye (ABD) iletilir. Bu seçeneği kullanmak zorunda değilsiniz; formu web üzerinden veya kendi e-posta uygulamanızla da gönderebilirsiniz.</p>
 
 <h2 id="saklama">5. Saklama</h2>

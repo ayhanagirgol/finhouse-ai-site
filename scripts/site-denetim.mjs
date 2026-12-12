@@ -392,7 +392,10 @@ n = isaret();
   yaz(/href="\.\/demo\.html">Teklif isteyin</.test(icerik['aiwatch.html']) && !/400M\+|%47|%82|\b17\+|\b20\+/.test(icerik['aiwatch.html']), 'aiwatch.html: çağrı “Teklif isteyin”; kaynaksız sayılar (400M+, %47, %82, 17+, 20+) yok');
   // Dayanaksız ifade ve sayı kilitleri (bütün yayınlanan sayfalar).
   for (const [desen, ad] of [
-    [/audit-ready/i, '“Audit-ready”'],
+    [/audit-ready|denetime\s+hazır|denetim\s+hazır/i, '“Audit-ready” / “denetime hazır” (doğrusu: denetim için düzenlenmiş kayıt ya da kanıt)'],
+    [/artık aramıyor/i, '“Müşterileriniz artık aramıyor, soruyor” genellemesi'],
+    [/Veriniz şirketinizde kalsın|buluta\s+taşımadan/i, 'koşulsuz “Veriniz şirketinizde kalsın” / “buluta taşımadan” sözü'],
+    [/yerleşik olabilir/i, 'alıcı konumunda belirsiz “yerleşik olabilir” ifadesi'],
     [/\b7\/24\b/, '“7/24”'],
     [/\b7 modül\b|Yedi modül|%100/i, '“7 modül” / “%100”'],
     [/kurum izniyle|izinleriyle ayrıca yapılandırılır/i, '“yalnız kurum izniyle” / “izinleriyle ayrıca yapılandırılır” (doğrusu: kurum ayarına bağlıdır; kurum kapatabilir)'],
@@ -420,6 +423,8 @@ n = isaret();
     yaz(/<tr><td>KTT Ajanı<\/td><td><span class="cip cip-gelis">Geliştiriliyor</.test(ana) && /<tr><td>Bağlantılar<\/td><td><span class="cip cip-gelis">Geliştiriliyor<\/span><\/td><td class="not mono">muhasebe ve diğer iş sistemleri bağlantıları</.test(ana) && !/KTT tutanak okuma|Muhasebe bağlantıları/.test(ana) && /KTT Ajanı/.test(oku('llms.txt')), 'index.html ve llms.txt: “KTT Ajanı” ve “Bağlantılar” adları firmai.com.tr ile aynı');
   }
   yaz(/teklifle/i.test(ana) && /Fiyat: Teklifle/.test(oku('llms.txt')), 'index.html ve llms.txt: fiyat “teklifle”');
+  yaz(/ölçüm isteğini sunucumuza ulaştıran ağ geçidi hizmeti/.test(icerik['gizlilik.html']) && /tarayıcı bilginizden yalnız tarayıcı ailesi ve cihaz türü iletilir/.test(icerik['kvkk.html']) && /tarayıcı ailesi/.test(icerik['cerez.html']), 'gizlilik.html, kvkk.html ve cerez.html: ağ geçidi alıcısı ve kısaltılmış tarayıcı bilgisi üç metinde de yazıyor');
+  yaz(/01 · KTT Ajanı · Geliştiriliyor/.test(ana) && !/Her birinin aşaması kendi başlığında yazar/.test(ana), 'index.html: Sigorta AI altındaki KTT Ajanı kartı “Geliştiriliyor” yazıyor');
   yaz(/"legalName":"FinHouse A\.Ş\."/.test(ana), 'index.html: JSON-LD künyesinde legalName “FinHouse A.Ş.”');
   // Demo formunun beklediği değer ile öteki sayfaların (ve firmai.com.tr’nin) gönderdiği değer aynı.
   const deger = 'Model Stüdyosu';

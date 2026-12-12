@@ -37,10 +37,12 @@ Ana sayfanın stili `site.css`, öteki sayfalarınki `styles.css` ve sayfa içi 
 ## Yayın notu (Cloudflare Pages, elle yayın)
 
 - `.assetsignore` yalnız `wrangler.jsonc` ile yapılan Worker yayınında geçerlidir. Elle yapılan Pages
-  yayını bu listeye bakmaz. Yayın klasörünü hazırlarken şu iç dosyaları silin (hepsi `.assetsignore`
+  yayını bu listeye bakmaz. Yayın klasörünü önce `git archive` ile hazırlayın (`git archive HEAD | tar -x -C <klasör>`):
+  `.gitattributes` içindeki `export-ignore` satırları iç dosyaları kendiliğinden dışarıda tutar.
+  Klasörü elle hazırlıyorsanız şu iç dosyaları silin (hepsi `.assetsignore`
   içinde de yazar; `site-denetim.mjs` listeyi denetler): `scripts/`, `docs/`, `README.md`,
   `CLOUDFLARE-PAGES-KURULUM.md`, `DEMO-MAIL-SETUP.txt`, `DEMO-EMAIL-FUNCTION-SETUP.txt`,
-  `NETLIFY-FORMS-SETUP.txt`, `REDIRECTS-NOTE.txt`, `wrangler.jsonc`, `.assetsignore`, `.gitattributes`.
+  `NETLIFY-FORMS-SETUP.txt`, `REDIRECTS-NOTE.txt`, `wrangler.jsonc`, `.assetsignore`, `.gitattributes`, `.gitignore`.
   Yayından sonra bu adreslerin 404 döndüğünü aşağıdaki komutlarla doğrulayın.
   `functions/` klasörü yerinde kalır (Pages Function olarak derlenir, dosya olarak sunulmaz).
 - Ziyaret kaydı: `fa.js` kaydı aynı alan adındaki `/api/hit` yoluna yollar; `functions/api/hit.js`

@@ -36,7 +36,7 @@ ve başarı ölçütü belirlenir; pilot dar kapsamda denenir, sonuca göre yayg
   takibi sunar. Belgeler tek kasada durur. İletişim: info@finhouse.ai
 - [AIGüven](https://finhouse.ai/aiguven.html) (planlanan): Yapay zekâ destekli kurumsal risk &
   uyum (GRC) yönetim uygulaması. KVKK, BDDK, SPK, MASAK ve ISO 27001 çerçevesinde mevzuat radarı,
-  kontrol otomasyonu ve denetime hazır kanıt üretimi. Yerel model hedefi, insan onaylı.
+  kontrol otomasyonu ve denetim için düzenlenmiş kanıt üretimi. Yerel model hedefi, insan onaylı.
   Ürün sitesi: aiguven.com.tr
 
 ## FirmaAI ürün durumu
