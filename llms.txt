@@ -58,7 +58,7 @@ göre belirlenir. Planlanan ürünler bugün kullanılamaz.
   gerektiren alan insan incelemesine gider), Skills (hazır iş yetenekleri), Bağlantılar
   (muhasebe ve diğer iş sistemleri bağlantıları).
 - Planlanan: Model Creator (kuruma özel model eğitimi), AI Stüdyo (kod yazmadan ajan
-  tasarlama), FirmaAI Bireysel (verisi bilgisayarınızda kalan kişisel yapay zekâ), AI Gateway
+  tasarlama), FirmaAI SOLO (verisi bilgisayarınızda kalan kişisel yapay zekâ), AI Gateway
   (model erişimi, bütçe ve kota), Developer Hub (güvenli kod ve bileşen kataloğu).
 
 Fiyat: Teklifle. Kapsam belirlendikten sonra teklif verilir; yayımlanmış fiyat listesi yoktur.
