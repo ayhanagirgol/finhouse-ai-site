@@ -8,7 +8,7 @@
 > (hazır paketlerde açık gelir). İsteğin geçtiği adımlar denetim kaydına yazılır.
 
 FinHouse.ai'nin ana ürünü FirmaAI'dır (kurumsal AI platformu). Ürün ailesinin öteki başlıkları:
-Model Stüdyosu (kuruma özel model eğitimi — planlanan), AIWATCH (AI görünürlük platformu),
+Model Creator (kuruma özel model eğitimi — planlanan), AIWATCH (AI görünürlük platformu),
 Sigorta AI (sigorta sektörü için çözüm seti), FirmaCom (şirket kuruluşu ve hizmet platformu —
 geliştiriliyor), AIGüven (kurumsal risk & uyum / GRC — planlanan) ve AIveri (Türkçe veri katmanı —
 planlanan). Ürünlerin yanında doküman
@@ -57,7 +57,7 @@ göre belirlenir. Planlanan ürünler bugün kullanılamaz.
 - Geliştiriliyor: KTT Ajanı (kaza tespit tutanağını okuma; bir sigorta şirketiyle pilot; kontrol
   gerektiren alan insan incelemesine gider), Skills (hazır iş yetenekleri), Bağlantılar
   (muhasebe ve diğer iş sistemleri bağlantıları).
-- Planlanan: Model Stüdyosu (kuruma özel model eğitimi), AI Stüdyo (kod yazmadan ajan
+- Planlanan: Model Creator (kuruma özel model eğitimi), AI Stüdyo (kod yazmadan ajan
   tasarlama), FirmaAI Bireysel (verisi bilgisayarınızda kalan kişisel yapay zekâ), AI Gateway
   (model erişimi, bütçe ve kota), Developer Hub (güvenli kod ve bileşen kataloğu).
 
@@ -142,7 +142,7 @@ Hazır ürünlerin yanında kuruma özel danışmanlık ve geliştirme hizmeti v
 ## Sık sorulanlar
 
 - FinHouse.ai ne yapar? Finans sektörüne özel yapay zeka çözümleri geliştirir ve entegre
-  eder; ana ürünü FirmaAI'dır, yanında Model Stüdyosu, AIWATCH, Sigorta AI, FirmaCom, AIGüven
+  eder; ana ürünü FirmaAI'dır, yanında Model Creator, AIWATCH, Sigorta AI, FirmaCom, AIGüven
   ve AIveri başlıkları ile çözüm alanları vardır.
 - Veriler nerede işlenir? Yalnızca yerel kurulumda belgeler, sohbetler ve model işlemleri
   kurum altyapısında kalır. Dış model ve web araması kurum ayarına bağlıdır; kurum

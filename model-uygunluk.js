@@ -14,7 +14,7 @@ form.addEventListener("submit", event => {
       : "Önce keşif yapalım. İş akışınızı, eğitim için uygun örnekleri ve ölçülecek hedefi birlikte belirleyelim.";
   result.textContent = recommendation + (local ? " Pilot için şirket içi altyapıyı esas alalım." : "");
 
-  const need = goal === "search" ? "Kurumsal sohbet ve şirket bilgisi" : "Model Stüdyosu";
+  const need = goal === "search" ? "Kurumsal sohbet ve şirket bilgisi" : "Model Creator";
   const query = new URLSearchParams({ need });
   if (local) query.set("deployment", "Kurum içi");
   continueLink.href = `./demo.html?${query}#demoForm`;

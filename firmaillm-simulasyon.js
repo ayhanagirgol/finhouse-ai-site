@@ -146,7 +146,7 @@ form.addEventListener("submit", event => {
       timer = null;
       for (const [id, text] of Object.entries(outcomes[goal])) document.getElementById(id).textContent = text;
       document.querySelector("#infrastructureNext").textContent = infrastructureNotes[deployment];
-      const query = new URLSearchParams({ need: "Model Stüdyosu", deployment });
+      const query = new URLSearchParams({ need: "Model Creator", deployment });
       trainingContact.href = `./demo.html?${query}#demoForm`;
       complete.hidden = false;
       setRunning(false);
